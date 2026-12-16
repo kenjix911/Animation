@@ -299,7 +299,7 @@
     "handle-turn": "A door's knob turns slowly, as if someone on the other side were trying it. Doors only; a detail shot of the door looks at the knob.",
     "bolt-lock": "A slide bolt slides shut. Only a bolt (a custom object whose bar is marked to slide).",
     "bolt-unlock": "A slide bolt slides open by itself.",
-    "bolt-check": "Someone checks a slide bolt (\"I checked the deadbolt three times\"): three deliberate tries, a moment's stillness after each: it slides shut if it was open, then is pulled back and driven home twice, and ends shut. With shot.hand, their own hand does it. Only a bolt.",
+    "bolt-check": "Someone checks a slide bolt (\"I checked the deadbolt three times\"): as many deliberate tries as the words say (shot.checks, set from the beat's words: \"twice\" 2, no number once), each pulling it back and driving it home, a moment's stillness after each; slid shut first if it was open; ends shut. With shot.hand, their own hand does it. Only a bolt.",
     "sink": "Something nobody can see sits on a bed: the mattress and covers sink at the foot, on the side nearer the door, and stay sunk. Beds only."
   },
   "shadow_moves": {

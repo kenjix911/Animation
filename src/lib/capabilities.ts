@@ -32,6 +32,53 @@ export const BOLT_SLIDE = /\b(slid\w*|lock\w*|bolt\w*)\b[^.]*\b(dead ?bolt|bolt|
 export const SHADOW = /\b(shadow|silhouette)s?\b/;
 // checking a bolt: trying it, again and again (PR 2: "I checked the deadbolt three times")
 export const BOLT_CHECK = /\b(check\w*|test\w*|tried|tries|try\w*|jiggl\w*|rattl\w*)\b[^.]*\b(dead ?bolt|bolt|latch|lock)s?\b/;
+// ...and how many times the words say it was checked: the shot's `checks` (show-words), each one a pull back and a drive
+// home in the close look at it (src/blender/motion.py). At most MAX_CHECKS: "a hundred times" is shown as many as that
+export const MAX_CHECKS = 6;
+const VAGUE = 3;  // "several times", "again and again": more than a couple
+const NUMBER: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, "a dozen": 12, "dozens of": 24, "a hundred": 100, "hundreds of": 200, "a thousand": 1000, "a million": 1e6 };
+const COUNTS: [RegExp, (m: RegExpMatchArray) => number][] = [
+  [/\b(once|twice|thrice)\b/g, (m) => ({ once: 1, twice: 2, thrice: 3 } as Record<string, number>)[m[1]!]!],
+  [/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a dozen|dozens of|a hundred|hundreds of|a thousand|a million) (?:more )?times\b/g,
+    (m) => /^\d+$/.test(m[1]!) ? Number(m[1]) : NUMBER[m[1]!]!],
+  [/\b(a couple of|couple of|a few|few|several|many|multiple|countless|a bunch of|a lot of) times\b/g, (m) => /couple/.test(m[1]!) ? 2 : VAGUE],
+  [/\b(double|triple|quadruple)[- ]?(?:check|test|tri)\w*/g, (m) => ({ double: 2, triple: 3, quadruple: 4 } as Record<string, number>)[m[1]!]!],
+  [/\b(?:again,? and again|over and over|repeatedly|(?:kept|keeps|keep) (?:on )?(?:check|test|try|tri|jiggl|rattl)\w*|(?:check|test)\w* and re-?(?:check|test)\w*)/g, () => VAGUE],
+];
+/** How many times the words say the bolt was checked: the count nearest the check, in its own clause ("I checked the
+ *  deadbolt three times before bed, but the floorboards creak": 3). No number with the check is once; no check is null.
+ *  `said` is the words that gave it ("" when none did). Not capped: the plan caps at MAX_CHECKS and says so. */
+export function checksSaid(text: string): { n: number; said: string } | null {
+  for (const sentence of text.toLowerCase().replace(/’/g, "'").split(/[.!?;]+/)) {
+    const m = BOLT_CHECK.exec(sentence);
+    if (!m) continue;
+    // the part of the sentence with the check in it: "..., but the knock came three times" counts something else
+    let start = 0;
+    let part = sentence;
+    for (const p of sentence.split(/,?\s+but\s+/)) {
+      const at = sentence.indexOf(p, start);
+      if (m.index! >= at && m.index! < at + p.length) { part = p; start = at; break; }
+      start = at + p.length;
+    }
+    // nearest the thing checked, not the verb: "I checked the window twice and the lock once" is once
+    const thing = /\b(dead ?bolt|bolt|latch|lock)s?\b/.exec(part.slice(Math.max(0, m.index! - start)));
+    const at = thing ? Math.max(0, m.index! - start) + thing.index + thing[0].length : m.index! - start;
+    let best: { n: number; said: string; d: number } | null = null;
+    for (const [re, value] of COUNTS) {
+      for (const c of part.matchAll(re)) {
+        const d = Math.abs(c.index! - at);
+        if (!best || d < best.d) best = { n: value(c), said: c[0], d };
+      }
+    }
+    return best ? { n: best.n, said: best.said } : { n: 1, said: "" };
+  }
+  return null;
+}
+/** 1 -> "once", 2 -> "twice", 3 -> "three times" (fix messages). */
+export function timesWord(n: number): string {
+  return n === 1 ? "once" : n === 2 ? "twice" : `${["three", "four", "five", "six"][n - 3] ?? n} times`;
+}
 // a hand working the bolt, a bed that sinks, the eyes, a breath (2026-12-15, the rest of the first Cadence package)
 export const HAND_BOLT = /\b(hand|finger)s?\b[^.]*\b(slid\w*|lock\w*|bolt\w*)/;
 export const SINK = /\b(mattress|bed|duvet|covers)\b[^.]*\b(sink|dent|depress|indent|dip|shift)\w*|\b(indentation|depress\w*|sinks? behind)\b|\bweight\b[^.]*\b(shift|mov|settl)\w*|\bsat down\b/;
@@ -48,7 +95,7 @@ const MOVES: { re: RegExp; capability: Can; how: string }[] = [
   { re: /\b(hand|finger)s?\b[^.]*\bturn\w*/,
     capability: "approximated", how: "the knob turns by itself, seen close: a hand on a knob isn't built (only on a bolt)" },
   { re: KNOB_TURN, capability: "supported", how: "the door's knob turns slowly by itself, seen close (object move handle-turn)" },
-  { re: BOLT_CHECK, capability: "supported", how: "the bolt is checked three times, seen close: slid shut, then pulled back and driven home twice (object move bolt-check; with shot.hand, their own hand)" },
+  { re: BOLT_CHECK, capability: "supported", how: "the bolt is checked as many times as the words say (once with no number, at most 6), seen close: pulled back and driven home each time, slid shut first if it was open (object move bolt-check, shot.checks; with shot.hand, their own hand)" },
   { re: BOLT_SLIDE, capability: "supported", how: "the bolt slides, seen close (object move bolt-lock or bolt-unlock)" },
   { re: SHADOW, capability: "supported", how: "the figure is seen only as its shadow: lit from the door, its long shadow crosses the floor toward the bed (shot.shadow)" },
   { re: SINK, capability: "supported", how: "the mattress sinks at the foot of the bed where something unseen sits, and stays sunk (object move sink)" },

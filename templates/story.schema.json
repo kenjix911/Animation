@@ -350,6 +350,12 @@
                   "properties": { "who": { "type": "string" }, "move": { "type": "string" } },
                   "description": "A character seen only as their shadow (vocabulary shadow_moves: approach, still), never in in_frame. Needs a room with a door and a bed."
                 },
+                "checks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6,
+                  "description": "A shot with a bolt-check: how many times the bolt is checked (pulled back and driven home), as the beat's words say (\"three times\", \"twice\", \"double-checked\"; no number: once). Set by show-the-words."
+                },
                 "hand": {
                   "type": "string",
                   "description": "A detail shot with a bolt move: whose hand slides it, seen close (their own arm reaches in). Never in in_frame."

@@ -100,6 +100,8 @@ export const ShotSchema = z.object({
   shadow: z.object({ who: z.string(), move: z.string() }).nullable().optional(),
   // ...and whose hand works the moving bolt of a detail shot, seen close: their own arm reaches in (never in in_frame)
   hand: z.string().optional(),
+  // ...and how many times a bolt-check works it: as the words say (show-words countChecks; PR 2)
+  checks: z.number().int().min(1).max(6).optional(),
   intent: z.enum(["establish", "show_thing", "show_number", "speaker", "reaction", "power", "weak_or_fall", "journey",
     "conversation", "feeling", "eyes", "reveal", "payoff"]).optional(),
 });
@@ -263,6 +265,8 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
         else if (move.startsWith("bolt-") && !(o.kind === "custom" && (o.parts ?? []).some((q: any) => q?.slides))) errors.push(`${at}: "${oid}" has no sliding bar to ${move}`);
         else if (move === "sink" && o.kind !== "bed" && o.kind !== "hospital-bed") errors.push(`${at}: only a bed sinks ("${oid}" is a ${o.kind})`);
       }
+      if (sh.checks !== undefined && !Object.values(sh.object_moves ?? {}).includes("bolt-check"))
+        errors.push(`${at}: ${sh.checks} checks, but no bolt is checked in this shot (object move bolt-check)`);
       if (sh.hand !== undefined) {
         const bolt = Object.values(sh.object_moves ?? {}).some((m) => String(m).startsWith("bolt-"));
         if (!ids.has(sh.hand)) errors.push(`${at}: the hand of unknown character "${sh.hand}"`);

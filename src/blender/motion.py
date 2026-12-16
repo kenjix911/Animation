@@ -22,8 +22,9 @@ from mathutils import Matrix, Vector
 
 KNOB_TURN = math.radians(80)  # a knob tried from the other side: most of a quarter turn, slowly
 BOLT_TRAVEL = 0.25            # a bolt's bar slides this share of its length: clear of the keeper, still on its plate
-BOLT_CHECKS = 3               # bolt-check: the hand works it this many times ("I checked the deadbolt three times", PR 2)
-CHECK_BACK = 0.7              # ...each check after the first pulls the bar back this share of its travel, then drives it home
+MIN_CHECK = 6                 # bolt-check: frames each check needs at least (a quarter second: back, home, still; 05-timing
+                              # warns when the words ask for more checks than a shot fits, with the same sum)
+CHECK_BACK = 0.7              # ...each check pulls the bar back this share of its travel, then drives it home
 LIGHT_COLOR = (1.0, 0.88, 0.72)  # the hall's warm light, from the door
 LIGHT_ENERGY = 8000.0         # watts: the light from the door is the one that counts in a shadow shot...
 ROOM_DIM = 0.15               # ...the room's own lights at this share then (at full they washed the shadow out)
@@ -193,10 +194,12 @@ def close_part(place, shot):
 
 # ----------------------------------------------------------------------------- a bolt that slides
 def _slide_bolt(place, oid, shots_moves):
-    """shots_moves: [(f0, n, "bolt-lock" | "bolt-unlock" | "bolt-check", hand)] in story order. The bar and its grip
-    start where the first move needs them (open before it locks or is checked) and keep each move's end. A check (PR 2,
-    "I checked the deadbolt three times"): BOLT_CHECKS deliberate tries, a moment's stillness after each: the first slides
-    it shut if it's open, each after that pulls it most of the way back and drives it home again. It ends shut."""
+    """shots_moves: [(f0, n, "bolt-lock" | "bolt-unlock" | "bolt-check", hand, checks)] in story order. The bar and its
+    grip start where the first move needs them (open before it locks; shut before it's unlocked or checked: it was locked
+    before) and keep each move's end. A check (PR 2, "I checked the deadbolt three times"): as many deliberate tries as
+    the words say (shot.checks), each pulling it most of the way back and driving it home, a moment's stillness after
+    each; if it was open it is slid shut first. It ends shut. A shot too short for them all shows as many as fit, and
+    says so."""
     root = getattr(place, "things", {}).get(oid)
     if root is None:
         return [f"{oid}: no such thing to slide"]
@@ -212,22 +215,32 @@ def _slide_bolt(place, oid, shots_moves):
         for o in bars:
             o.location.x = home[o.name] - travel * float(opened)
             o.keyframe_insert("location", index=0, frame=max(1, round(f)))
-    now = 1.0 if shots_moves[0][2] in ("bolt-lock", "bolt-check") else 0.0
+    now = 1.0 if shots_moves[0][2] == "bolt-lock" else 0.0
     key(1, now)
-    for f0, n, move, hand in shots_moves:
+    for f0, n, move, hand, checks in shots_moves:
         if move == "bolt-check":
             # the hand comes in over a sixth of a second or more (at 12% of the shot it was there in one frame), works it
             # to the cut, and is still on the grip as the picture changes
             a, b = f0 + max(6, int(n * 0.2)), f0 + n - max(2, int(n * 0.06))
-            seg = (b - a) / BOLT_CHECKS
-            for k in range(BOLT_CHECKS):
-                s0 = a + seg * k
+            opening = now > 0.0
+            fit = max(1, int((b - a) // MIN_CHECK) - (1 if opening else 0))
+            shown = min(checks, fit)
+            seg = (b - a) / (shown + (1 if opening else 0))
+            s0 = a
+            if opening:  # open: slid shut first (that's locking it, not a check)
                 key(s0, now)
-                key(s0 + 0.35 * seg, max(now, CHECK_BACK))  # back (or, open, not yet moved)
-                key(s0 + 0.7 * seg, 0.0)                     # driven home
-                now = 0.0                                    # ...and held still to the next
+                key(s0 + 0.7 * seg, 0.0)
+                now, s0 = 0.0, s0 + seg
+            for _k in range(shown):
+                key(s0, 0.0)
+                key(s0 + 0.35 * seg, CHECK_BACK)  # pulled back...
+                key(s0 + 0.7 * seg, 0.0)          # ...driven home, and held still to the next
+                s0 += seg
             key(b, 0.0)
-            line = f"{oid}: checked {BOLT_CHECKS} times (slid shut, then pulled back and driven home), frames {a}-{b}"
+            line = (f"{oid}: {'slid shut, then ' if opening else ''}checked {shown} time{'s' if shown != 1 else ''} "
+                    f"(pulled back and driven home), frames {a}-{b}")
+            if shown < checks:
+                line += f"; the words say {checks}, {shown} fit in this {n}-frame shot"
         else:
             a, b = f0 + int(n * 0.3), f0 + int(n * 0.75)
             key(a, move == "bolt-lock")
@@ -604,7 +617,8 @@ def key_all(shots, where, avatars, fps, height):
                 log.append(f"shot {shot['index']}: " + _turn_knob(place, oid, shot["f0"], shot["n"], doors_of(place)))
             elif move in ("bolt-lock", "bolt-unlock", "bolt-check"):
                 hand = avatars.get(shot.get("hand")) if shot.get("shot") == "detail" else None
-                bolts.setdefault((id(place), oid), (place, []))[1].append((shot["f0"], shot["n"], move, hand))
+                bolts.setdefault((id(place), oid), (place, []))[1].append((shot["f0"], shot["n"], move, hand,
+                                                                           int(shot.get("checks") or 1)))
             elif move == "sink":
                 doors = doors_of(place)
                 log.append(f"shot {shot['index']}: " + _sink_bed(place, oid, shot["f0"], shot["n"],

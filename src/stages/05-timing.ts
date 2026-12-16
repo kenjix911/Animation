@@ -11,6 +11,7 @@ import { isEvent, shotIntent } from "../lib/intent.ts";
 import { loopEnding, turnBeat } from "../lib/story-rules.ts";
 import { plantPayoff } from "../lib/payoff.ts";
 import { offCue } from "../lib/shot-cues.ts";
+import { timesWord } from "../lib/capabilities.ts";
 import { buildPlan4, TURN_PAUSE } from "../lib/plan4.ts";
 
 type Shot = { shot: string; cue?: string; effect?: string | null; sfx?: string | null; in_frame?: string[]; focus?: string | null; actions?: Record<string, string>; coverage?: boolean; [k: string]: unknown };
@@ -243,6 +244,35 @@ export function snapCut(t: number, words: { w: string; start: number; end: numbe
 
 /** The sound effects the app has files for (assets/audio/sfx): the round-4 sounds use what is there. */
 const sfxFiles = (root: string) => { const d = join(root, "assets", "audio", "sfx"); return existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".wav")).map((f) => f.slice(0, -4)) : []; };
+
+/** How many checks of a bolt fit in a shot this many frames long (src/blender/motion.py, the same sums): the hand takes
+ *  a quarter second or a fifth of the shot to come in, the last frames hold at the cut, a check takes MIN_CHECK frames,
+ *  and a bolt that was open is slid shut first. */
+export const MIN_CHECK = 6;
+export function checksFit(frames: number, openBefore: boolean): number {
+  const span = frames - Math.max(2, Math.floor(frames * 0.06)) - Math.max(6, Math.floor(frames * 0.2));
+  return Math.max(1, Math.floor(span / MIN_CHECK) - (openBefore ? 1 : 0));
+}
+/** A bolt checked more times than its shot fits: one warning each (the render shows as many as fit). Shots in film order
+ *  with their frames; a bolt starts open only if its first move locks it, as in motion.py. */
+export function checkMisses(shots: { location?: string | null; object_moves?: Record<string, string>; checks?: number }[], frames: number[],
+  beats: string[], fps: number): string[] {
+  const out: string[] = [];
+  const state = new Map<string, "open" | "shut">();
+  shots.forEach((sh, i) => {
+    for (const [oid, move] of Object.entries(sh.object_moves ?? {})) {
+      if (!move.startsWith("bolt-")) continue;
+      const key = `${sh.location ?? ""}/${oid}`;
+      const before = state.get(key) ?? (move === "bolt-lock" ? "open" : "shut");
+      if (move === "bolt-check") {
+        const want = sh.checks ?? 1, fit = checksFit(frames[i]!, before === "open");
+        if (want > fit) out.push(`${beats[i]} shot ${i + 1}: the words say the ${oid} is checked ${timesWord(want)}, but ${fit} fit in its ${(frames[i]! / fps).toFixed(1)} s shot: ${fit} shown`);
+      }
+      state.set(key, move === "bolt-unlock" ? "open" : "shut");
+    }
+  });
+  return out;
+}
 
 export function run(jobDir: string) {
   const root = process.cwd();
@@ -553,6 +583,9 @@ export function run(jobDir: string) {
   const beatOf = story.beats.flatMap((b) => b.shots.map(() => b.id));
   for (const m of offCue(flat.map((sh, i) => ({ ...(sh as any), beat: beatOf[i]! })), shotStarts, shotFrames.map((f) => f / FPS), voiced))
     (/aren't said/.test(m) ? warnings : errors).push(m);
+  // a bolt checked as many times as the words say (PR 2): more than its shot fits is said, not hidden (motion.py shows
+  // as many as fit)
+  warnings.push(...checkMisses(flat as never, shotFrames, beatOf, FPS));
   const cameras = planCameras(story as never, words);
   const timeline = {
     fps: FPS,

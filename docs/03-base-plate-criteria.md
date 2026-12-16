@@ -811,6 +811,10 @@ below the hip joint. These legs are half a real person's, so furniture is sized 
   beat is a warning (`offCue`, `src/lib/shot-cues.ts`). The fix is in the plan's cue and the cut, never in the audio
   (no delay on the voice). The storyboard and the picture check judge a still by those words, not the
   whole beat's.
+- A bolt is checked as many times as the words say (PR 2, 2026-12-15: "I checked the deadbolt three times" was three
+  whatever the words said): "three times" 3, "twice" 2, "double-checked" 2, "again and again" 3, no number once, at most
+  6 (`shot.checks`, set by show-the-words; a planner's other count is put right). Each check is pulled back and
+  driven home with a moment's stillness after; a shot too short for them shows as many as fit and 05-timing warns.
 - The visual check (check.py): whoever the narrator names during a shot, and who is in it, can be seen (an error,
   "cast"); a fire the words name has its flames in the frame in at least one shot of the beat in the burning place
   (an error, "event"; behind something in every shot is a warning). Smart repair tries a closer or wider shot on the

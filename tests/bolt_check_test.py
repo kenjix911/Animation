@@ -1,8 +1,9 @@
 # "I checked the deadbolt three times" (PR 2, 2026-12-15), in real Blender: a slide bolt and a figure built from cubes,
-# a bolt-check keyed by motion.key_all and read back frame by frame. The bar is driven home three times (slid shut from
-# open, then pulled back and driven home twice), held still after each, ends shut; the figure's own hand keeps hold of
-# the grip through all three; a light is on the bolt in its shot only. A check of a bolt already shut pulls it back
-# three times. Run: blender --background --python-exit-code 1 --python tests/bolt_check_test.py
+# a bolt-check keyed by motion.key_all and read back frame by frame. Checked as many times as the words say (shot.checks,
+# set by show-words): "three times" is pulled back and driven home three times, held still after each, ending shut;
+# the figure's own hand keeps hold of the grip through all of them; a light is on the bolt in its shot only. "Twice" is
+# two; no count is once; a bolt left open by an earlier shot is slid shut first, then checked; more checks than a short
+# shot fits shows as many as fit and says so. Run: blender --background --python-exit-code 1 --python tests/bolt_check_test.py
 import os
 import sys
 from types import SimpleNamespace
@@ -58,14 +59,6 @@ av = SimpleNamespace(id="figure", arm=arm, spec={"scale": 1.0})
 bpy.context.view_layer.update()
 
 F0, N = 20, 32  # 1.33 s, the bolt shot of the fixture ("three times before")
-shots = [
-    {"index": 0, "f0": 1, "n": 19, "shot": "establishing", "in_frame": []},
-    {"index": 1, "f0": F0, "n": N, "shot": "detail", "subject": "deadbolt", "in_frame": [], "object_moves": {"deadbolt": "bolt-check"}, "hand": "figure"},
-    {"index": 2, "f0": F0 + N, "n": 24, "shot": "establishing", "in_frame": []},
-]
-log = motion.key_all(shots, {s["index"]: place for s in shots}, {"figure": av}, 24, lambda a: 6.0)
-assert any("checked 3 times" in line and "hand slides it" in line for line in log), log
-
 home = 0.2
 travel = motion.BOLT_TRAVEL * bar.dimensions.x
 
@@ -80,33 +73,63 @@ def opened(f):
     return (home - bar.location.x) / travel  # 0 shut, 1 all the way open
 
 
+def backs(series):
+    """Times it is pulled back from shut, most of the way (it shows)."""
+    out, shut = 0, series[0] < 0.02
+    for v in series:
+        if shut and v > 0.5:
+            out, shut = out + 1, False
+        elif v < 0.02:
+            shut = True
+    return out
+
+
+def stills(series):
+    """Runs of frames held shut (a moment's stillness after each time it is driven home)."""
+    runs, k = [], 0
+    for v in series:
+        if v < 0.02:
+            k += 1
+        elif k:
+            runs.append(k)
+            k = 0
+    return runs + [k] if k else runs
+
+
+def reset():
+    for o in (bar, grip):
+        o.animation_data_clear()
+        o.location.x = home if o is bar else -0.1
+
+
+def run(moves):
+    """moves: [(f0, n, move, checks)]; returns the log."""
+    reset()
+    shots_ = []
+    for i, (f0, n, move, checks) in enumerate(moves):
+        sh = {"index": i, "f0": f0, "n": n, "shot": "detail", "subject": "deadbolt", "in_frame": [], "object_moves": {"deadbolt": move}}
+        if checks is not None:
+            sh["checks"] = checks
+        shots_.append(sh)
+    return motion.key_all(shots_, {x["index"]: place for x in shots_}, {}, 24, lambda a: 6.0)
+
+
+# ---- the fixture: "I checked the deadbolt three times", the figure's own hand on the grip
+shots = [
+    {"index": 0, "f0": 1, "n": 19, "shot": "establishing", "in_frame": []},
+    {"index": 1, "f0": F0, "n": N, "shot": "detail", "subject": "deadbolt", "in_frame": [], "object_moves": {"deadbolt": "bolt-check"},
+     "hand": "figure", "checks": 3},
+    {"index": 2, "f0": F0 + N, "n": 24, "shot": "establishing", "in_frame": []},
+]
+log = motion.key_all(shots, {s["index"]: place for s in shots}, {"figure": av}, 24, lambda a: 6.0)
+assert any("checked 3 times" in line and "hand slides it" in line and "slid shut" not in line for line in log), log
 series = [opened(f) for f in range(F0, F0 + N)]
-assert series[0] > 0.99, f"open when the shot starts (the package: Unlocked, then Locked): {series[0]:.2f}"
+assert series[0] < 0.02, f"shut when the shot starts (it was locked before; the words say checked): {series[0]:.2f}"
 assert abs(opened(F0 + N - 1)) < 1e-3 and abs(opened(F0 + N + 10)) < 1e-3, "shut at the end, and stays shut"
-# driven home three times: each time it reaches shut (from open, or from pulled back), counted once
-homes, was_out = 0, True
-for v in series:
-    if was_out and v < 0.02:
-        homes += 1
-        was_out = False
-    elif v > 0.3:
-        was_out = True
-assert homes == 3, f"driven home three times: {homes} ({[round(v, 2) for v in series]})"
-# pulled back twice in between, most of the way (it shows), never further than open
-shut_at = next(i for i, v in enumerate(series) if v < 0.02)
-backs = sum(1 for i in range(shut_at + 1, len(series) - 1) if series[i] >= series[i - 1] and series[i] > series[i + 1] and series[i] > 0.5)
-assert backs == 2, f"pulled back twice: {backs} ({[round(v, 2) for v in series]})"
-assert max(series) <= 1.0 + 1e-6
-# deliberate: a moment's stillness after each time it is driven home (at least two frames shut before it moves again)
-runs, k = [], 0
-for v in series:
-    if v < 0.02:
-        k += 1
-    elif k:
-        runs.append(k)
-        k = 0
-runs.append(k)
-assert len([r for r in runs if r >= 2]) == 3, f"held still after each: {runs}"
+assert backs(series) == 3, f"pulled back three times: {[round(v, 2) for v in series]}"
+assert max(series) <= motion.CHECK_BACK + 1e-3, "pulled most of the way back, never off its plate"
+runs = stills(series)
+assert len([r for r in runs[1:] if r >= 2]) == 3, f"held still after each of the three: {runs}"
 
 # the hand: not before the shot, comes in from out of the picture, on the grip through all three, gone after
 hand = bpy.data.objects["figure_reach_arm"]
@@ -125,6 +148,7 @@ for f in range(F0, F0 + N):
     if first is not None:
         assert d < 0.3, f"keeps hold of the grip through the checks: frame {f}, {d:.2f}"
 assert first is not None and first - F0 >= 4, f"the reach takes a moment (not one frame): frame {first}"
+assert first - F0 <= 6, f"on the grip before the first check (frame {first - F0})"
 at(F0 + N)
 assert hand.hide_render, "gone after its shot"
 
@@ -137,19 +161,24 @@ assert lamp.data.energy == 0
 at(F0 + N + 2)
 assert lamp.data.energy == 0
 
-# checked when it was already shut (locked in an earlier shot): pulled back and driven home three times
-for o in (bar, grip):
-    o.animation_data_clear()
-    o.location.x = home if o is bar else -0.1
-shots2 = [
-    {"index": 0, "f0": 1, "n": 24, "shot": "detail", "subject": "deadbolt", "in_frame": [], "object_moves": {"deadbolt": "bolt-lock"}},
-    {"index": 1, "f0": 25, "n": 32, "shot": "detail", "subject": "deadbolt", "in_frame": [], "object_moves": {"deadbolt": "bolt-check"}},
-]
-motion.key_all(shots2, {s["index"]: place for s in shots2}, {}, 24, lambda a: 6.0)
-series2 = [opened(f) for f in range(25, 57)]
-assert series2[0] < 0.02, "shut from the lock before it"
-assert sum(1 for i in range(1, len(series2) - 1) if series2[i] >= series2[i - 1] and series2[i] > series2[i + 1] and series2[i] > 0.5) == 3, \
-    f"pulled back three times: {[round(v, 2) for v in series2]}"
-assert series2[-1] < 0.02
-print(f"bolt check: driven home 3 times, pulled back twice, held after each {runs}, the hand on the grip from frame {first - F0}; "
-      "already shut: tried 3 times")
+# ---- "twice": two; no count (the words give no number): once
+for checks, want in ((2, 2), (None, 1), (1, 1), (4, 4)):
+    log = run([(F0, N, "bolt-check", checks)])
+    got = backs([opened(f) for f in range(F0, F0 + N)])
+    assert got == want, f"checks={checks}: pulled back {got} times, want {want} ({log})"
+    assert f"checked {want} time" in " ".join(log), log
+
+# ---- left open by an earlier shot (unlocked), then checked twice: slid shut first (locking it), then two checks
+log = run([(1, 19, "bolt-unlock", None), (F0, N, "bolt-check", 2)])
+s3 = [opened(f) for f in range(F0, F0 + N)]
+assert s3[0] > 0.99, f"open as the unlock left it: {s3[0]:.2f}"
+assert backs(s3) == 2 and s3[-1] < 0.02, f"slid shut, then pulled back twice: {[round(v, 2) for v in s3]}"
+assert any("slid shut, then checked 2 times" in line for line in log), log
+
+# ---- more than the shot fits (20 frames: 12 between the reach and the cut, 6 a check): as many as fit, said in the log
+log = run([(F0, 20, "bolt-check", 6)])
+s4 = [opened(f) for f in range(F0, F0 + 20)]
+assert backs(s4) == 2, f"two fit: {[round(v, 2) for v in s4]}"
+assert any("the words say 6, 2 fit in this 20-frame shot" in line for line in log), log
+print(f"bolt check: as many as the words say (3, 2, 1 with no number, 4), held still after each {runs[1:]}, the hand on the "
+      f"grip from frame {first - F0}; open before: slid shut, then checked; 6 in a 20-frame shot: 2, and the log says so")

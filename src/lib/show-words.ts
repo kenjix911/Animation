@@ -7,7 +7,7 @@
 // - a prop in someone's hands has a reason (the words name it, the action uses it, it lights the dark, it's their job);
 // - a sound effect only with what makes that sound on screen; camera shake only for an impact in the words.
 // fixStory() repairs a directed plan (the director calls it); problems() lists what's still wrong (03-check errors).
-import { PEEK } from "./capabilities.ts";
+import { checksSaid, MAX_CHECKS, PEEK, timesWord } from "./capabilities.ts";
 import { worthKeeping } from "./library.ts";
 import { fixScenes } from "./scene-fixes.ts";
 import { namedThings, syncShots } from "./sync.ts";
@@ -893,6 +893,28 @@ export function fixStory(s: Story, comedy = false): string[] {
   }
 }
 
+/** A bolt checked as many times as the words say (PR 2, owner 2026-12-15: "make the bolt check count match the words"):
+ *  every bolt-check shot gets `checks` from its beat's narration ("three times" 3, "twice" 2, "double-checked" 2, "again
+ *  and again" 3, no number once), at most MAX_CHECKS; a shot with no bolt-check carries none. */
+function countChecks(s: Story, fixes: string[]) {
+  for (const b of s.beats) {
+    b.shots.forEach((sh, i) => {
+      const x = sh as { object_moves?: Record<string, string>; checks?: number };
+      const oid = Object.entries(x.object_moves ?? {}).find(([, m]) => m === "bolt-check")?.[0];
+      if (!oid) {
+        if (x.checks !== undefined) { delete x.checks; fixes.push(`${b.id} shot ${i + 1}: no bolt is checked here, so no count of checks`); }
+        return;
+      }
+      const said = checksSaid(b.narration ?? "");
+      const n = Math.min(MAX_CHECKS, said?.n ?? 1);
+      if (x.checks === n) return;
+      x.checks = n;
+      fixes.push(`${b.id} shot ${i + 1}: ${said?.said ? `the words say "${said.said}"` : "the words give no number"}: the ${oid} is checked ${timesWord(n)}`
+        + (said && said.n > MAX_CHECKS ? ` (at most ${MAX_CHECKS} in one close look)` : ""));
+    });
+  }
+}
+
 function fixPlan(s: Story, comedy = false): string[] {
   const fixes: string[] = [];
   placeLooks(s, fixes);  // (first: the close-ups below look for the bakery's oven)
@@ -901,6 +923,7 @@ function fixPlan(s: Story, comedy = false): string[] {
   spreadTo(s, fixes);
   builtStreets(s, fixes);
   fireCrews(s, fixes);
+  countChecks(s, fixes);
   const locs = s.locations ?? [];
   const year = storyYear(s);
   const firedAt = new Set<string>();

@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { spoken } from "./story.ts";
-import { BOLT_CHECK, BOLT_SLIDE, EYES, EYES_DART, GASP, HAND_BOLT, HOLD_BREATH, judge, KNOB_TURN, ONE_EYE, PEEK, SHADOW, SINK, type Can } from "./capabilities.ts";
+import { BOLT_CHECK, BOLT_SLIDE, checksSaid, EYES, EYES_DART, GASP, HAND_BOLT, HOLD_BREATH, judge, KNOB_TURN, MAX_CHECKS, ONE_EYE, PEEK, SHADOW, SINK, timesWord, type Can } from "./capabilities.ts";
 
 export const PRODUCTION_SCHEMA = "story-shorts.production/1";
 export type Preset = "scary" | "funny" | "history" | "facts";
@@ -803,7 +803,7 @@ function moveOf(p: Production, beatId: string, text: string): string | null {
   const st = p.props.filter((x) => x.use.shape === "bolt").flatMap((x) => x.states).find((s) => s.beat === beatId);
   const unlock = st ? /\bun-?locked|open/i.test(st.to) : /\bunlock|slides? (back|open)|\bopen/.test(t);
   if (unlock) return "bolt-unlock";
-  // locked, and the words say it was checked ("I checked the deadbolt three times"): tried three times, ending shut
+  // locked, and the words say it was checked ("I checked the deadbolt three times"): tried as many times, ending shut
   const b = p.beats.find((x) => x.id === beatId);
   return BOLT_CHECK.test(t) || BOLT_CHECK.test(spoken(b?.text).toLowerCase()) ? "bolt-check" : "bolt-lock";
 }
@@ -859,7 +859,9 @@ function stageMoves(story: Plan, p: Production): string[] {
         if (move === "handle-turn" && o.kind !== "door") continue;
         if (move !== "handle-turn" && !(o.parts ?? []).some((q: any) => q?.slides)) continue;
         (sh.object_moves ??= {})[oid] = move;
-        fixes.push(`${b.id}: ${move === "handle-turn" ? `the ${x.name.toLowerCase()} turns slowly` : `the ${x.name.toLowerCase()} ${move === "bolt-check" ? "is checked three times, ending shut" : `slides ${move === "bolt-lock" ? "shut" : "open"}`}`} in the close look at it`);
+        // checked as many times as the words say (the same count show-words' countChecks gives: the beat's spoken words)
+        if (move === "bolt-check") sh.checks = Math.min(MAX_CHECKS, checksSaid(spoken(b.text))?.n ?? 1);
+        fixes.push(`${b.id}: ${move === "handle-turn" ? `the ${x.name.toLowerCase()} turns slowly` : `the ${x.name.toLowerCase()} ${move === "bolt-check" ? `is checked ${timesWord(sh.checks)}, ending shut` : `slides ${move === "bolt-lock" ? "shut" : "open"}`}`} in the close look at it`);
         withHand(sh, x.name.toLowerCase());
         break;
       }
