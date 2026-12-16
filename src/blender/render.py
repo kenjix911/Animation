@@ -29,6 +29,7 @@ import crowd  # noqa: E402
 import places  # noqa: E402
 import props  # noqa: E402
 import motion  # noqa: E402  (things that move by themselves, a character seen only as a shadow: 2026-12-15)
+import covers  # noqa: E402  (covers laid over someone lying in bed: PR 2, 2026-12-15)
 from common import ROOT, box, ease, load_json, material, noise, rgb  # noqa: E402
 
 PLACE = bedroom  # the place the current shot is filmed in (places.py or a built location); set per shot in main()
@@ -503,7 +504,10 @@ def stage(story, shot, avatars, kinds):
         to_foot = Vector((-math.sin(brz), math.cos(brz), 0.0))
         if pose == "sleep":
             at = Vector((bed["x"], bed["head_y"], 0.0)) + to_foot * (0.35 + rig_height(av) * s)
-            out[cid] = (Vector((at.x, at.y, bed["top"] + 0.5 * s)), brz, True)
+            # lying on the mattress, under the covers (covers.py lays them over the body): the back on the mattress's
+            # top, not on the bed's top surface (that was its covers: the body lay 0.16 studs over them, PR 2)
+            out[cid] = (Vector((at.x, at.y, covers.mattress_top(PLACE, bed) + covers.back_depth(av) * s + 0.02)), brz, True)
+            shot.setdefault("_beds", {})[cid] = bed
         elif pose == "sit":
             z = bed["top"] + 0.4 * s - hip_height(av) * s
             at = Vector((bed["x"], bed["head_y"], 0.0)) + to_foot * 1.85
@@ -1513,6 +1517,9 @@ def cine(shot, in_avs, focus, f0, n):
         side = 1 if shot["camera"]["az"] >= 0 else -1
     O, w, back, front, h, indoor = _place_box()
     owners = {o.name for av in in_avs for o in av.arm.users_collection[0].all_objects}
+    # someone lying in bed under covers laid over them (covers.py): the covers are part of what's filmed, never
+    # something in the way (the camera of a high angle on a sleeper slid in front of them, into the body: PR 2)
+    owners |= {o.name for o in bpy.data.objects if "_tucked" in o.name}
     out = []
     if kind in ("establishing", "aerial"):
         # whoever is in the shot stays in it, small (docs/03): outdoors the facts video's added views of the street
@@ -2346,6 +2353,10 @@ def main():
 
     # nobody passes through anybody (round 5): before thrown things and cameras, which work from where people stand
     separate_characters(sc, shots, avatars, where)
+    # covers over whoever lies in a bed, from their pose in each shot (covers.py); before motion, so a sinking mattress
+    # takes them down with it
+    for line in covers.tuck_all(shots, where, avatars, {s_["index"]: list((s_.get("_beds") or {}).items()) for s_ in shots}):
+        print(f"COVERS {line}", flush=True)
     # a knob turning, a bolt sliding, a figure seen only as its shadow (motion.py): from the places as built and posed
     for line in motion.key_all(shots, where, avatars, FPS, lambda av: rig_height(av) * av.spec["scale"]):
         print(f"MOTION {line}", flush=True)

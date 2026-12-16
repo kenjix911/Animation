@@ -22,8 +22,11 @@ POSES = {
             "Lowerarm.L": (102, 0, 0), "Lowerarm.R": (102, 0, 0), "Uppertorso": (-4, 0, 0)},  # hands on top of the blanket
     "chair": {"Upperleg.L": (90, 0, 0), "Upperleg.R": (90, 0, 0), "Lowerleg.L": (-90, 0, 0), "Lowerleg.R": (-90, 0, 0),
               "Upperarm.L": (24, 0, 8), "Upperarm.R": (24, 0, -8), "Lowerarm.L": (58, 0, 0), "Lowerarm.R": (58, 0, 0)},  # on a chair, hands in the lap
-    "sleep": {"Upperarm.L": (8, 0, -8), "Upperarm.R": (8, 0, 8), "Lowerarm.L": (125, 0, 0), "Lowerarm.R": (125, 0, 0),
-              "Head": (0, 10, 0)},  # arms folded on the chest, above the blanket
+    # lying under the covers (PR 2, 2026-12-15): the arms along the body, hands by the hips, all under the covers (the
+    # arms folded on the chest stood up out of the bed like hands holding something invisible); the chin a little down,
+    # the head resting a little to one side on the pillow
+    "sleep": {"Upperarm.L": (4, 0, 3), "Upperarm.R": (4, 0, -3), "Lowerarm.L": (12, 0, 0), "Lowerarm.R": (12, 0, 0),
+              "Uppertorso": (12, 0, 0), "Head": (-6, 8, 0)},  # (the shoulders up on the pillow's end, the head on it)
     "point": {"Upperarm.L": (0, 0, 6), "Upperarm.R": (55, 0, -25), "Lowerarm.R": (5, 0, 0), "Head": (-14, -10, 0)},
     "stomp": {"Upperarm.L": (0, 0, 55), "Upperarm.R": (0, 0, -55), "Lowerarm.L": (20, 0, 0), "Lowerarm.R": (20, 0, 0)},
     "fall": {"Uppertorso": (-20, 0, 0), "Upperarm.L": (20, 0, 140), "Upperarm.R": (20, 0, -140), "Head": (-10, 0, 0)},
@@ -321,8 +324,15 @@ def act(pose, action, t, sec, seed, ctx):
         _add(pose, "Head", dx=8 * hop)
     else:
         root_dz, root_dy = _story_action(pose, action, t, sec, seed, ctx, root_dz, root_dy)
+    if not awake:  # under the covers: whatever the action, the arms and legs stay down along the body (a gasp's hands
+        # jumping up would lift them through the covers); the head, the face and the chest still act
+        for b in ARMS_LEGS:
+            pose[b] = POSES["sleep"].get(b, (0.0, 0.0, 0.0))
     return root_dz, root_dy, scale
 
+
+ARMS_LEGS = ("Upperarm.L", "Upperarm.R", "Lowerarm.L", "Lowerarm.R", "Hand.R",
+             "Upperleg.L", "Upperleg.R", "Lowerleg.L", "Lowerleg.R")
 
 # ----------------------------------------------------------------------------- actions that tell a story (owner, 2026-11-30)
 # "The models don't look like they're doing anything... I need connection." Each one eases in, then keeps living.
