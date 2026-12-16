@@ -7,6 +7,7 @@
 // - a prop in someone's hands has a reason (the words name it, the action uses it, it lights the dark, it's their job);
 // - a sound effect only with what makes that sound on screen; camera shake only for an impact in the words.
 // fixStory() repairs a directed plan (the director calls it); problems() lists what's still wrong (03-check errors).
+import { PEEK } from "./capabilities.ts";
 import { worthKeeping } from "./library.ts";
 import { fixScenes } from "./scene-fixes.ts";
 import { namedThings, syncShots } from "./sync.ts";
@@ -524,6 +525,17 @@ function showNamed(s: Story, fixes: string[]) {
         if (["sneak", "sneak-in"].includes(sh.actions?.[who] ?? "") && [undefined, "neutral", "happy", "grin"].includes((sh as any).faces?.[who])) {
           (sh as any).faces = { ...((sh as any).faces ?? {}), [who]: "worried" };
           fixes.push(`${b.id}: ${who} sneaks: worried`);
+        }
+      }
+      // peeking over the covers (PR 2, "I slowly peek over the covers"): whoever lies in bed in this beat lifts their head
+      // and looks over the covers, in their close-up if there is one (filmed from the foot of the bed: covers.py). Only
+      // someone already lying in bed: a bed isn't invented for it
+      if (PEEK.test(p) && !b.shots.some((sh) => sh.actions?.[who] === "peek-over-covers")) {
+        const lying = b.shots.filter((sh) => sh.in_frame.includes(who) && (sh as any).poses?.[who] === "sleep");
+        const sh = lying.find((x) => x.shot === "close-up-reaction" && x.focus === who) ?? lying[0];
+        if (sh) {
+          sh.actions = { ...(sh.actions ?? {}), [who]: "peek-over-covers" };
+          fixes.push(`${b.id}: the words say ${who} peeks over the covers: lying in bed, the head comes up over them`);
         }
       }
       // searching: looking around (or along the ground)

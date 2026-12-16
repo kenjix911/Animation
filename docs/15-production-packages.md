@@ -146,6 +146,8 @@ plus the gaps no block covers yet, each with the faithful stand-in the plan uses
 | the eyes in extreme close-up, eyes darting | **supported** (2026-12-15): an extreme close-up (`intent: "eyes"`): the face fills the picture edge to edge, its eyes large at the top, the mouth at the foot for the breath, the camera aimed at the face itself and moving with it; with `look-around` the eyes glance from side to side (the face picture above the line between mouth and eyes slides sideways; the mouth stays) |
 | one eye in extreme close-up | approximated: that close-up of the face (one eye alone would hide the held breath; in a tall picture both eyes can't fill it without the face round them) |
 | holding a breath, exhaling, a gasp | **supported** (2026-12-15): actions `hold-breath` (chest up, chin up, dead still, lips pressed; then the shoulders drop, the head sinks and the mouth opens) and `gasp` (the head snaps back, the hands jump, the mouth flies open and stays open) |
+| lying under the covers, huddled under a duvet | **supported** (PR 2, 2026-12-15): the sleeper lies on the mattress, arms down along the body, head on the pillow; for each shot `src/blender/covers.py` lays covers over the body as posed in it (they rise and settle with it, frame by frame), the sheet turned down under the chin, the face always out. The bed's own flat duvet is hidden for those frames (before: lying on top of it, hands up by the face) |
+| peeking over the covers | **supported** (PR 2, 2026-12-15): action `peek-over-covers`, lying in bed (pose `sleep`, a place with a bed): the head comes up off the pillow in small nervous pushes, chin tucked, eyes over the covers and darting, then sinks back a little; filmed low from beyond the feet, the covers across the bottom of the picture (`covers.film`). With the big avatar head the face is never wholly behind the covers: the shot is the head rising over them |
 | slow breathing, a blink | approximated: always there but small (the idle breathing, the automatic blink) |
 | indoor fog, lens tricks (rack focus, vignette) | approximated: light, mood and the camera moves the vocabulary has |
 
@@ -181,8 +183,9 @@ The plan names them as data; the validator (`src/lib/story.ts`) refuses anything
 - A turning knob gets a grip bar (a knob is round: its turn didn't show) and a small warm light for its shot (dark
   brass in a dark room was black).
 
-The names are in `assets/vocabulary.json` (`object_moves`, `shadow_moves`, actions `hold-breath` and `gasp`). The
-package's rules put them on the shots (`stageMoves` with the hand, `stageBody` for the eyes, the breath and the bed,
+The names are in `assets/vocabulary.json` (`object_moves`, `shadow_moves`, actions `hold-breath`, `gasp` and
+`peek-over-covers`). The package's rules put them on the shots (`stageMoves` with the hand, `stageBody` for the eyes,
+the breath, a peek over the covers (on a close-up of someone in bed; one the world state leaves up is taken off) and the bed,
 and the silhouette pass for shadows). The director (`01-direct.ts`, scripts and packages) may use them too: each shot
 of its plan may carry `move` (with `subject`), `hand`, `shadow_of` / `shadow_move` and `eyes`; anything the place or
 the shot can't stage is dropped and said. The preset writer (`01-write.ts`) can't: its ready-made places (the

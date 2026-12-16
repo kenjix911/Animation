@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { spoken } from "./story.ts";
-import { BOLT_SLIDE, EYES, EYES_DART, GASP, HAND_BOLT, HOLD_BREATH, judge, KNOB_TURN, ONE_EYE, SHADOW, SINK, type Can } from "./capabilities.ts";
+import { BOLT_SLIDE, EYES, EYES_DART, GASP, HAND_BOLT, HOLD_BREATH, judge, KNOB_TURN, ONE_EYE, PEEK, SHADOW, SINK, type Can } from "./capabilities.ts";
 
 export const PRODUCTION_SCHEMA = "story-shorts.production/1";
 export type Preset = "scary" | "funny" | "history" | "facts";
@@ -644,6 +644,13 @@ export function applyProduction(story: Plan, p: Production): string[] {
     }
     if (lying.length) fixes.push(`${c.name} stays in bed under the covers in ${lying.join(", ")} (the package puts them there and nothing gets them up)`);
   }
+  // a peek over the covers is done lying in bed: one on someone the world state left up is taken off, and said (the
+  // trace then calls the peek approximated)
+  for (const b of story.beats ?? []) for (const sh of b.shots ?? []) for (const [id, act] of Object.entries(sh.actions ?? {})) {
+    if (act !== "peek-over-covers" || sh.poses?.[id] === "sleep") continue;
+    delete sh.actions[id];
+    fixes.push(`${b.id}: ${p.characters.find((c) => c.id === id)?.name ?? id} isn't in bed here: no peek over the covers`);
+  }
   return fixes;
 }
 
@@ -658,9 +665,11 @@ const LOOKS = ["close-up-reaction", "detail", "insert-prop"];
 const propsIn = (p: Production, text: string) => p.props.filter((x) => [x.name.toLowerCase().split(" ").pop()!, x.use.part, x.use.kind]
   .some((w) => w && w !== "custom" && new RegExp(`\\b${w.replace(/[^a-z0-9]/g, "")}s?\\b`).test(text.toLowerCase())));
 const faceFor = (t: string) => /terrif|fear|scared|panic|gasp|horror|frozen|freez/i.test(t) ? "scared" : /shock|surpris/i.test(t) ? "shocked" : "worried";
-type Body = "eyes" | "dart" | "hold-breath" | "gasp";
-/** What of the body an event asks to see: the eyes (held on, or darting about), a held breath let out, a gasp. */
-const bodyOf = (t: string): Body | null => EYES.test(t) ? (EYES_DART.test(t) ? "dart" : "eyes") : HOLD_BREATH.test(t) ? "hold-breath" : GASP.test(t) ? "gasp" : null;
+type Body = "eyes" | "dart" | "hold-breath" | "gasp" | "peek-over-covers";
+/** What of the body an event asks to see: a peek over the covers, the eyes (held on, or darting about), a held breath
+ *  let out, a gasp. */
+const bodyOf = (t: string): Body | null => PEEK.test(t) ? "peek-over-covers" : EYES.test(t) ? (EYES_DART.test(t) ? "dart" : "eyes")
+  : HOLD_BREATH.test(t) ? "hold-breath" : GASP.test(t) ? "gasp" : null;
 /** Whether a close-up shows it: an extreme close-up of the eyes, the eyes darting (look-around), the action. */
 const shows = (sh: any, want: Body) => want === "eyes" ? sh.intent === "eyes"
   : want === "dart" ? sh.actions?.[sh.focus] === "look-around" : sh.actions?.[sh.focus] === want;
@@ -687,6 +696,12 @@ function carry(story: Plan, p: Production, b: ProdBeat, e: ProdEvent, shots: any
     const sinking = idx((sh) => Object.values(sh.object_moves ?? {}).includes("sink"));
     if (sinking.length) return { at: sinking, exact: true, why: "" };
     return { at: idx((sh) => sh.location === b.location || !b.location), exact: false, why: "the bed doesn't sink: no shot of the beat looks at it" };
+  }
+  // a peek over the covers: the shot in which they peek (lying in bed: covers.py films it from the foot of the bed). Not
+  // the duvet as a prop: "Peeking over duvet edge" is about the face coming up over it
+  if (PEEK.test(t)) {
+    const peeking = idx((sh) => Object.entries(sh.actions ?? {}).some(([id, a]) => a === "peek-over-covers" && visible.has(id)));
+    if (peeking.length) return { at: peeking, exact: true, why: "" };
   }
   const props = propsIn(p, t);
   if (props.length) {
@@ -852,7 +867,7 @@ function stageMoves(story: Plan, p: Production): string[] {
 
 /** The eyes, a breath, a gasp, a bed that sinks (2026-12-15): each such must-see event goes on the shot of its beat
  *  that can carry it. The beat's close-up becomes an extreme close-up of the eyes, or its person gets the action
- *  (eyes darting: look-around; hold-breath; gasp), one such action per close-up (a second one takes the beat's next
+ *  (eyes darting: look-around; hold-breath; gasp; a peek over the covers, lying in bed), one such action per close-up (a second one takes the beat's next
  *  close-up, or stays approximated); a mattress sinks in the beat's shot that looks at the bed, else its first in that
  *  room (motion.py dents it there and it stays dented). */
 function stageBody(story: Plan, p: Production): string[] {
@@ -886,11 +901,15 @@ function stageBody(story: Plan, p: Production): string[] {
         fixes.push(`${b.id}: an extreme close-up of ${nameOf(sh.focus)}'s eyes`);
         continue;
       }
-      const sh = close.find((q) => !claimed.has(q));
+      // a peek over the covers: only someone in bed, in a place with a bed (the world state below lies them there: the
+      // peek itself says they're under the covers; one it doesn't is dropped after it, and story.ts checks it)
+      const inBed = (q: any) => q.poses?.[q.focus] === "sleep" || objectsOf(story, q.location).some((o: any) => o.kind === "bed");
+      const sh = close.find((q) => !claimed.has(q) && (want !== "peek-over-covers" || inBed(q)));
       if (!sh) continue;
       claimed.add(sh);
       (sh.actions ??= {})[sh.focus] = want === "dart" ? "look-around" : want;
-      fixes.push(`${b.id}: ${nameOf(sh.focus)} ${want === "dart" ? "looks about, eyes darting" : want === "gasp" ? "gasps" : "holds their breath, then lets it out"}, close`);
+      fixes.push(`${b.id}: ${nameOf(sh.focus)} ${want === "dart" ? "looks about, eyes darting" : want === "gasp" ? "gasps"
+        : want === "peek-over-covers" ? "peeks over the covers, seen from the foot of the bed" : "holds their breath, then lets it out"}, close`);
     }
   }
   return fixes;

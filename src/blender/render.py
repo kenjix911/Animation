@@ -2223,9 +2223,10 @@ def main():
                     f += 6 if r < 0.12 else int(FPS * (2.0 + r * 3.0))  # 12%: a quick double blink
                     k += 1
             # the eyes dart about while they look around, and a held or caught breath shows on the mouth (acting.py)
-            if actions.get(cid) == "look-around" and face not in ("sleeping", "blink"):
-                for i_, v_ in acting.eye_darts(n, FPS, (stable(cid, shot["index"]) % 100) / 10):
-                    av.key_look(v_, f0 + i_)
+            if actions.get(cid) in ("look-around", "peek-over-covers") and face not in ("sleeping", "blink"):
+                up_ = int(n * acting.PEEK_UP[1]) if actions.get(cid) == "peek-over-covers" else 0  # (once over the covers)
+                for i_, v_ in acting.eye_darts(n - up_, FPS, (stable(cid, shot["index"]) % 100) / 10):
+                    av.key_look(v_, f0 + up_ + i_)
                 av.key_look(0.0, f0 + n)
             breath = acting.mouth_keys(actions.get(cid, ""), n)
             if breath and av.mouth:
@@ -2491,7 +2492,8 @@ def main():
         kinds_moving = set((shot.get("_moves") or {}).values())
         sc.frame_set(f0 + int(n * 0.94) if kinds_moving & {"in", "forward"} else f0 + 1 if "out" in kinds_moving else f0 + n // 2)
         samples = sorted({f0, f0 + n // 4, f0 + n // 2, f0 + 3 * n // 4, f0 + n - 1})
-        film = motion.film(shot, PLACE, n, fit, clamp_room) or (cine(shot, in_avs, focus, f0, n) if shot["shot"] in CINE else None)
+        film = covers.film(shot, avatars, n, head_anchor) or motion.film(shot, PLACE, n, fit, clamp_room) \
+            or (cine(shot, in_avs, focus, f0, n) if shot["shot"] in CINE else None)
         if film is None and shot["shot"] in CINE:  # nothing to film that way (nobody moves, no such object): a wide shot
             shot["_as"] = "wide-player"
         if shot["shot"] == "close-up-reaction" and (focus or in_avs):  # (nobody in it: a view of the place, below)

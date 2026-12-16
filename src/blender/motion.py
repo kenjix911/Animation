@@ -341,7 +341,7 @@ def _sink_bed(place, oid, f0, n, side_hint=None):
         if o.data.users > 1:
             o.data = o.data.copy()
         me = o.data
-        if len(me.vertices) < 3000:
+        if len(me.vertices) < 3000 and me.shape_keys is None:  # (covers laid over a sleeper move by shape keys)
             # cut by planes across it a third of a unit apart, as a grid: a hollow needs points to bend at. (Every edge
             # cut 22 times, the first way, made 50,000 points a part, and so many samples that the picture check found
             # every near-crossing of the covers' rounded edges)

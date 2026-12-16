@@ -39,6 +39,8 @@ export const ONE_EYE = /\bclose.?up\b[^.]*\beye\b(?![- ](level|line))/;
 export const EYES_DART = /\b(dart\w*|look\w* around|scan\w*|flick\w*|search\w*|roll\w*)\b/;
 export const HOLD_BREATH = /\b(hold\w*|held)\b[^.]*\bbreath|\bexhal\w*|\bbreath\w* out\b|\bsigh\w*/;
 export const GASP = /\bgasp\w*|\b(sharp|sudden)\w* (intake|breath|inhal\w*)/;
+// peeking over the covers, lying in bed (PR 2: "I slowly peek over the covers", "Peeking over duvet edge")
+export const PEEK = /\b(peek\w*|peer\w*)\b[^.]*\b(over|above|out from)\b[^.]*\b(covers?|duvet|blankets?|quilt|comforter|sheets?)\b/;
 const MOVES: { re: RegExp; capability: Can; how: string }[] = [
   { re: HAND_BOLT, capability: "supported", how: "the character's own hand slides the bolt, seen close: their arm reaches in (shot.hand)" },
   { re: /\b(hand|finger)s?\b[^.]*\bturn\w*/,
@@ -47,6 +49,7 @@ const MOVES: { re: RegExp; capability: Can; how: string }[] = [
   { re: BOLT_SLIDE, capability: "supported", how: "the bolt slides, seen close (object move bolt-lock or bolt-unlock)" },
   { re: SHADOW, capability: "supported", how: "the figure is seen only as its shadow: lit from the door, its long shadow crosses the floor toward the bed (shot.shadow)" },
   { re: SINK, capability: "supported", how: "the mattress sinks at the foot of the bed where something unseen sits, and stays sunk (object move sink)" },
+  { re: PEEK, capability: "supported", how: "lying in bed under the covers, the head comes up off the pillow and the eyes look over the covers, darting; filmed low from the foot of the bed (action peek-over-covers)" },
   { re: ONE_EYE, capability: "approximated", how: "an extreme close-up of the face: it fills the picture edge to edge, its eyes large at the top, the mouth at the foot (intent eyes); one eye alone isn't built (it would hide the breath)" },
   { re: EYES, capability: "supported", how: "an extreme close-up: the face edge to edge, its eyes large (intent eyes); darting, they glance from side to side (action look-around)" },
   { re: HOLD_BREATH, capability: "supported", how: "the breath held, chest up and still, then let out: shoulders drop, mouth opens (action hold-breath)" },

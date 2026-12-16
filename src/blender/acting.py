@@ -334,13 +334,29 @@ def act(pose, action, t, sec, seed, ctx):
 ARMS_LEGS = ("Upperarm.L", "Upperarm.R", "Lowerarm.L", "Lowerarm.R", "Hand.R",
              "Upperleg.L", "Upperleg.R", "Lowerleg.L", "Lowerleg.R")
 
+# Peeking over the covers (PR 2, 2026-12-15: "I slowly peek over the covers"): lying under them, the head comes up off
+# the pillow, slowly and in small nervous steps, the chin tucked so the eyes clear the covers' edge and look down the
+# bed to the room; it holds there, trembling, the eyes darting (render.py), then sinks a little back.
+PEEK_UP = (0.1, 0.62)  # the rise, as shares of the shot: it starts after a beat and takes half the shot
+
+
+def peek(t, sec, seed):
+    """How far up the head is (0 resting, 1 peeking) at this point of a peek, in nervous steps, with a tremble."""
+    a, b = PEEK_UP
+    u = max(0.0, min(1.0, (t - a) / (b - a)))
+    steps = u + 0.07 * math.sin(u * math.pi * 3.0)  # three hesitant pushes, not one smooth lift
+    rise = ease(max(0.0, min(1.0, steps)))
+    back = 0.15 * ease(max(0.0, (t - 0.9) / 0.1))  # at the very end, sinking back a little
+    return max(0.0, rise - back) + 0.012 * math.sin(sec * 21.0 + seed) * rise
+
+
 # ----------------------------------------------------------------------------- actions that tell a story (owner, 2026-11-30)
 # "The models don't look like they're doing anything... I need connection." Each one eases in, then keeps living.
 
 STORY_ACTIONS = ("order", "point", "salute", "kneel", "bow", "pray", "read", "write", "hide", "look-around", "cower",
                  "nod", "shake-head", "shrug", "argue", "cross-arms", "hands-on-hips", "wave", "beckon", "search",
                  "stand-guard", "carry", "throw", "slump", "raise", "look-back", "eat", "sneeze", "pour",
-                 "hold-breath", "gasp")
+                 "hold-breath", "gasp", "peek-over-covers")
 
 # Breathing you can see with the sound off (2026-12-15, the first Cadence package: "holding breath, then exhaling",
 # "gasping"): the body and the mouth. When in the shot (shares of it) the breath is held, let out, or caught.
@@ -425,6 +441,10 @@ def _story_action(pose, action, t, sec, seed, ctx, root_dz, root_dy):
         _add(pose, "Head", dx=-12 * k)
         _add(pose, "Upperarm.L", dx=12 * k)
         _add(pose, "Upperarm.R", dx=12 * k)
+    elif action == "peek-over-covers":  # lying: chest curls up off the pillow, chin tucked, eyes over the covers' edge
+        k = peek(t, sec, seed)
+        _add(pose, "Uppertorso", dx=16 * k)  # (forward lean is up, lying on the back)
+        _add(pose, "Head", dx=-26 * k, dy=5 * math.sin(sec * 1.6 + seed) * k)  # chin down: looking down the bed
     elif action == "pray":  # hands together at the chest, head down
         _add(pose, "Upperarm.L", dx=18 * e, dy=60 * e, dz=-8 * e)
         _add(pose, "Upperarm.R", dx=18 * e, dy=-60 * e, dz=8 * e)

@@ -249,6 +249,12 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
         const from = loc?.same_as ? ((s.locations ?? []) as any[]).find((l) => l.id === loc.same_as) ?? loc : loc;
         return (from?.objects ?? []) as any[];
       })();
+      // peeking over the covers is done lying under them (acting.py peek, covers.py lays the covers over the body)
+      for (const [id, act] of Object.entries(sh.actions ?? {})) {
+        if (act !== "peek-over-covers") continue;
+        if ((sh.poses?.[id] ?? "idle") !== "sleep") errors.push(`${at}: ${id} peeks over the covers lying in bed: give them pose sleep`);
+        else if (sh.location && !here.some((x) => x.kind === "bed")) errors.push(`${at}: ${id} peeks over the covers, but ${sh.location} has no bed`);
+      }
       for (const [oid, move] of Object.entries(sh.object_moves ?? {})) {
         const o = here.find((x) => (x.id ?? x.kind) === oid);
         if (!vocab.objectMoves.includes(move)) errors.push(`${at}: unknown object move "${move}" (have: ${vocab.objectMoves.join(", ")})`);

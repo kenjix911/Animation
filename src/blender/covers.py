@@ -6,11 +6,13 @@ Now the sleeper lies on the mattress (render.stage), arms down along the body (a
 shot where someone lies in a bed, that bed's own flat covers give way to covers laid over the body as it is posed in
 that shot: their top follows the body's shape from the shoulders to the feet, spreading softly the way cloth drapes,
 and hangs over the mattress's sides and foot; the sheet is turned down at the top, under the chin. The head and the
-face stay out on the pillow.
+face stay out on the pillow. When the body moves under them (a peek, a gasp) they move with it: a shape for every
+third frame, blended in turn (shape keys).
 
   mattress_top(place, bed)            the world height a sleeper's back rests on
   back_depth(av)                      how far a rig's back is from its origin (rig units): lying, origin over the mattress
   tuck(place, bed, av, shot, frames)  covers over av for this shot (seen only in it); the bed's own covers hidden then
+  film(shot, avatars, n, head_anchor) the camera of a peek over the covers (action peek-over-covers): from the feet
 """
 
 import math
@@ -170,69 +172,22 @@ def tuck(place, bed, av, shot, frames):
     for f in frames:  # the body as it is through the shot: the covers never cut into it
         sc.frame_set(f)
         posed.append(_body(av, to_local))
+    sc.frame_set(keep)
     chin = max([neck_y] + [r for _b, _v, r in posed])
     y_edge = max(neck_y + EDGE * av.spec["scale"], chin + 0.12)
     xs = [-hw - OVER + i * (2 * (hw + OVER)) / round(2 * (hw + OVER) / STEP) for i in range(round(2 * (hw + OVER) / STEP) + 1)]
     ny = max(2, round((y_foot - y_edge) / STEP))
     ys = [y_edge + j * (y_foot - y_edge) / ny for j in range(ny + 1)]
-    dx, dy = xs[1] - xs[0], ys[1] - ys[0]
-    h = [[-1e9] * len(ys) for _ in xs]
-    for bvh, pts, _r in posed:
-        if bvh is None:
-            continue
-        for i, x in enumerate(xs):
-            for j, y in enumerate(ys):
-                hit = bvh.ray_cast(Vector((x, y, top + 20.0)), Vector((0, 0, -1)), 40.0)
-                if hit[0] is not None:
-                    h[i][j] = max(h[i][j], hit[0].z)
-        for p in pts:  # each point of the body lifts the cells around it: nothing thin slips between the rays
-            if p.y < y_edge - dy:
-                continue
-            i0, j0 = int(round((p.x - xs[0]) / dx)), int(round((p.y - ys[0]) / dy))
-            for i in range(i0 - 1, i0 + 2):
-                for j in range(j0 - 1, j0 + 2):
-                    if 0 <= i < len(xs) and 0 <= j < len(ys):
-                        h[i][j] = max(h[i][j], p.z)
-    sc.frame_set(keep)
-    base = top + FLAT
-    r = int(math.ceil(REACH / STEP))
-    lift = [[base] * len(ys) for _ in xs]
-    for i in range(len(xs)):  # the rise spreads past the body, falling away like cloth
-        for j in range(len(ys)):
-            best = base
-            for di in range(-r, r + 1):
-                for dj in range(-r, r + 1):
-                    a, b = i + di, j + dj
-                    if 0 <= a < len(xs) and 0 <= b < len(ys) and h[a][b] > -1e8:
-                        d = math.hypot(di * STEP, dj * STEP)
-                        if d <= REACH:
-                            best = max(best, h[a][b] + THICK - 0.9 * d * (d / REACH))
-            lift[i][j] = best
-    for _ in range(2):  # softened: no steps where an arm meets the body
-        lift = [[max(base, sum(lift[a][b] for a in range(max(0, i - 1), min(len(xs), i + 2)) for b in range(max(0, j - 1), min(len(ys), j + 2)))
-                     / (len(range(max(0, i - 1), min(len(xs), i + 2))) * len(range(max(0, j - 1), min(len(ys), j + 2)))))
-                 if h[i][j] < -1e8 else max(lift[i][j], h[i][j] + THICK)
-                 for j in range(len(ys))] for i in range(len(xs))]
-    for i, x in enumerate(xs):  # over the mattress's edge they round down to it
-        if abs(x) > hw - 0.25:
-            k = min(1.0, (abs(x) - (hw - 0.25)) / (0.25 + OVER))
-            for j in range(len(ys)):
-                lift[i][j] = lift[i][j] + (base - lift[i][j]) * k * k
-    for j, y in enumerate(ys):  # the sheet turned down: a little thicker, its very edge rolled
-        if y < y_edge + FOLD:
-            for i in range(len(xs)):
-                lift[i][j] += 0.035 if j else 0.0
     nx, nyy = len(xs), len(ys)
-    for i in range(nx):  # never thinner than a cloth over the body (the edge's rounding is cloth, not a cut)
-        for j in range(nyy):
-            if h[i][j] > -1e8:
-                lift[i][j] = max(lift[i][j], h[i][j] + 0.06)
-    # their underside lies on the body and the mattress (a layer of cloth, not a block: the shoulders, the arms and
-    # long hair go on under the top edge, where a wall down to the skirt cut through them, PR 2); at the sides and the
-    # foot it hangs down past the mattress's top
-    floor = top - DROP
-    under = [[floor if i in (0, nx - 1) or j == nyy - 1 else (h[i][j] + 0.012 if h[i][j] > -1e8 else top + 0.012)
-              for j in range(nyy)] for i in range(nx)]
+    heights = [_heights(bvh, pts, xs, ys, top, y_edge) for bvh, pts, _r in posed]
+    # each frame's covers over the body at that frame and the frames either side: between two of them the covers
+    # blend (shape keys), and never cut into the body on the way (a peek, a gasp: the chest rises, the covers with it)
+    spans = [_max_of(heights[max(0, k - 1):k + 2]) for k in range(len(heights))]
+    shapes = [_surface(h, xs, ys, hw, top, y_edge) for h in spans]
+    still = all(max(abs(u - v) for cu, cv in zip(sh[0], shapes[0][0]) for u, v in zip(cu, cv)) < 0.01 for sh in shapes)
+    if still:  # nobody moves under them: one shape, over the body at every frame
+        shapes = [_surface(_max_of(heights), xs, ys, hw, top, y_edge)]
+    lift, under = shapes[0]
     bm = bmesh.new()
     grid = [[bm.verts.new(to_world(x, y, lift[i][j])) for j, y in enumerate(ys)] for i, x in enumerate(xs)]
     low = [[bm.verts.new(to_world(x, y, under[i][j])) for j, y in enumerate(ys)] for i, x in enumerate(xs)]
@@ -254,6 +209,8 @@ def tuck(place, bed, av, shot, frames):
     bm.free()
     for p in me.polygons:
         p.use_smooth = True
+    order = [(i, j, False) for i in range(nx) for j in range(nyy)] + [(i, j, True) for i in range(nx) for j in range(nyy)]
+    keyed = len(shapes) > 1
     src_duvet = next((o for o in own if _base(o) in ("duvet", "blanket", "quilt", "comforter")), None)
     src_sheet = next((o for o in own if _base(o) == "sheet"), None)
     me.materials.append(_material(src_duvet, "covers_cloth", (0.29, 0.43, 0.71)))
@@ -265,6 +222,22 @@ def tuck(place, bed, av, shot, frames):
         ob.parent = root
         ob.matrix_parent_inverse = root.matrix_world.inverted()
     _made[(_key(bed), shot["index"])] = ob
+    if keyed:  # a shape for each sampled frame, blended in turn: 0 before its frame and after the next, 1 on it
+        ob.shape_key_add(name="Basis", from_mix=False)
+        mw_inv = ob.matrix_world.inverted()
+        blocks = []
+        for k, (lift_k, under_k) in enumerate(shapes[1:], start=1):
+            kb = ob.shape_key_add(name=f"f{frames[k]}", from_mix=False)
+            for v, (i, j, is_low) in zip(kb.data, order):
+                v.co = mw_inv @ to_world(xs[i], ys[j], (under_k if is_low else lift_k)[i][j])
+            blocks.append((k, kb))
+        for k, kb in blocks:
+            for f, val in ((frames[k - 1], 0.0), (frames[k], 1.0)) + (((frames[k + 1], 0.0),) if k + 1 < len(frames) else ()):
+                kb.value = val
+                kb.keyframe_insert("value", frame=f)
+        for fc in _fcurves(me.shape_keys.animation_data.action):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
     _key_hidden(ob, 1, True)
     _key_hidden(ob, f0, False)
     _key_hidden(ob, f0 + n, True)
@@ -275,7 +248,85 @@ def tuck(place, bed, av, shot, frames):
         _key_hidden(o, f0, True)
         if (f0 + n) not in _states.get(o.name, {}):  # (the next shot may tuck someone in too: it keys its own start)
             _key_hidden(o, f0 + n, False)
-    return f"{_key(bed)}: {av.id} under the covers in shot {shot['index']} (their edge {y_edge - neck_y:.2f} past the neck, under the chin)"
+    moving = f", following the body through {len(shapes)} poses" if keyed else ""
+    return f"{_key(bed)}: {av.id} under the covers in shot {shot['index']} (their edge {y_edge - neck_y:.2f} past the neck, under the chin{moving})"
+
+
+def _heights(bvh, pts, xs, ys, top, y_edge):
+    """How high the body reaches over each point of the grid (-1e9 where it isn't under it)."""
+    h = [[-1e9] * len(ys) for _ in xs]
+    if bvh is None:
+        return h
+    dx, dy = xs[1] - xs[0], ys[1] - ys[0]
+    for i, x in enumerate(xs):
+        for j, y in enumerate(ys):
+            hit = bvh.ray_cast(Vector((x, y, top + 20.0)), Vector((0, 0, -1)), 40.0)
+            if hit[0] is not None:
+                h[i][j] = hit[0].z
+    for p in pts:  # each point of the body lifts the cells around it: nothing thin slips between the rays
+        if p.y < y_edge - dy:
+            continue
+        i0, j0 = int(round((p.x - xs[0]) / dx)), int(round((p.y - ys[0]) / dy))
+        for i in range(max(0, i0 - 1), min(len(xs), i0 + 2)):
+            for j in range(max(0, j0 - 1), min(len(ys), j0 + 2)):
+                if p.z > h[i][j]:
+                    h[i][j] = p.z
+    return h
+
+
+def _max_of(grids):
+    return [[max(g[i][j] for g in grids) for j in range(len(grids[0][0]))] for i in range(len(grids[0]))]
+
+
+_SPREAD = {}
+
+
+def _surface(h, xs, ys, hw, top, y_edge):
+    """The covers' top and underside over a body whose height is h: the top THICK over it, spreading past it the way
+    cloth drapes, softened, rounding down over the mattress's edges, the sheet turned down at the head; the underside
+    on the body and the mattress, hanging down past the mattress's top at the sides and the foot."""
+    nx, nyy = len(xs), len(ys)
+    base = top + FLAT
+    if STEP not in _SPREAD:
+        r = int(math.ceil(REACH / STEP))
+        _SPREAD[STEP] = [(di, dj, THICK - 0.9 * d * (d / REACH)) for di in range(-r, r + 1) for dj in range(-r, r + 1)
+                         for d in (math.hypot(di * STEP, dj * STEP),) if d <= REACH]
+    spread = _SPREAD[STEP]
+    lift = [[base] * nyy for _ in xs]
+    for a in range(nx):  # the rise spreads past the body, falling away like cloth
+        for b in range(nyy):
+            if h[a][b] < -1e8:
+                continue
+            hab = h[a][b]
+            for di, dj, up in spread:
+                i, j = a + di, b + dj
+                if 0 <= i < nx and 0 <= j < nyy and hab + up > lift[i][j]:
+                    lift[i][j] = hab + up
+    for _ in range(2):  # softened: no steps where an arm meets the body
+        lift = [[max(base, sum(lift[a][b] for a in range(max(0, i - 1), min(nx, i + 2)) for b in range(max(0, j - 1), min(nyy, j + 2)))
+                     / (len(range(max(0, i - 1), min(nx, i + 2))) * len(range(max(0, j - 1), min(nyy, j + 2)))))
+                 if h[i][j] < -1e8 else max(lift[i][j], h[i][j] + THICK)
+                 for j in range(nyy)] for i in range(nx)]
+    for i, x in enumerate(xs):  # over the mattress's edge they round down to it
+        if abs(x) > hw - 0.25:
+            k = min(1.0, (abs(x) - (hw - 0.25)) / (0.25 + OVER))
+            for j in range(nyy):
+                lift[i][j] = lift[i][j] + (base - lift[i][j]) * k * k
+    for j, y in enumerate(ys):  # the sheet turned down: a little thicker, its very edge rolled
+        if y < y_edge + FOLD and j:
+            for i in range(nx):
+                lift[i][j] += 0.035
+    for i in range(nx):  # never thinner than a cloth over the body (the edge's rounding is cloth, not a cut)
+        for j in range(nyy):
+            if h[i][j] > -1e8:
+                lift[i][j] = max(lift[i][j], h[i][j] + 0.06)
+    # the underside lies on the body and the mattress (a layer of cloth, not a block: the shoulders, the arms and long
+    # hair go on under the top edge, where a wall down to the skirt cut through them, PR 2); at the sides and the foot
+    # it hangs down past the mattress's top
+    floor = top - DROP
+    under = [[floor if i in (0, nx - 1) or j == nyy - 1 else (h[i][j] + 0.012 if h[i][j] > -1e8 else top + 0.012)
+              for j in range(nyy)] for i in range(nx)]
+    return lift, under
 
 
 def tuck_all(shots, where, avatars, lying):
@@ -307,3 +358,58 @@ def _fcurves(action):
                 for bag in getattr(strip, "channelbags", []):
                     out += list(bag.fcurves)
         return out
+
+
+# ----------------------------------------------------------------------------- peeking over the covers (acting.peek)
+
+def film(shot, avatars, n, head_anchor):
+    """Per-frame (pos, target, up) for a shot of someone peeking over the covers ("I slowly peek over the covers", PR
+    2): low, beyond their feet, looking up the bed at the eyes, just over the covers' hump at the chest. Lying back, the
+    hump hides the face; as the head comes up (acting.peek) the eyes rise over it and look down the bed, at the camera,
+    at the room. The covers lie across the bottom of the picture all the while. None for any other shot."""
+    acts = shot.get("actions") or {}
+    who = next(((cid, bed) for cid, bed in (shot.get("_beds") or {}).items() if acts.get(cid) == "peek-over-covers"), None)
+    if who is None:
+        return None
+    import acting
+    cid, bed = who
+    av = avatars[cid]
+    sc = bpy.context.scene
+    keep, f0 = sc.frame_current, shot["f0"]
+    to_local, to_world = _frame_of(bed)
+
+    def eyes_at(f):
+        sc.frame_set(f)
+        c, fwd, up, size = head_anchor(av)
+        return to_local(c + fwd * size * 0.4 + up * size * 0.12), size
+
+    rest, size = eyes_at(f0)
+    peak, _s = eyes_at(f0 + int((n - 1) * acting.PEEK_UP[1]))
+    covers = _made.get((_key(bed), shot["index"]))
+    side = 1.0 if (shot.get("camera") or {}).get("side", 1) >= 0 else -1.0
+    back = 2.7 * size  # from the eyes, down the bed
+    cam = Vector((peak.x + side * 0.35 * size, peak.y + back, 0.0))
+    # how high the covers come between the eyes and the camera, at the peak (the chest, the knees, the toes)
+    hump = peak.z - 0.3 * size
+    if covers is not None:
+        dg = bpy.context.evaluated_depsgraph_get()
+        for k in range(1, 12):
+            y = peak.y + 0.35 * size + (back - 0.6 * size) * k / 11
+            x = peak.x + (cam.x - peak.x) * (y - peak.y) / back
+            o = to_world(x, y, peak.z + 3.0)
+            hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, o, Vector((0, 0, -1)), distance=6.0)
+            if hit and ob == covers:
+                hump = max(hump, loc.z)
+    sc.frame_set(keep)
+    # just over the hump: lying back, the face is behind it but for the top of the head; at the peak the eyes are over it
+    cam.z = hump + 0.12 * size
+    tgt = Vector((peak.x, peak.y, peak.z - 0.22 * size))
+    print(f"COVERS peek: {cid} in shot {shot['index']}: eyes {rest.z:.2f} lying back, {peak.z:.2f} peeking; the covers' "
+          f"hump {hump:.2f}; camera {back:.2f} down the bed at {cam.z:.2f}", flush=True)
+    out = []
+    z = Vector((0, 0, 1))
+    for i in range(n):
+        e = acting.ease(i / max(1, n - 1))
+        p = cam.lerp(tgt, 0.06 * e)  # a slow creep in
+        out.append((to_world(p.x, p.y, p.z), to_world(tgt.x, tgt.y, tgt.z), z))
+    return out
