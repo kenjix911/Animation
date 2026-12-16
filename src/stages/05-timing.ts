@@ -165,11 +165,22 @@ export function cueTimes(beat: Beat & { narration?: string | null }, spoken: { w
     for (let k = from; k < said.length && at < 0; k++) if (cue.every((c, j) => said[k + j] === c)) at = k;
     if (at < 0) return;
     // the same word in the voice: by its place when the voice has every word, else the first one that matches after the last cut
-    const sw = spoken.length === said.length ? spoken[at] : spoken.find((x, k) => k >= from && norm(x.w) === cue[0]);
+    const aligned = spoken.length === said.length;
+    const sw = aligned ? spoken[at] : spoken.find((x, k) => k >= from && norm(x.w) === cue[0]);
     if (!sw) return;
-    const t = Math.max(beatStart, sw.start - 0.12);
+    let t = Math.max(beatStart, sw.start - 0.12);
     const last = out[out.length - 1]!;
-    if (t - last[1] < 0.8 * (si - last[0]) || beatEnd - t < 0.8 * (beat.shots.length - si)) return;
+    // too soon after the last cut (a thing named in the first words, the hook still on): the cut waits for the shot
+    // before to have its 0.8 s, if its own words are still being said then (2026-12-15: "I checked the deadbolt" put
+    // "deadbolt" 0.62 s in, and the bolt's close-up lost its cue and came 0.4 s late, on "three")
+    const need = last[1] + 0.8 * (si - last[0]);
+    if (t < need) {
+      const after = aligned ? spoken[at + cue.length] : spoken.find((x) => x.start > sw.start + 0.05 * cue.length);
+      const wordsEnd = after ? after.start : sw.start + 0.35 * cue.length;
+      if (need > wordsEnd - 0.1) return;
+      t = need;
+    }
+    if (beatEnd - t < 0.8 * (beat.shots.length - si)) return;
     out.push([si, t]);
     from = at + cue.length;
     tokens?.push(from);

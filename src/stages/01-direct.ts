@@ -651,9 +651,10 @@ function build(raw: any, source: "site" | "local"): { story: Record<string, any>
       }
       if (sh.eyes === true && kind === "close-up-reaction" && focus) extra.intent = "eyes";
       const proposedCue = n > 0 ? cueIn(sh.words, beatTexts[i] ?? "") : undefined;
-      // A detail insert must cut when its subject is named, not at an unrelated later phrase supplied by the model.
+      // A detail insert must cut when its subject is named, not at an unrelated later phrase supplied by the model
+      // (the model's own cue stays when it names the subject: a later mention, chosen on purpose).
       const objectCue = kind === "detail" && subject
-        ? detailShotCue(beatTexts[i] ?? "", subject, loc.objects)
+        ? detailShotCue(beatTexts[i] ?? "", subject, loc.objects, proposedCue)
         : null;
       shots.push({ shot: kind, location: loc.id, in_frame: inFrame, focus, ...(subject ? { subject } : {}), faces, poses, actions, ...extra,
         ...(Object.keys(direction).length ? { direction } : {}), ...(Object.keys(holds).length ? { holds } : {}),

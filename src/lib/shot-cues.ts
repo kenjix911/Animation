@@ -4,64 +4,94 @@
  * A shot cue is a narration position, not just any phrase that happens to occur
  * later in the sentence. For a detail shot, the object being shown is the
  * strongest available anchor: use the first spoken mention of that object.
+ *
+ * Second pass (2026-12-15): a cue is the words 05-timing searches for (cueTimes), so it is the whole phrase as
+ * spoken and the narration is split into words the way timing splits it. Labels name the thing: articles, generic
+ * kinds and the words after a preposition ("the bolt on the front door" is a bolt) never become cues.
  */
-const words = (value: string): string[] =>
-  String(value ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9-]+/g, " ")
-    .trim().split(/\s+/).filter(Boolean);
+/** The narration's words as 05-timing's cueTimes sees them: split on spaces, lower case, letters and digits only. */
+const said = (value: string): string[] =>
+  String(value ?? "").split(/\s+/).map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, "")).filter(Boolean);
 
-export type CueObject = { id?: string; kind?: string; label?: string };
+const DETERMINERS = new Set(["a", "an", "the", "my", "your", "his", "her", "its", "our", "their", "this", "that", "these", "those", "some"]);
+const PREPOSITIONS = new Set(["of", "on", "in", "at", "by", "for", "with", "from", "under", "behind", "beside", "near", "over",
+  "into", "onto", "inside", "outside", "above", "below"]);
+const GENERIC = new Set(["custom", "thing", "object", "prop", "item"]);
+
+/** A label's noun phrase: its words before any preposition, without determiners or generic kinds. */
+function phrase(label: string): string[] {
+  const out: string[] = [];
+  for (const w of said(label.replace(/[-_]+/g, " "))) {
+    if (PREPOSITIONS.has(w)) break;
+    if (!DETERMINERS.has(w) && !GENERIC.has(w)) out.push(w);
+  }
+  return out;
+}
+
+/** The same word, singular or plural ("cover" / "covers", "box" / "boxes"). */
+const same = (spoken: string, term: string) =>
+  spoken === term || spoken === `${term}s` || spoken === `${term}es` || term === `${spoken}s` || term === `${spoken}es`;
+
+const at = (spoken: string[], parts: string[], from = 0): number => {
+  for (let i = from; i <= spoken.length - parts.length; i++) if (parts.every((w, j) => same(spoken[i + j]!, w))) return i;
+  return -1;
+};
+
+export type CueObject = { id?: string; kind?: string; label?: string | null; description?: string | null; name?: string | null };
 export type DetailCue = { cue: string; index: number };
 
-/** Find the earliest spoken mention of a detail-shot subject in its location. */
-export function detailShotCue(narration: string, subject: string, objects: CueObject[]): DetailCue | null {
-  const spoken = words(narration);
-  const object = objects.find((o) =>
-    [o.id, o.kind].some((v) => v && (v === subject || v.replace(/-/g, " ") === subject.replace(/-/g, " ")))
-  ) ?? objects.find((o) => [o.id, o.kind, o.label].some((v) =>
-    v && v.toLowerCase().replace(/-/g, " ") === subject.toLowerCase().replace(/-/g, " ")
-  ));
-  const labels = [...new Set([subject, object?.id, object?.kind, object?.label]
-    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
-    .map((v) => words(v.replace(/-/g, " ")).filter((w) => w.length > 2))
-    .filter((parts) => parts.length > 0))];
-  // Prefer the complete object phrase; otherwise use its head noun ("handle" in "door handle")
-  // before falling back to another descriptive word ("door").
-  for (const parts of labels) {
-    for (let i = 0; i <= spoken.length - parts.length; i++) {
-      if (parts.every((w, j) => spoken[i + j] === w)) return { cue: spoken[i]!, index: i };
-    }
+/** Find the spoken mention of a detail shot's subject in its location: the planner's own cue when it already names the
+ *  subject (a later mention, chosen on purpose), else the first mention. The complete phrase first, then its head
+ *  noun ("handle" in "door handle"), then (for the subject's own id) another of its words. Null when it isn't named. */
+export function detailShotCue(narration: string, subject: string, objects: CueObject[], proposed?: string): DetailCue | null {
+  const spoken = said(narration);
+  const norm = (v?: string | null) => (v ?? "").toLowerCase().replace(/[-_]+/g, " ").trim();
+  const object = objects.find((o) => [o.id, o.kind].some((v) => v && norm(v) === norm(subject)))
+    ?? objects.find((o) => [o.id, o.kind, o.label, o.name, o.description].some((v) => v && norm(v) === norm(subject)));
+  const own = [subject, object?.id].filter((v): v is string => !!v).map(phrase).filter((p) => p.length);
+  const labels = [...own, ...[object?.kind, object?.label, object?.name, object?.description]
+    .filter((v): v is string => !!v).map(phrase).filter((p) => p.length)];
+  if (!labels.length) return null;
+  const heads = [...new Set(labels.map((p) => p[p.length - 1]!))];
+  if (proposed) {
+    const p = said(proposed);
+    const i = p.length ? at(spoken, p) : -1;
+    if (i >= 0 && p.some((w) => heads.some((h) => same(w, h)))) return { cue: spoken.slice(i, i + p.length).join(" "), index: i };
   }
   for (const parts of labels) {
-    const head = parts[parts.length - 1]!;
-    const at = spoken.indexOf(head);
-    if (at >= 0) return { cue: head, index: at };
+    const i = at(spoken, parts);
+    if (i >= 0) return { cue: spoken.slice(i, i + parts.length).join(" "), index: i };
   }
-  for (const parts of labels) {
+  const first = heads.map((h) => ({ h, i: at(spoken, [h]) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i)[0];
+  if (first) return { cue: spoken[first.i]!, index: first.i };
+  for (const parts of own) {  // "door" for a door-handle: only the subject's own name, never a long description's words
     for (const term of parts) {
-      const at = spoken.indexOf(term);
-      if (at >= 0) return { cue: term, index: at };
+      const i = at(spoken, [term]);
+      if (i >= 0) return { cue: spoken[i]!, index: i };
     }
   }
   return null;
 }
 
-/** Return the first word index for an existing cue, or Infinity when it isn't in the narration. */
+/** The first word index of a cue in the narration (as timing finds it), or Infinity when it isn't there. */
 export function cueWordIndex(narration: string, cue?: string): number {
-  if (!cue) return Number.POSITIVE_INFINITY;
-  const spoken = words(narration);
-  const wanted = words(cue);
+  const wanted = said(cue ?? "");
   if (!wanted.length) return Number.POSITIVE_INFINITY;
-  for (let i = 0; i <= spoken.length - wanted.length; i++) {
-    if (wanted.every((w, j) => spoken[i + j] === w)) return i;
-  }
-  return Number.POSITIVE_INFINITY;
+  const i = at(said(narration), wanted);
+  return i < 0 ? Number.POSITIVE_INFINITY : i;
 }
 
-/** Keep the first hook shot fixed; order the remaining shots by their spoken cue, stably. */
+/** Keep the first (hook) shot first; order the rest by their spoken cues, stably. A shot without a cue stays right after
+ *  the shot the plan put it after (a reaction to what was just shown), so runs move, not single shots. */
 export function orderShotsAfterHook<T extends { cue?: string }>(shots: T[], narration: string): T[] {
   if (shots.length < 3) return shots;
-  const ordered = shots.slice(1).map((shot, order) => ({ shot, order, at: cueWordIndex(narration, shot.cue) }))
-    .sort((a, b) => a.at - b.at || a.order - b.order)
-    .map(({ shot }) => shot);
-  return [shots[0]!, ...ordered];
+  const runs: { at: number; order: number; shots: T[] }[] = [];
+  shots.forEach((shot, k) => {
+    const i = k === 0 ? -1 : cueWordIndex(narration, shot.cue);
+    if (k === 0 || i !== Number.POSITIVE_INFINITY) runs.push({ at: i, order: k, shots: [shot] });
+    else runs[runs.length - 1]!.shots.push(shot);
+  });
+  const [hook, ...rest] = runs;
+  rest.sort((a, b) => a.at - b.at || a.order - b.order);
+  return [...hook!.shots, ...rest.flatMap((r) => r.shots)];
 }
