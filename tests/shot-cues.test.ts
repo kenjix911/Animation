@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cueWordIndex, detailShotCue } from "../src/lib/shot-cues.ts";
+import { cueWordIndex, detailShotCue, orderShotsAfterHook } from "../src/lib/shot-cues.ts";
 
 const narration = "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.";
 const objects = [
@@ -15,4 +15,12 @@ assert.equal(detailShotCue(narration, "window", objects), null, "do not invent a
 assert.equal(cueWordIndex(narration, "under someone"), 14);
 assert.equal(cueWordIndex(narration, "deadbolt"), 3);
 assert.equal(cueWordIndex(narration, undefined), Number.POSITIVE_INFINITY);
+const ordered = orderShotsAfterHook([
+  { id: "hook" },
+  { id: "late-generic", cue: "under someone" },
+  { id: "bed-insert", cue: "bed" },
+  { id: "bolt-insert", cue: "deadbolt" },
+], narration);
+assert.deepEqual(ordered.map((x) => x.id), ["hook", "bolt-insert", "bed-insert", "late-generic"],
+  "keep the hook, then show the named objects in the order the narration mentions them");
 console.log("shot-cues: ok");
