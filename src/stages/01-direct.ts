@@ -27,7 +27,7 @@ import { splitBeats } from "../lib/beats.ts";
 import { checkLine } from "../lib/lines.ts";
 import { previewHook } from "../lib/hook.ts";
 import { adoptPackage, applyProduction, beatProp, directorVision, mustShow, propObject, readProduction, traceProduction, type Production } from "../lib/production.ts";
-import { cueWordIndex, detailShotCue } from "../lib/shot-cues.ts";
+import { detailShotCue, orderShotsAfterHook } from "../lib/shot-cues.ts";
 
 const ROOT = process.cwd();
 const arg = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -667,12 +667,7 @@ function build(raw: any, source: "site" | "local"): { story: Record<string, any>
     // Keep the opening hook shot, then put cued inserts in the order their subjects are spoken.
     // This prevents a later generic phrase (e.g. "under someone") from pushing an earlier named prop
     // (e.g. "deadbolt") to the end of the beat.
-    if (shots.length > 2) {
-      const orderedAfterHook = shots.slice(1).map((shot: any, order: number) => ({
-        shot, order, at: cueWordIndex(beatTexts[i] ?? "", shot.cue),
-      })).sort((a: any, b: any) => a.at - b.at || a.order - b.order).map((x: any) => x.shot);
-      shots.splice(1, shots.length - 1, ...orderedAfterHook);
-    }
+    if (shots.length > 2) shots.splice(0, shots.length, ...orderShotsAfterHook(shots, beatTexts[i] ?? ""));
     // never the same shot kind twice in a row inside a beat
     for (let k = 1; k < shots.length; k++) if (shots[k].shot === shots[k - 1].shot && shots[k].shot === "wide-player" && shots[k].in_frame.length >= 2) shots[k].shot = "two-shot";
     // a spoken line: someone on screen in this beat, short, clean (the voice step gives them their own voice)
