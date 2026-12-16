@@ -20,16 +20,29 @@ export function detailShotCue(narration: string, subject: string, objects: CueOb
   ) ?? objects.find((o) => [o.id, o.kind, o.label].some((v) =>
     v && v.toLowerCase().replace(/-/g, " ") === subject.toLowerCase().replace(/-/g, " ")
   ));
-  const candidates = [...new Set([subject, object?.id, object?.kind, object?.label]
+  const labels = [...new Set([subject, object?.id, object?.kind, object?.label]
     .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
-    .flatMap((v) => words(v.replace(/-/g, " "))))].filter((v) => v.length > 2);
-  let best = -1;
-  for (const term of candidates) {
-    const at = spoken.indexOf(term);
-    if (at >= 0 && (best < 0 || at < best)) best = at;
+    .map((v) => words(v.replace(/-/g, " ")).filter((w) => w.length > 2))
+    .filter((parts) => parts.length > 0))];
+  // Prefer the complete object phrase; otherwise use its head noun ("handle" in "door handle")
+  // before falling back to another descriptive word ("door").
+  for (const parts of labels) {
+    for (let i = 0; i <= spoken.length - parts.length; i++) {
+      if (parts.every((w, j) => spoken[i + j] === w)) return { cue: spoken[i]!, index: i };
+    }
   }
-  if (best < 0) return null;
-  return { cue: spoken[best]!, index: best };
+  for (const parts of labels) {
+    const head = parts[parts.length - 1]!;
+    const at = spoken.indexOf(head);
+    if (at >= 0) return { cue: head, index: at };
+  }
+  for (const parts of labels) {
+    for (const term of parts) {
+      const at = spoken.indexOf(term);
+      if (at >= 0) return { cue: term, index: at };
+    }
+  }
+  return null;
 }
 
 /** Return the first word index for an existing cue, or Infinity when it isn't in the narration. */
