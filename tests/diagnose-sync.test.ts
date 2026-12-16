@@ -22,5 +22,5 @@ assert.deepEqual(firstAudibleSample(wav([0, 0, 1000, 0, 0], 500)), {
   seconds: 0.004, sampleRate: 500, channels: 1,
 });
 assert.equal(firstAudibleSample(Buffer.from("not a wav")), null);
-assert.equal(firstAudibleSample(wav([0, 0, 0])), null === undefined ? undefined : 0);
+assert.deepEqual(firstAudibleSample(wav([0, 0, 0])), { seconds: 0.003, sampleRate: 1000, channels: 1 });
 console.log("diagnose-sync: ok");
