@@ -139,6 +139,7 @@ plus the gaps no block covers yet, each with the faithful stand-in the plan uses
 |---|---|
 | a door handle turning | **supported** (2026-12-15): the knob turns slowly in the close look at the door, which looks at the knob; a grip bar across its face makes the turn show, and the door gives a little at the end, held by its lock (no door sounds: the kit has none) |
 | a bolt sliding | **supported**: its bar and grip slide shut (or open) in the close look at it, on the door's wall at lock height |
+| a bolt checked ("I checked the deadbolt three times") | **supported** (PR 2, 2026-12-15): object move `bolt-check` when the beat's words say it was checked or tried: three deliberate tries, each held a moment: slid shut if it was open, then pulled most of the way back and driven home twice; it ends shut. A small warm light on the bolt in the shots that work it (black iron on a dark wall hardly showed). The count is fixed at three; no click (the kit has no lock sound) |
 | a hand sliding the bolt | **supported** (2026-12-15): the character's own right arm (their sleeve, skin and hand, copied straight from their rig) comes up into the close look from the lower corner, takes the grip, slides it with the bar and lets go (`shot.hand`) |
 | a hand turning a knob, trembling hands | approximated: the knob turns by itself; a face close-up with the emotion |
 | a long shadow, a silhouette, a figure never shown | **supported** in a room with a door and a bed: the figure is never in the picture, only its shadow. A light at the door throws its long shadow across the floor; it comes from the door toward the foot of the bed (`approach`, walking, arms held out) or stands there (`still`). Elsewhere: a tall figure all in black, wide only (approximated) |
@@ -158,7 +159,7 @@ eyes of someone in bed, over the covers' edge), a hand on a knob, one eye alone 
 
 The plan names them as data; the validator (`src/lib/story.ts`) refuses anything the renderer can't build:
 
-- `shot.object_moves: { "<object id>": "handle-turn" | "bolt-lock" | "bolt-unlock" | "sink" }`: a door's knob, a
+- `shot.object_moves: { "<object id>": "handle-turn" | "bolt-lock" | "bolt-unlock" | "bolt-check" | "sink" }`: a door's knob, a
   custom object with parts marked `"slides": true` (the package's bolt: its bar and grip), or a bed. The move happens
   in that shot only (the extra camera angles of stage 05 don't repeat it); a bolt keeps each move's end, and starts open
   when the first move locks it; a bed stays sunk. A sinking bed's soft parts (mattress, duvet, sheet...) are cut finer

@@ -343,7 +343,7 @@
                 "object_moves": {
                   "type": "object",
                   "additionalProperties": { "type": "string" },
-                  "description": "objectId -> what it does by itself in this shot (assets/vocabulary.json object_moves: handle-turn, bolt-lock, bolt-unlock, sink). Built by src/blender/motion.py."
+                  "description": "objectId -> what it does by itself in this shot (assets/vocabulary.json object_moves: handle-turn, bolt-lock, bolt-unlock, bolt-check, sink). Built by src/blender/motion.py."
                 },
                 "shadow": {
                   "type": ["object", "null"],

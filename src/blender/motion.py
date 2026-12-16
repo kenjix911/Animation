@@ -22,6 +22,8 @@ from mathutils import Matrix, Vector
 
 KNOB_TURN = math.radians(80)  # a knob tried from the other side: most of a quarter turn, slowly
 BOLT_TRAVEL = 0.25            # a bolt's bar slides this share of its length: clear of the keeper, still on its plate
+BOLT_CHECKS = 3               # bolt-check: the hand works it this many times ("I checked the deadbolt three times", PR 2)
+CHECK_BACK = 0.7              # ...each check after the first pulls the bar back this share of its travel, then drives it home
 LIGHT_COLOR = (1.0, 0.88, 0.72)  # the hall's warm light, from the door
 LIGHT_ENERGY = 8000.0         # watts: the light from the door is the one that counts in a shadow shot...
 ROOM_DIM = 0.15               # ...the room's own lights at this share then (at full they washed the shadow out)
@@ -191,8 +193,10 @@ def close_part(place, shot):
 
 # ----------------------------------------------------------------------------- a bolt that slides
 def _slide_bolt(place, oid, shots_moves):
-    """shots_moves: [(f0, n, "bolt-lock" | "bolt-unlock")] in story order. The bar and its grip start where the first
-    move needs them (open before it locks) and keep each move's end."""
+    """shots_moves: [(f0, n, "bolt-lock" | "bolt-unlock" | "bolt-check", hand)] in story order. The bar and its grip
+    start where the first move needs them (open before it locks or is checked) and keep each move's end. A check (PR 2,
+    "I checked the deadbolt three times"): BOLT_CHECKS deliberate tries, a moment's stillness after each: the first slides
+    it shut if it's open, each after that pulls it most of the way back and drives it home again. It ends shut."""
     root = getattr(place, "things", {}).get(oid)
     if root is None:
         return [f"{oid}: no such thing to slide"]
@@ -204,22 +208,60 @@ def _slide_bolt(place, oid, shots_moves):
     home = {o.name: o.location.x for o in bars}  # as built: shut (in the keeper)
     out = []
 
-    def key(f, opened):
+    def key(f, opened):  # opened: 0 shut, 1 all the way open
         for o in bars:
-            o.location.x = home[o.name] - (travel if opened else 0.0)
-            o.keyframe_insert("location", index=0, frame=max(1, f))
-    first = shots_moves[0][2]
-    key(1, first == "bolt-lock")
+            o.location.x = home[o.name] - travel * float(opened)
+            o.keyframe_insert("location", index=0, frame=max(1, round(f)))
+    now = 1.0 if shots_moves[0][2] in ("bolt-lock", "bolt-check") else 0.0
+    key(1, now)
     for f0, n, move, hand in shots_moves:
-        a, b = f0 + int(n * 0.3), f0 + int(n * 0.75)
-        key(a, move == "bolt-lock")
-        key(b, move == "bolt-unlock")
-        line = f"{oid}: {'slides shut' if move == 'bolt-lock' else 'slides open'}, frames {a}-{b}"
+        if move == "bolt-check":
+            # the hand comes in over a sixth of a second or more (at 12% of the shot it was there in one frame), works it
+            # to the cut, and is still on the grip as the picture changes
+            a, b = f0 + max(6, int(n * 0.2)), f0 + n - max(2, int(n * 0.06))
+            seg = (b - a) / BOLT_CHECKS
+            for k in range(BOLT_CHECKS):
+                s0 = a + seg * k
+                key(s0, now)
+                key(s0 + 0.35 * seg, max(now, CHECK_BACK))  # back (or, open, not yet moved)
+                key(s0 + 0.7 * seg, 0.0)                     # driven home
+                now = 0.0                                    # ...and held still to the next
+            key(b, 0.0)
+            line = f"{oid}: checked {BOLT_CHECKS} times (slid shut, then pulled back and driven home), frames {a}-{b}"
+        else:
+            a, b = f0 + int(n * 0.3), f0 + int(n * 0.75)
+            key(a, move == "bolt-lock")
+            key(b, move == "bolt-unlock")
+            now = 1.0 if move == "bolt-unlock" else 0.0
+            line = f"{oid}: {'slides shut' if move == 'bolt-lock' else 'slides open'}, frames {a}-{b}"
+        _light_bolt(root, bars, f0, n)
         if hand is not None:
             grip = min(bars, key=lambda o: o.dimensions.x)  # the knob the bar is slid by
             line += ", " + _reach(hand, grip, f0, n, a, b)
         out.append(line)
     return out
+
+
+def _light_bolt(root, bars, f0, n):
+    """A little warm light on the bolt for the shots that work it, as on a turning knob (PR 2: black iron on a dark wall,
+    the three checks of "I checked the deadbolt three times" hardly showed)."""
+    name = f"{root.name}_light"
+    lamp = bpy.data.objects.get(name)
+    if lamp is None:
+        bar = max(bars, key=lambda o: o.dimensions.x)
+        m = bar.matrix_world
+        normal = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
+        ld = bpy.data.lights.new(name, "POINT")
+        ld.color, ld.shadow_soft_size = LIGHT_COLOR, 0.3
+        lamp = bpy.data.objects.new(name, ld)
+        bpy.context.scene.collection.objects.link(lamp)
+        lamp.location = m.translation + normal * 1.2 + Vector((0, 0, 0.7))
+        lamp.data.energy = 0.0
+        lamp.data.keyframe_insert("energy", frame=1)
+    for f, v in ((f0, KNOB_LIGHT), (f0 + n, 0.0)):
+        lamp.data.energy = v
+        lamp.data.keyframe_insert("energy", frame=f)
+    _constant(lamp.data, "energy")
 
 
 # ----------------------------------------------------------------------------- a hand that works it, seen close
@@ -560,7 +602,7 @@ def key_all(shots, where, avatars, fps, height):
         for oid, move in (shot.get("object_moves") or {}).items():
             if move == "handle-turn":
                 log.append(f"shot {shot['index']}: " + _turn_knob(place, oid, shot["f0"], shot["n"], doors_of(place)))
-            elif move in ("bolt-lock", "bolt-unlock"):
+            elif move in ("bolt-lock", "bolt-unlock", "bolt-check"):
                 hand = avatars.get(shot.get("hand")) if shot.get("shot") == "detail" else None
                 bolts.setdefault((id(place), oid), (place, []))[1].append((shot["f0"], shot["n"], move, hand))
             elif move == "sink":

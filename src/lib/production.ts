@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { spoken } from "./story.ts";
-import { BOLT_SLIDE, EYES, EYES_DART, GASP, HAND_BOLT, HOLD_BREATH, judge, KNOB_TURN, ONE_EYE, PEEK, SHADOW, SINK, type Can } from "./capabilities.ts";
+import { BOLT_CHECK, BOLT_SLIDE, EYES, EYES_DART, GASP, HAND_BOLT, HOLD_BREATH, judge, KNOB_TURN, ONE_EYE, PEEK, SHADOW, SINK, type Can } from "./capabilities.ts";
 
 export const PRODUCTION_SCHEMA = "story-shorts.production/1";
 export type Preset = "scary" | "funny" | "history" | "facts";
@@ -801,8 +801,11 @@ function moveOf(p: Production, beatId: string, text: string): string | null {
   if (KNOB_TURN.test(t)) return "handle-turn";
   if (!BOLT_SLIDE.test(t)) return null;
   const st = p.props.filter((x) => x.use.shape === "bolt").flatMap((x) => x.states).find((s) => s.beat === beatId);
-  if (st) return /\bun-?locked|open/i.test(st.to) ? "bolt-unlock" : "bolt-lock";
-  return /\bunlock|slides? (back|open)|\bopen/.test(t) ? "bolt-unlock" : "bolt-lock";
+  const unlock = st ? /\bun-?locked|open/i.test(st.to) : /\bunlock|slides? (back|open)|\bopen/.test(t);
+  if (unlock) return "bolt-unlock";
+  // locked, and the words say it was checked ("I checked the deadbolt three times"): tried three times, ending shut
+  const b = p.beats.find((x) => x.id === beatId);
+  return BOLT_CHECK.test(t) || BOLT_CHECK.test(spoken(b?.text).toLowerCase()) ? "bolt-check" : "bolt-lock";
 }
 const moves = (sh: any, oid: string, move: string) => (sh.object_moves ?? {})[oid] === move;
 /** A figure the package shows only as a shadow: stood out of the picture, its shadow thrown across the floor. Only in a
@@ -856,7 +859,7 @@ function stageMoves(story: Plan, p: Production): string[] {
         if (move === "handle-turn" && o.kind !== "door") continue;
         if (move !== "handle-turn" && !(o.parts ?? []).some((q: any) => q?.slides)) continue;
         (sh.object_moves ??= {})[oid] = move;
-        fixes.push(`${b.id}: ${move === "handle-turn" ? `the ${x.name.toLowerCase()} turns slowly` : `the ${x.name.toLowerCase()} slides ${move === "bolt-lock" ? "shut" : "open"}`} in the close look at it`);
+        fixes.push(`${b.id}: ${move === "handle-turn" ? `the ${x.name.toLowerCase()} turns slowly` : `the ${x.name.toLowerCase()} ${move === "bolt-check" ? "is checked three times, ending shut" : `slides ${move === "bolt-lock" ? "shut" : "open"}`}`} in the close look at it`);
         withHand(sh, x.name.toLowerCase());
         break;
       }

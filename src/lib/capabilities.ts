@@ -30,6 +30,8 @@ export function registry() {
 export const KNOB_TURN = /\b(handle|knob)s?\b[^.]*\b(turn|rotat|twist|mov)|\b(turn|rotat|twist)\w*\b[^.]*\b(handle|knob)/;
 export const BOLT_SLIDE = /\b(slid\w*|lock\w*|bolt\w*)\b[^.]*\b(dead ?bolt|bolt|latch|lock)\b|\bdead ?bolt\b/;
 export const SHADOW = /\b(shadow|silhouette)s?\b/;
+// checking a bolt: trying it, again and again (PR 2: "I checked the deadbolt three times")
+export const BOLT_CHECK = /\b(check\w*|test\w*|tried|tries|try\w*|jiggl\w*|rattl\w*)\b[^.]*\b(dead ?bolt|bolt|latch|lock)s?\b/;
 // a hand working the bolt, a bed that sinks, the eyes, a breath (2026-12-15, the rest of the first Cadence package)
 export const HAND_BOLT = /\b(hand|finger)s?\b[^.]*\b(slid\w*|lock\w*|bolt\w*)/;
 export const SINK = /\b(mattress|bed|duvet|covers)\b[^.]*\b(sink|dent|depress|indent|dip|shift)\w*|\b(indentation|depress\w*|sinks? behind)\b|\bweight\b[^.]*\b(shift|mov|settl)\w*|\bsat down\b/;
@@ -46,6 +48,7 @@ const MOVES: { re: RegExp; capability: Can; how: string }[] = [
   { re: /\b(hand|finger)s?\b[^.]*\bturn\w*/,
     capability: "approximated", how: "the knob turns by itself, seen close: a hand on a knob isn't built (only on a bolt)" },
   { re: KNOB_TURN, capability: "supported", how: "the door's knob turns slowly by itself, seen close (object move handle-turn)" },
+  { re: BOLT_CHECK, capability: "supported", how: "the bolt is checked three times, seen close: slid shut, then pulled back and driven home twice (object move bolt-check; with shot.hand, their own hand)" },
   { re: BOLT_SLIDE, capability: "supported", how: "the bolt slides, seen close (object move bolt-lock or bolt-unlock)" },
   { re: SHADOW, capability: "supported", how: "the figure is seen only as its shadow: lit from the door, its long shadow crosses the floor toward the bed (shot.shadow)" },
   { re: SINK, capability: "supported", how: "the mattress sinks at the foot of the bed where something unseen sits, and stays sunk (object move sink)" },

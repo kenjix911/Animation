@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { validateStory } from "../src/lib/story.ts";
-import { registry } from "../src/lib/capabilities.ts";
+import { BOLT_CHECK, judge, registry } from "../src/lib/capabilities.ts";
 
 const story = () => JSON.parse(readFileSync(new URL("./data/cadence/the-uninvited-guest.story.json", import.meta.url), "utf8"));
 const shots = (s: any) => s.beats.flatMap((b: any) => b.shots);
@@ -17,7 +17,7 @@ assert.ok(shots(s).some((sh: any) => sh.object_moves?.deadbolt === "bolt-lock"),
 assert.ok(shots(s).some((sh: any) => sh.object_moves?.door === "handle-turn"), "b3: the knob turns");
 assert.deepEqual(shots(s).filter((sh: any) => sh.shadow).map((sh: any) => sh.shadow.move), ["approach", "still"], "b5 comes on, b6 stands");
 assert.ok(shots(s).every((sh: any) => !(sh.in_frame ?? []).includes("intruder")), "the Intruder is never in the picture: only its shadow");
-assert.deepEqual(registry().object_moves, ["handle-turn", "bolt-lock", "bolt-unlock", "sink"], "the names the planner may use");
+assert.deepEqual(registry().object_moves, ["handle-turn", "bolt-lock", "bolt-unlock", "bolt-check", "sink"], "the names the planner may use");
 assert.deepEqual(registry().shadow_moves, ["approach", "still"]);
 
 // what the renderer can't build is refused, with the reason
@@ -41,4 +41,11 @@ assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bol
 assert.equal(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; }), "", "a close look at the bolt, the occupant's hand on it");
 assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; sh.in_frame = ["occupant"]; }), /only the hand of occupant is seen here/);
 assert.match(bad((x) => { knob(x).intent = "eyeballs"; }), /intent/);
-console.log("motion plan: the real plan is valid; 14 wrong uses refused, 2 right ones kept");
+// a bolt checked three times (PR 2): a bolt only, with or without the hand
+assert.match(bad((x) => { knob(x).object_moves = { door: "bolt-check" }; }), /"door" has no sliding bar to bolt-check/);
+assert.equal(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-check" }; sh.hand = "occupant"; }), "", "the occupant's hand checks the bolt");
+for (const t of ["I checked the deadbolt three times before bed", "she tested the lock again", "jiggling the latch"]) assert.ok(BOLT_CHECK.test(t.toLowerCase()), t);
+for (const t of ["Slide the deadbolt.", "Close up of hand sliding the deadbolt.", "I checked under the bed"]) assert.ok(!BOLT_CHECK.test(t.toLowerCase()), t);
+assert.match(judge("I checked the deadbolt three times").how, /bolt-check/);
+assert.match(judge("Slide the deadbolt.").how, /bolt-lock or bolt-unlock/);
+console.log("motion plan: the real plan is valid; 15 wrong uses refused, 3 right ones kept; a checked bolt is a bolt-check");
