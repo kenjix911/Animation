@@ -85,4 +85,38 @@ assert.ok(boltAt! >= 0.8, "the opening shot keeps its 0.8 s: the cut slides late
 assert.ok(Math.abs(cuts.get("bed")! - (2.24 - 0.12)) < 1e-9, `the bed on "bed": ${cuts.get("bed")}`);
 const wideAt = cuts.get("wide")!;
 assert.ok(wideAt >= 2.9 && wideAt < 3.29, `the hallway wide while "but the" is said (the bed keeps its 0.8 s): ${wideAt}`);
-console.log("shot-cues: ok");
+
+// ---- the check 05-timing runs on the finished cuts (offCue): a shot of what the words name is on screen when they are
+// said, never gone before, at most LATE after; the old plan (the bolt on "under someone", 5.18 s) fails it
+import { offCue, LATE } from "../src/lib/shot-cues.ts";
+const order = shots.map((s) => s.id);
+const timed = (at: Map<string, number>) => {
+  const st = order.map((id) => at.get(id) ?? 0);
+  return { st, sec: st.map((t, i) => (i + 1 < st.length ? st[i + 1]! : 6.6) - t) };
+};
+const fixed = timed(new Map([["hook", 0], ...cuts]));
+assert.deepEqual(offCue(shots.map((s) => ({ ...s, beat: "b1" })), fixed.st, fixed.sec, said), [], "the fixed cuts: every close look on its words");
+// the model's own order and cue: the bolt last, at 5.18 s, 4.6 s after "deadbolt"
+const oldShots = planned.map((s) => ({ ...s, cue: s.id === "bolt" ? "under someone" : s.cue, beat: "b1" }));
+const oldSt = [0, 1.2, 3.02, 5.18], oldSec = [1.2, 1.82, 2.16, 1.42];
+const late = offCue(oldShots.map((s) => ({ ...s, cue: s.id === "bolt" ? "deadbolt" : s.cue })), oldSt, oldSec, said);
+assert.equal(late.length, 1);
+assert.match(late[0]!, /^b1 shot 4 \(the deadbolt\) comes 4\.6 s after "deadbolt" is said \(at 0\.62 s\): over 1 s late$/);
+// gone before its words: the bed detail cut away before "bed" (2.24 s)
+const early = offCue([{ id: "a", shot: "wide-player", beat: "b1" }, { id: "bed", shot: "detail", subject: "bed", cue: "bed", beat: "b1" },
+  { id: "c", shot: "wide-player", beat: "b1" }], [0, 1.0, 2.0], [1.0, 1.0, 4.6], said);
+assert.match(early[0]!, /^b1 shot 2 \(the bed\) is on screen 1\.00-2\.00 s, before its words "bed" at 2\.24 s$/);
+// a cue that is never said is only reported (05-timing makes it a warning)
+assert.match(offCue([{ shot: "detail", subject: "window", cue: "window", beat: "b1" }], [0], [6.6], said)[0]!, /aren't said in its beat/);
+// a shot within LATE of its words passes; just past it fails
+assert.deepEqual(offCue([{ shot: "wide-player", beat: "b1" }, { shot: "detail", subject: "deadbolt", cue: "deadbolt", beat: "b1" }],
+  [0, 0.62 + LATE - 0.01], [1.6, 5], said), []);
+assert.equal(offCue([{ shot: "wide-player", beat: "b1" }, { shot: "detail", subject: "deadbolt", cue: "deadbolt", beat: "b1" }],
+  [0, 0.62 + LATE + 0.05], [1.7, 4.8], said).length, 1);
+// the peek over the covers is a shot of the words too: on "peeks", not two seconds after
+const peekSaid = "I@0 pull@0.2 the@0.4 duvet@0.5 up,@0.9 then@1.4 I@1.6 peek@1.8 over@2.1 the@2.2 covers.@2.4"
+  .split(" ").map((x) => { const [w, t] = x.split("@"); return { w: w!, start: Number(t) }; });
+const peekShots = [{ shot: "high-angle", beat: "b7" }, { shot: "close-up-reaction", actions: { occupant: "peek-over-covers" }, beat: "b7" }];
+assert.deepEqual(offCue(peekShots, [0, 1.7], [1.7, 1.6], peekSaid), []);
+assert.match(offCue(peekShots, [0, 2.9], [2.9, 0.6], peekSaid)[0]!, /the peek over the covers\) comes 1\.1 s after "peek"/);
+console.log("shot-cues: ok (and every close look, and the peek, on its words)");

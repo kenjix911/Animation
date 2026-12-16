@@ -38,14 +38,20 @@ assert.equal(bad((x) => { shadowShot(x).object_moves = { bed: "sink" }; }), "", 
 assert.match(bad((x) => { knob(x).hand = "occupant"; }), /a hand works a bolt in a close look at it \(this is a detail shot with no bolt move\)/);
 assert.match(bad((x) => { shadowShot(x).hand = "occupant"; }), /a hand works a bolt in a close look at it/);
 assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "nobody"; }), /the hand of unknown character "nobody"/);
-assert.equal(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; }), "", "a close look at the bolt, the occupant's hand on it");
+const boltShot = (x: any) => shots(x).find((sh: any) => sh.object_moves?.deadbolt)!;  // b1: the Occupant is up, at the door
+assert.equal(bad((x) => { boltShot(x).hand = "occupant"; }), "", "a close look at the bolt, the occupant's hand on it");
+// b3: lying in bed in the shots either side of it, their hand can't be at the door (PR 2)
+assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; }),
+  /b3 shot 2: occupant's hand works the bolt, but occupant lies in bed in the shots either side of it/);
+assert.match(bad((x) => { const b3 = x.beats.find((b: any) => b.id === "b3"); b3.shots[1] = { ...b3.shots[0], poses: { occupant: "idle" } }; }),
+  /b3 shot 2: occupant is idle here but lies in bed in the shots either side of it/);
 assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; sh.in_frame = ["occupant"]; }), /only the hand of occupant is seen here/);
 assert.match(bad((x) => { knob(x).intent = "eyeballs"; }), /intent/);
 // a bolt checked three times (PR 2): a bolt only, with or without the hand
 assert.match(bad((x) => { knob(x).object_moves = { door: "bolt-check" }; }), /"door" has no sliding bar to bolt-check/);
-assert.equal(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-check" }; sh.hand = "occupant"; }), "", "the occupant's hand checks the bolt");
+assert.equal(bad((x) => { const sh = boltShot(x); sh.object_moves = { deadbolt: "bolt-check" }; sh.hand = "occupant"; }), "", "the occupant's hand checks the bolt");
 for (const t of ["I checked the deadbolt three times before bed", "she tested the lock again", "jiggling the latch"]) assert.ok(BOLT_CHECK.test(t.toLowerCase()), t);
 for (const t of ["Slide the deadbolt.", "Close up of hand sliding the deadbolt.", "I checked under the bed"]) assert.ok(!BOLT_CHECK.test(t.toLowerCase()), t);
 assert.match(judge("I checked the deadbolt three times").how, /bolt-check/);
 assert.match(judge("Slide the deadbolt.").how, /bolt-lock or bolt-unlock/);
-console.log("motion plan: the real plan is valid; 15 wrong uses refused, 3 right ones kept; a checked bolt is a bolt-check");
+console.log("motion plan: the real plan is valid; 17 wrong uses refused, 3 right ones kept; a checked bolt is a bolt-check; nobody is up between two shots of them in bed");

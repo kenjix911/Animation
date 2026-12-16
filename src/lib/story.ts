@@ -280,6 +280,23 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
     });
   });
   const kids = s.characters.filter((c) => vocab.characters[c.asset ?? ""]?.kind === "kid");
+  // continuity in bed (PR 2): lying in bed in the shots either side of a shot in the same beat and place, a character
+  // isn't up in it (a pose the plan gives that isn't sleep), nor working a bolt with their hand at the door
+  for (const b of (s.beats ?? []) as any[]) {
+    const shots = (b.shots ?? []) as any[];
+    for (const id of ids) {
+      const seen = shots.map((sh, k) => ({ sh, k, state: (sh.in_frame ?? []).includes(id) ? (sh.poses?.[id] === "sleep" ? "lying" : sh.poses?.[id] ? "up" : "")
+        : sh.hand === id ? "hand" : "" })).filter((x) => x.state);
+      seen.forEach((x, j) => {
+        const before = seen[j - 1], after = seen[j + 1];
+        if (x.state === "lying" || before?.state !== "lying" || after?.state !== "lying") return;
+        if (before.sh.location !== x.sh.location || after.sh.location !== x.sh.location) return;
+        errors.push(x.state === "hand"
+          ? `${b.id} shot ${x.k + 1}: ${id}'s hand works the bolt, but ${id} lies in bed in the shots either side of it`
+          : `${b.id} shot ${x.k + 1}: ${id} is ${x.sh.poses[id]} here but lies in bed in the shots either side of it (same place): keep them in bed (pose sleep) or show them getting up`);
+      });
+    }
+  }
   if (kids.length > 2 && !locIds.size) errors.push("the bedroom has two beds: use at most two kids");
   return { story: errors.length ? null : s, errors };
 }

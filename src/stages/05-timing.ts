@@ -10,6 +10,7 @@ import { angleForWord, cuePhrase, lexicon, markWords, pickCut, WORD_MAX } from "
 import { isEvent, shotIntent } from "../lib/intent.ts";
 import { loopEnding, turnBeat } from "../lib/story-rules.ts";
 import { plantPayoff } from "../lib/payoff.ts";
+import { offCue } from "../lib/shot-cues.ts";
 import { buildPlan4, TURN_PAUSE } from "../lib/plan4.ts";
 
 type Shot = { shot: string; cue?: string; effect?: string | null; sfx?: string | null; in_frame?: string[]; focus?: string | null; actions?: Record<string, string>; coverage?: boolean; [k: string]: unknown };
@@ -544,8 +545,14 @@ export function run(jobDir: string) {
 
   // the words heard during each shot, and anyone named while a shot without them is on screen (a warning: the plan's
   // rules already try to put them there; this says where it still didn't land)
-  const words = shotWords(captions.filter((c) => !c.character || c.character === "narrator" || !(story as any).characters?.some((x: any) => x.id === c.character)), shotStarts, shotFrames.map((f) => f / FPS));
+  const voiced = captions.filter((c) => !c.character || c.character === "narrator" || !(story as any).characters?.some((x: any) => x.id === c.character));
+  const words = shotWords(voiced, shotStarts, shotFrames.map((f) => f / FPS));
   for (const m of nameMisses(flat as never, words, ((story as any).characters ?? []) as never)) warnings.push(m);
+  // a close look at what the words name, and a peek over the covers, come on their words (PR 2): never gone before they
+  // are said, at most a second after (from the voice's own word times; a cue that isn't said at all only warns)
+  const beatOf = story.beats.flatMap((b) => b.shots.map(() => b.id));
+  for (const m of offCue(flat.map((sh, i) => ({ ...(sh as any), beat: beatOf[i]! })), shotStarts, shotFrames.map((f) => f / FPS), voiced))
+    (/aren't said/.test(m) ? warnings : errors).push(m);
   const cameras = planCameras(story as never, words);
   const timeline = {
     fps: FPS,

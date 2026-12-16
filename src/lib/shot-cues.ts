@@ -95,3 +95,44 @@ export function orderShotsAfterHook<T extends { cue?: string }>(shots: T[], narr
   rest.sort((a, b) => a.at - b.at || a.order - b.order);
   return [...hook!.shots, ...rest.flatMap((r) => r.shots)];
 }
+
+/** How late a shot of what the words name may come after them (seconds): a cut can't always land on the word (the shot
+ *  before needs its 0.8 s), but a second late, the narrator has moved on. */
+export const LATE = 1.0;
+type TimedShot = { shot: string; cue?: string | null; subject?: string | null; actions?: Record<string, string> | null };
+
+/** Shots that show what the words name, against when the voice says it (05-timing, from the voice's own word times,
+ *  PR 2): a close look at a thing on its cue, a peek over the covers on "peek". Each may not be gone before its words
+ *  are said, nor come more than LATE seconds after them. Shots are the film's, in order, each with its beat; starts and
+ *  seconds per shot; words: what the narrator says, with start times. Returns one line per shot that misses. */
+export function offCue(shots: (TimedShot & { beat: string })[], starts: number[], seconds: number[], words: { w: string; start: number }[]): string[] {
+  const out: string[] = [];
+  const spoken = words.map((x) => ({ t: x.start, w: said(x.w)[0] ?? "" }));
+  const span = new Map<string, [number, number]>();
+  shots.forEach((sh, i) => {
+    const [a, b] = span.get(sh.beat) ?? [Infinity, -Infinity];
+    span.set(sh.beat, [Math.min(a, starts[i]!), Math.max(b, starts[i]! + seconds[i]!)]);
+  });
+  shots.forEach((sh, i) => {
+    const peek = Object.values(sh.actions ?? {}).includes("peek-over-covers");
+    const thing = ["detail", "insert-prop"].includes(sh.shot) && sh.cue;
+    if (!peek && !thing) return;
+    const [b0, b1] = span.get(sh.beat)!;
+    const here = spoken.map((x, k) => ({ ...x, k })).filter((x) => x.t >= b0 - 0.3 && x.t < b1);
+    const want = thing ? said(sh.cue!) : [];
+    const hits = here.filter((x) => thing
+      ? want.every((w, j) => same(spoken[x.k + j]?.w ?? "", w))
+      : /^(peek|peer)/.test(x.w));
+    const what = thing ? `the ${sh.subject ?? sh.shot}` : "the peek over the covers";
+    const words_ = thing ? `"${sh.cue}"` : `"peek"`;
+    if (!hits.length) {
+      out.push(`${sh.beat} shot ${i + 1} (${what}): its words ${words_} aren't said in its beat`);
+      return;
+    }
+    const s = starts[i]!, e = s + seconds[i]!;
+    const t = hits.reduce((best, x) => (Math.abs(x.t - s) < Math.abs(best.t - s) ? x : best)).t;
+    if (t >= e - 0.05) out.push(`${sh.beat} shot ${i + 1} (${what}) is on screen ${s.toFixed(2)}-${e.toFixed(2)} s, before its words ${words_} at ${t.toFixed(2)} s`);
+    else if (s - t > LATE) out.push(`${sh.beat} shot ${i + 1} (${what}) comes ${(s - t).toFixed(1)} s after ${words_} is said (at ${t.toFixed(2)} s): over ${LATE} s late`);
+  });
+  return out;
+}

@@ -22,8 +22,20 @@ const LEAVES = new Set(["walk-out", "run-away"]);
 const ENTERS = new Set(["walk-in", "run-in", "sneak-in"]);
 const CLOSE = new Set(["close-up-reaction", "push-in", "insert-prop", "detail"]);  // too close to see anyone walk in
 
+// actions someone lying in bed can do (src/blender/acting.py: lying, the arms and legs stay under the covers)
+const LYING_OK = new Set(["", "talk", "nod", "shake-head", "look-around", "hold-breath", "gasp", "peek-over-covers", "flinch", "cower", "hide"]);
+
 export function keepContinuity(story: Story): string[] {
   const fixes: string[] = [];
+  // the next shot in the same place that shows each character (across beats), for "lying in the shots either side"
+  const flat = story.beats.flatMap((b) => b.shots);
+  const nextLying = (sh: Shot, id: string): boolean => {
+    for (const q of flat.slice(flat.indexOf(sh) + 1)) {
+      if ((q.location ?? null) !== (sh.location ?? null)) return false;
+      if ((q.in_frame ?? []).includes(id)) return q.poses?.[id] === "sleep";
+    }
+    return false;
+  };
   let place: string | null | undefined;
   let hand: Record<string, string> = {}, seat: Record<string, string> = {}, last: Record<string, { act: string; dir?: string }> = {};
   let gone = new Set<string>();
@@ -60,6 +72,11 @@ export function keepContinuity(story: Story): string[] {
       } else if (seat[id] === "sleep" && !now && (!sh.faces?.[id] || sh.faces[id] === "sleeping")) {
         sh.poses = { ...sh.poses, [id]: "sleep" };
         fixes.push(`${at}: ${id} is still asleep`);
+      } else if (seat[id] === "sleep" && LYING_OK.has(now) && nextLying(sh, id)) {
+        // awake in bed, lying in the shots either side: still lying in this one (PR 2: a scared close-up between two
+        // shots of them in bed stood them up for a moment)
+        sh.poses = { ...sh.poses, [id]: "sleep" };
+        fixes.push(`${at}: ${id} is still lying in bed`);
       } else if (now && !SEATED_OK.has(now)) seat[id] = "";
       // the same move keeps its way across the cut (screen direction)
       const prev = last[id];

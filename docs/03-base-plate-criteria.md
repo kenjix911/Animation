@@ -625,6 +625,11 @@ angles inherit it; each fix is logged as `CONTINUITY ...`).
   hide lets go of it, the plan hands them something else, they sleep, or their hands are busy (carry, pray, write).
 - Seated stays seated: someone sitting keeps sitting while they only talk, nod, point, read and the like (the
   renderer's legs-free actions); asleep stays asleep while they do nothing and wake to no other face.
+- In bed stays in bed (PR 2, 2026-12-15: a scared close-up between two shots of her under the duvet stood her up for a
+  moment): someone lying in bed who is lying again in their next shot in that place stays lying in the shots between,
+  while they only look around, hold their breath, gasp, flinch, cower or peek. Validation refuses a plan that has them
+  up (any other pose) or their hand working a bolt at the door between two shots of them lying in bed in one beat and
+  place (`src/lib/story.ts`).
 - Gone is gone: someone who walked out or ran away walks back in when they next appear in that scene (not in a
   close-up, where nobody can be seen walking in), instead of popping up where they left from.
 - The same move keeps its way across a cut: a run to the left is still to the left in the next shot.
@@ -799,7 +804,12 @@ below the hip joint. These legs are half a real person's, so furniture is sized 
   room (five shots at most, four words a shot). Not: a simile ("like a statue"), a body part ("his chest"), a name
   ("Captain Anchor"), an indoor thing outdoors or the other way round, a modern thing before 1910.
 - 05-timing writes the words heard during each shot (`shot_words` in timeline.json) and warns when someone is named
-  over a shot that doesn't show them. The storyboard and the picture check judge a still by those words, not the
+  over a shot that doesn't show them.
+- A close look at what the words name, and a peek over the covers, come on their words (PR 2, 2026-12-15: "I checked
+  the deadbolt" showed the bolt 4.6 s later, on "under someone"): from the voice's own word times, the shot may not
+  be gone before its cue is said, nor start more than 1 s after it. Either is a timing error; a cue never said in its
+  beat is a warning (`offCue`, `src/lib/shot-cues.ts`). The fix is in the plan's cue and the cut, never in the audio
+  (no delay on the voice). The storyboard and the picture check judge a still by those words, not the
   whole beat's.
 - The visual check (check.py): whoever the narrator names during a shot, and who is in it, can be seen (an error,
   "cast"); a fire the words name has its flames in the frame in at least one shot of the beat in the burning place

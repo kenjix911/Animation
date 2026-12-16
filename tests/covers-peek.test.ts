@@ -87,4 +87,21 @@ u7.narration = "I slowly peek over the covers, but my room is empty.";
 for (const sh of u7.shots) { delete sh.actions; sh.poses = {}; }
 fixStory(upright);
 assert.ok(!u7.shots.some((sh: any) => sh.actions?.occupant === "peek-over-covers"), "nobody lying: no peek invented");
-console.log("covers peek: the words, the validation, the package and the narration all ok");
+
+// ---- she stays in bed across the cuts (continuity.ts): a scared close-up between two shots of her lying in bed, with
+// no pose of its own, keeps her lying; one before she gets up (the next shot shows her standing) does not
+import { keepContinuity } from "../src/lib/continuity.ts";
+const lie = { in_frame: ["occupant"], location: "bedroom", poses: { occupant: "sleep" } };
+const bedStory = { beats: [{ id: "b1", shots: [{ ...lie, shot: "high-angle" },
+  { in_frame: ["occupant"], location: "bedroom", shot: "close-up-reaction", actions: { occupant: "look-around" }, faces: { occupant: "scared" } },
+  { ...lie, shot: "wide-player" }] }] } as any;
+const kept = keepContinuity(bedStory);
+assert.equal(bedStory.beats[0].shots[1].poses?.occupant, "sleep", "lying either side: still lying in the close-up");
+assert.ok(kept.includes("b1 shot 2: occupant is still lying in bed"));
+const getsUp = { beats: [{ id: "b1", shots: [{ ...lie, shot: "high-angle" },
+  { in_frame: ["occupant"], location: "bedroom", shot: "close-up-reaction", actions: { occupant: "look-around" } },
+  { in_frame: ["occupant"], location: "bedroom", shot: "wide-player", poses: { occupant: "idle" }, actions: { occupant: "walk-across" } }] }] } as any;
+keepContinuity(getsUp);
+assert.equal(getsUp.beats[0].shots[1].poses?.occupant, undefined, "up in the next shot: the close-up isn't forced to lie");
+assert.deepEqual(keepContinuity(bedStory), [], "a second run changes nothing");
+console.log("covers peek: the words, the validation, the package, the narration and staying in bed all ok");
