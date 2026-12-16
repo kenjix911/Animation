@@ -23,4 +23,10 @@ const ordered = orderShotsAfterHook([
 ], narration);
 assert.deepEqual(ordered.map((x) => x.id), ["hook", "bolt-insert", "bed-insert", "late-generic"],
   "keep the hook, then show the named objects in the order the narration mentions them");
+const handleNarration = "I shut the bedroom door, then heard the handle slowly turning.";
+const handleCue = detailShotCue(handleNarration, "door-handle", [
+  { id: "door-handle", kind: "custom", label: "door handle" },
+]);
+assert.deepEqual(handleCue, { cue: "handle", index: 8 },
+  "when a compound object name is not spoken together, anchor to its head noun rather than an earlier modifier");
 console.log("shot-cues: ok");
