@@ -43,3 +43,12 @@ export function cueWordIndex(narration: string, cue?: string): number {
   }
   return Number.POSITIVE_INFINITY;
 }
+
+/** Keep the first hook shot fixed; order the remaining shots by their spoken cue, stably. */
+export function orderShotsAfterHook<T extends { cue?: string }>(shots: T[], narration: string): T[] {
+  if (shots.length < 3) return shots;
+  const ordered = shots.slice(1).map((shot, order) => ({ shot, order, at: cueWordIndex(narration, shot.cue) }))
+    .sort((a, b) => a.at - b.at || a.order - b.order)
+    .map(({ shot }) => shot);
+  return [shots[0]!, ...ordered];
+}
