@@ -1,0 +1,45 @@
+/**
+ * Deterministic cue repair for object-detail shots.
+ *
+ * A shot cue is a narration position, not just any phrase that happens to occur
+ * later in the sentence. For a detail shot, the object being shown is the
+ * strongest available anchor: use the first spoken mention of that object.
+ */
+const words = (value: string): string[] =>
+  String(value ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9-]+/g, " ")
+    .trim().split(/\s+/).filter(Boolean);
+
+export type CueObject = { id?: string; kind?: string; label?: string };
+export type DetailCue = { cue: string; index: number };
+
+/** Find the earliest spoken mention of a detail-shot subject in its location. */
+export function detailShotCue(narration: string, subject: string, objects: CueObject[]): DetailCue | null {
+  const spoken = words(narration);
+  const object = objects.find((o) =>
+    [o.id, o.kind].some((v) => v && (v === subject || v.replace(/-/g, " ") === subject.replace(/-/g, " ")))
+  ) ?? objects.find((o) => [o.id, o.kind, o.label].some((v) =>
+    v && v.toLowerCase().replace(/-/g, " ") === subject.toLowerCase().replace(/-/g, " ")
+  ));
+  const candidates = [...new Set([subject, object?.id, object?.kind, object?.label]
+    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+    .flatMap((v) => words(v.replace(/-/g, " "))))].filter((v) => v.length > 2);
+  let best = -1;
+  for (const term of candidates) {
+    const at = spoken.indexOf(term);
+    if (at >= 0 && (best < 0 || at < best)) best = at;
+  }
+  if (best < 0) return null;
+  return { cue: spoken[best]!, index: best };
+}
+
+/** Return the first word index for an existing cue, or Infinity when it isn't in the narration. */
+export function cueWordIndex(narration: string, cue?: string): number {
+  if (!cue) return Number.POSITIVE_INFINITY;
+  const spoken = words(narration);
+  const wanted = words(cue);
+  if (!wanted.length) return Number.POSITIVE_INFINITY;
+  for (let i = 0; i <= spoken.length - wanted.length; i++) {
+    if (wanted.every((w, j) => spoken[i + j] === w)) return i;
+  }
+  return Number.POSITIVE_INFINITY;
+}
