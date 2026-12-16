@@ -132,7 +132,7 @@ def _body(av, to_local):
 
 def _material(src, fallback_name, color):
     if src is not None and src.active_material is not None:
-        return src.active_material
+        return _plain(src.active_material)
     m = bpy.data.materials.get(fallback_name) or bpy.data.materials.new(fallback_name)
     m.diffuse_color = (*color, 1.0)
     m.use_nodes = True
@@ -141,6 +141,36 @@ def _material(src, fallback_name, color):
         bsdf.inputs["Base Color"].default_value = (*color, 1.0)
         bsdf.inputs["Roughness"].default_value = 0.9
     return m
+
+
+def _plain(m):
+    """The bed's cover material without a part painted by where it is on that cover (bedroom.py's quilt paints the
+    sheet turned down over its head end by the blanket's own y): on these covers, whose sheet is its own faces, that
+    made them all sheet. A copy with the mix fixed to the cover's colour; a plain material is used as it is."""
+    if not m.use_nodes or m.node_tree is None:
+        return m
+    by_place = [n for n in m.node_tree.nodes if n.type == "MIX" and n.inputs[0].is_linked
+                and _from_position(n.inputs[0].links[0].from_node)]
+    if not by_place:
+        return m
+    name = f"{m.name}_covers"
+    c = bpy.data.materials.get(name)
+    if c is None:
+        c = m.copy()
+        c.name = name
+        for n in c.node_tree.nodes:
+            if n.type == "MIX" and n.inputs[0].is_linked and _from_position(n.inputs[0].links[0].from_node):
+                c.node_tree.links.remove(n.inputs[0].links[0])
+                n.inputs[0].default_value = 0.0
+    return c
+
+
+def _from_position(node, depth=0):
+    """A factor worked out from where the point is (texture coordinates through maths only), not a pattern texture."""
+    if node.type == "TEX_COORD":
+        return True
+    return depth < 4 and node.type in ("MATH", "SEPXYZ", "VECT_MATH") \
+        and any(i.is_linked and _from_position(i.links[0].from_node, depth + 1) for i in node.inputs)
 
 
 def _key_hidden(o, frame, hidden):
@@ -175,6 +205,9 @@ def tuck(place, bed, av, shot, frames):
     sc.frame_set(keep)
     chin = max([neck_y] + [r for _b, _v, r in posed])
     y_edge = max(neck_y + EDGE * av.spec["scale"], chin + 0.12)
+    # as wide as the mattress, or the body where it's wider (bedroom.py's beds are 3.2 studs: a kid's arms down at the
+    # sides reach 1.73 from the middle, past their side, which cut through the hands, PR 2)
+    hw = max(hw, max((abs(p.x) for _b, pts, _r in posed for p in pts if p.y > y_edge), default=0.0) + 0.06)
     xs = [-hw - OVER + i * (2 * (hw + OVER)) / round(2 * (hw + OVER) / STEP) for i in range(round(2 * (hw + OVER) / STEP) + 1)]
     ny = max(2, round((y_foot - y_edge) / STEP))
     ys = [y_edge + j * (y_foot - y_edge) / ny for j in range(ny + 1)]
