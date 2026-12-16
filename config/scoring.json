@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "weights": {
+    "hook": 15,
+    "stakes": 15,
+    "agency": 10,
+    "fear_sweet_spot": 10,
+    "twist": 10,
+    "comments": 10,
+    "production": 10,
+    "market": 20
+  },
+  "tiers": {
+    "A": 80,
+    "B": 65,
+    "C": 50,
+    "D": 0
+  },
+  "market": {
+    "lookback_days": 90,
+    "crowding_days": 30,
+    "outlier_multiple": 3,
+    "demand_bands": [
+      {
+        "max_views": 10000,
+        "points": 2
+      },
+      {
+        "max_views": 100000,
+        "points": 5
+      },
+      {
+        "max_views": 1000000,
+        "points": 8
+      },
+      {
+        "max_views": 5000000,
+        "points": 10
+      },
+      {
+        "max_views": null,
+        "points": 12
+      }
+    ],
+    "no_outlier_penalty": 2,
+    "room_start": 8,
+    "room_low_view_threshold": 5000,
+    "room_penalty_per_2_low_uploads": 1,
+    "room_fresh_angle_bonus": 2,
+    "copycat_views": 1000000,
+    "copycat_penalty": 3,
+    "cache_days": 7,
+    "mode": "estimate",
+    "_comment": "Offline: no live YouTube data (owner's no-API rule). Market points come from archetypes[*].market_estimate, set from docs/07 \u00a77 and docs/09 (searched 2026-11-28). Re-check them by hand now and then."
+  },
+  "generation": {
+    "candidates": 12,
+    "show": 10,
+    "min_archetypes": 6,
+    "max_per_archetype": 2
+  },
+  "archetypes": {
+    "impostor": {
+      "prior": 1.0,
+      "presets": [
+        "scary"
+      ],
+      "note": "Real person always safe; no abuse or abandonment.",
+      "market_estimate": 16,
+      "evidence": "Biggest hits: \"THAT'S NOT MY MOM!\" 25M, \"The Mimic\" 8.2M; typical upload 2K-12K; heavily copied"
+    },
+    "secret-sight": {
+      "prior": 1.0,
+      "presets": [
+        "scary",
+        "funny"
+      ],
+      "market_estimate": 14,
+      "evidence": "\"He could see everyone's true shadow\" 44M, a 3.6M hit triggered fresh copies; typical 1.5K-3K"
+    },
+    "deadly-rule": {
+      "prior": 1.0,
+      "presets": [
+        "scary"
+      ],
+      "note": "Keep the danger fantastical (float away, turn into a statue), never injury or death on screen.",
+      "market_estimate": 16,
+      "evidence": "\"MOVING is deadly\" 11M, \"MUSIC is deadly\" 9M in 30 days; typical 3K-33K"
+    },
+    "whodunit": {
+      "prior": 0.9,
+      "presets": [
+        "scary",
+        "funny"
+      ],
+      "market_estimate": 13,
+      "evidence": "\"Someone In My Class Is A Vampire\" 7.4M and 4.7M, but crowded (~30K typical)"
+    },
+    "protector": {
+      "prior": 0.9,
+      "presets": [
+        "scary",
+        "funny"
+      ],
+      "market_estimate": 13,
+      "evidence": "\"His Sister SAVED Him From The TICKLE MONSTER\" 4.9M; typical ~5.5K"
+    },
+    "invisible-friend": {
+      "prior": 0.9,
+      "presets": [
+        "scary"
+      ],
+      "market_estimate": 14,
+      "evidence": "\"Every kid has an imaginary friend...\" 6.8M; typical ~8.5K"
+    },
+    "comedy-flip": {
+      "prior": 0.9,
+      "presets": [
+        "scary",
+        "funny"
+      ],
+      "market_estimate": 13,
+      "evidence": "Horror-comedy: Tickle Monster 4.9M; typical ~5.5K"
+    },
+    "haunted-everyday": {
+      "prior": 0.6,
+      "presets": [
+        "scary"
+      ],
+      "note": "Weakest in YouTube data and very crowded. Needs a person at stake.",
+      "market_estimate": 6,
+      "evidence": "Weak: best results 9K-35K, typical 1K-10K, very crowded"
+    },
+    "surprising-fact": {
+      "prior": 1.0,
+      "presets": [
+        "facts"
+      ],
+      "market_estimate": 11,
+      "evidence": "Mosben 'The STORY of Einstein's BRAIN' 2.7M (weird history told with jokes); Tyler extraordinary-person stories 3-7M"
+    },
+    "relatable-pov": {
+      "prior": 1.0,
+      "presets": [
+        "funny"
+      ],
+      "market_estimate": 15,
+      "evidence": "Relatable rants dominate kid Shorts: Mosben 'Why do Parents ALWAYS Blame our PHONES' 14M, 'SCHOOL shouldn't START at 7 A.M.' 6.9M; RID 'Why are ALL teachers like this' 3.7M"
+    },
+    "monster-logic": {
+      "presets": [
+        "scary",
+        "funny"
+      ],
+      "market_estimate": 20,
+      "prior": 0.6,
+      "note": "'Why are we scared of ___?': a bedtime fear (the dark, under the bed, the closet) deflated by monster-side logic and gags; ends with a flip (the monster is scared of YOU)",
+      "evidence": "Channel research 2026-11-30: RID 'Why are we scared of NIGHTMARES?' 50M, 'monsters' 23M, 'the dark' 14M, 'ghosts' 12M; Mosben 'Why are we scared of GHOSTS?' 50M. The biggest kid-Shorts format we found."
+    },
+    "sibling-relatable": {
+      "presets": [
+        "funny",
+        "scary"
+      ],
+      "market_estimate": 17,
+      "prior": 0.5,
+      "note": "'Every little brother does this at 3AM' / 'Why do siblings ALWAYS ___': an everyday kid truth escalated into a cartoon battle in the bedroom",
+      "evidence": "Mosben 'Why do Moms ALWAYS find EVERYTHING' 11.9M, 'Dads at 3AM are TOO SCARY' 11M, 'Why are my FRIENDS like this' 7.8M; RID 'Why is EVERY sleepover like this' 5.8M (family/sleepover truths; we do the sibling version with our cast)"
+    },
+    "karma-backfire": {
+      "presets": [
+        "funny",
+        "scary"
+      ],
+      "market_estimate": 16,
+      "prior": 0.5,
+      "note": "A mean prank or brag backfires on the one who did it, in a way that fits the crime exactly (kid-safe karma, no violence)",
+      "evidence": "Tyler: 'Dad Made His BULLY Son Run To School' 7.1M, 'Mom Made Her BULLY Son Give Away His Jordans' 4.3M, 'A Bully Finally Got His KARMA' 2.8M (real-life versions; ours are fictional and gentle)"
+    },
+    "monster-regrets": {
+      "presets": [
+        "scary",
+        "funny"
+      ],
+      "market_estimate": 17,
+      "prior": 0.5,
+      "note": "The scary thing picks the wrong kid: the kid is so annoying, clever or fearless that the monster ends up regretting it",
+      "evidence": "Mosben 'The Demon REGRETTED IT' 7.2M in a month; RID 'My little brother CAN'T feel fear' 619K in days"
+    }
+  },
+  "safety_gate": [
+    "realistic threats (kidnapping, intruders, accidents, news events)",
+    "gore, injury, body horror, death shown on screen",
+    "a parent or caregiver hurting, abandoning or permanently replacing a child",
+    "adult horror characters (slashers, killer clowns) or songs about hurting people",
+    "self-harm, dangerous challenges, anything kids could copy and get hurt",
+    "real brands, games or characters you don't own, including well-known kids' characters",
+    "profanity, drugs, romance or sexual content"
+  ],
+  "older_audience": {
+    "_comment": "Owner's choice 2026-12-15: a production package rated older than its preset (\"16+\") may be made for that audience. The video's story.json then has \"audience\": \"16+\"; the director and the word check use these rules instead of the kids' ones, and the video must never be marked made for kids. Dark and frightening is fine; nothing gory or explicit is shown, and the channel's words stay clean.",
+    "safety_gate": [
+      "gore, blood, wounds or injuries shown on screen (they may be told, never shown)",
+      "violence shown in detail: it happens off screen; show the moment before, the faces, the place and the aftermath",
+      "sexual content or nudity",
+      "drugs or alcohol shown as fun",
+      "self-harm, or anything viewers could copy and get hurt",
+      "real living people, brands, games or characters you don't own"
+    ],
+    "banned_words": ["gore", "gory", "guts", "intestines", "decapitated", "beheaded", "sex", "sexy", "nude", "naked", "suicide", "damn", "hell", "crap", "shit", "fuck"]
+  },
+  "base_rate_note": "Typical uploads in this format get a few thousand views (search medians ran about 1K-30K in Nov 2026); hits are rare outliers. Scores rank ideas; they do not promise views."
+}

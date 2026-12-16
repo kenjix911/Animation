@@ -1,0 +1,51 @@
+{
+ "pass": false,
+ "errors": 4,
+ "warnings": 0,
+ "issues": [
+  {
+   "level": "error",
+   "kind": "flicker",
+   "shot": 0,
+   "beat": "b1",
+   "shot_type": "establishing",
+   "frames": [
+    1
+   ],
+   "message": "sunrise-stalls2x0_front and sunrise-stalls2x0_post-11 have surfaces on top of each other (they will shimmer)"
+  },
+  {
+   "level": "error",
+   "kind": "flicker",
+   "shot": 0,
+   "beat": "b1",
+   "shot_type": "establishing",
+   "frames": [
+    1
+   ],
+   "message": "sunrise-stalls2x0_front and sunrise-stalls2x0_post11 have surfaces on top of each other (they will shimmer)"
+  },
+  {
+   "level": "error",
+   "kind": "flicker",
+   "shot": 0,
+   "beat": "b1",
+   "shot_type": "establishing",
+   "frames": [
+    1
+   ],
+   "message": "sunrise-stalls2x1_front and sunrise-stalls2x1_post-11 have surfaces on top of each other (they will shimmer)"
+  },
+  {
+   "level": "error",
+   "kind": "flicker",
+   "shot": 0,
+   "beat": "b1",
+   "shot_type": "establishing",
+   "frames": [
+    1
+   ],
+   "message": "sunrise-stalls2x1_front and sunrise-stalls2x1_post11 have surfaces on top of each other (they will shimmer)"
+  }
+ ]
+}

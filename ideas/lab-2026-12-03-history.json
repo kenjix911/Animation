@@ -1,0 +1,483 @@
+{
+ "kind": "lab",
+ "made_at": 1796271703.809,
+ "settings": {
+  "category": "history",
+  "tone": "dramatic",
+  "creativity": 2,
+  "length": 45,
+  "seed": ""
+ },
+ "model": "gemma3:4b",
+ "ideas": [
+  {
+   "title": "The Collector's Inheritance, 1923",
+   "based_on": "The discovery of Tutankhamun’s tomb”, “Howard Carter’s discovery” 1922. (focus on the moment of realization) “Hook” by Dan Simmon. (Use the ",
+   "hook": "One man saw it all. One man almost lost it all.",
+   "beginning": "The year is 1923.  Alistair (50s, meticulous collector, tweed suit, anxious look) studies a newly acquired fragment of a mural from Tutankhamun’s tomb.",
+   "middle": "Alistair becomes convinced that the fragment reveals a hidden chamber, a secret passage deliberately concealed by the ancient Egyptians. He enlists the help of a young archaeologist, Evelyn (20s, sharp and skeptical), to",
+   "end": "verify his theory. As they uncover a hidden doorway – revealing a perfectly preserved antechamber – Alistair’s obsession threatens to consume him, blurring the line between historical discovery and personal delusion. The",
+   "characters": [
+    {
+     "name": "Alistair",
+     "look": "50s, meticulous collector"
+    },
+    {
+     "name": "Evelyn",
+     "look": "20s, sharp and skeptical"
+    }
+   ],
+   "place": "Egyptian antechamber",
+   "more_places": [
+    "Carpetmaker's workshop",
+    "Alistair’s study"
+   ],
+   "key_moments": [
+    "Alistair’s initial discovery of the fragment",
+    "The unearthing of the hidden doorway",
+    "Alistair's descent into obsession."
+   ],
+   "id": "the-collector-s-inheritance-1923",
+   "script": "One man saw it all. One man almost lost it all. The year is 1923. Alistair, a meticulous collector in a tweed suit, stares at a fragment from Tutankhamun’s tomb. He’s convinced this small piece holds a secret. Evelyn, a sharp, skeptical archaeologist, joins him, examining the intricate carvings. Alistair believes the fragment reveals a hidden chamber, deliberately concealed. He pushes Evelyn to investigate the carpetmaker’s workshop near the tomb. Days turn into weeks. Suddenly, a faint line appears on the fragment – a doorway! They unearth a hidden doorway revealing a perfectly preserved antechamber. Alistair’s obsession grows. The ancient Egyptians’ secrets become his entire world. His meticulous research transforms into a frantic, consuming delusion. Alistair’s quest for discovery nearly destroys him, blurring the line between history and madness",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 9,
+    "visual": 9,
+    "entertainment": 9,
+    "originality": 9,
+    "clarity": 7,
+    "feasibility": 8,
+    "simplicity": 5
+   },
+   "total": 83,
+   "tier": "A",
+   "weakness": "The pacing is a little uneven; needs a tighter focus on Alistair’s descent.",
+   "fix": "Streamline the narrative to emphasize Alistair’s obsession and the blurring of reality.",
+   "cant_build": []
+  },
+  {
+   "title": "The Watchmaker’s Apprentice, 1725",
+   "based_on": "Robert Hooke's experiments",
+   "hook": "He peered into the unseen… and saw a storm.",
+   "beginning": "The year is 1725. Samuel (16, watchmaker’s apprentice, eager eyes, practical clothes) assists the eccentric Robert Hooke (60, renowned scientist, elaborate wig, concerned expression) in his laboratory.",
+   "middle": "Hooke is obsessed with capturing atmospheric electricity – building strange devices to attract and contain it. Samuel witnesses Hooke’s latest experiment – a massive glass sphere – violently",
+   "end": "electrocute, releasing a miniature storm within the sphere, a terrifying display of nature'’s power. Samuel’s reaction captures the awe and fear of witnessing something beyond human comprehension.",
+   "characters": [
+    {
+     "name": "Samuel",
+     "look": "16, watchmaker’s apprentice"
+    },
+    {
+     "name": "Robert Hooke",
+     "look": "60, renowned scientist"
+    }
+   ],
+   "place": "Robert Hooke’s laboratory",
+   "more_places": [
+    "Laboratory equipment",
+    "The glass sphere"
+   ],
+   "key_moments": [
+    "Hooke attempting to capture atmospheric electricity",
+    "The glass sphere violently electrifying",
+    "Samuel’s terrified reaction."
+   ],
+   "id": "the-watchmaker-s-apprentice-1725",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 8,
+    "visual": 8,
+    "entertainment": 8,
+    "originality": 7,
+    "clarity": 8,
+    "feasibility": 9,
+    "simplicity": 6
+   },
+   "total": 78,
+   "tier": "B",
+   "weakness": "The ‘storm within the sphere’ needs a stronger visual representation – a truly terrifying spectacle.",
+   "fix": "Amplify the visual impact of the electrical storm – use dynamic lighting and particle effects to create a sense of chaos",
+   "cant_build": []
+  },
+  {
+   "title": "The Last Signal, 1912",
+   "based_on": "The sinking of the Titanic",
+   "hook": "A last message… a final plea.",
+   "beginning": "The year is 1912. Elias (30, Marconi operator, anxious expression) frantically types a message on the Titanic's wireless machine.",
+   "middle": "Elias sends out a series of increasingly desperate distress calls, relaying the ship's coordinates and the terrifying reality of its predicament. The camera focuses on the flickering lights of the",
+   "end": "wireless machine and the static noise – the last communication from the doomed vessel. The camera pans to a single, shivering face, lost in despair. ",
+   "characters": [
+    {
+     "name": "Elias",
+     "look": "30, Marconi operator"
+    }
+   ],
+   "place": "Titanic's wireless room",
+   "more_places": [
+    "Titanic deck",
+    "The Atlantic Ocean"
+   ],
+   "key_moments": [
+    "Elias sending the distress calls",
+    "The flickering lights of the wireless machine",
+    "Elias’s face reflecting the disaster."
+   ],
+   "id": "the-last-signal-1912",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 8,
+    "visual": 8,
+    "entertainment": 8,
+    "originality": 7,
+    "clarity": 8,
+    "feasibility": 6,
+    "simplicity": 6
+   },
+   "total": 75,
+   "tier": "B",
+   "weakness": "The ending feels somewhat abrupt – needs a more conclusive moment.",
+   "fix": "Show a final, lingering shot of the wireless machine, emphasizing the silence and the loss.",
+   "cant_build": [
+    "ship"
+   ]
+  },
+  {
+   "title": "The Tunguska Event, 1908",
+   "based_on": "The Tunguska Event, 1908",
+   "hook": "The air shimmered… and then everything vanished.",
+   "beginning": "The year is 1908. Dimitri, a young geologist studying the Siberian wilderness, and Anya, a botanist documenting rare flora, are camped near the Podkamennaya River. A strange silence descends – the usual chorus of birds,獣",
+   "middle": "Suddenly, a blinding light erupts in the forest. Dimitri, driven by scientific curiosity, pushes forward, following the source. Anya, terrified, struggles to keep up as the landscape around them is twisted and burned. A ",
+   "end": "They emerge into a vast clearing, utterly flattened, the air thick with the smell of pine and something… metallic. No impact crater exists, only a circle of devastation. Dimitri realizes the impossible: something immense",
+   "characters": [
+    {
+     "name": "Dimitri Volkov",
+     "look": "28, rugged clothes, thick brown hair, intense eyes."
+    },
+    {
+     "name": "Anya Petrova",
+     "look": "24, practical clothes, braided dark hair, anxious expression."
+    }
+   ],
+   "place": "Remote Siberian forest near the Podkamennaya River, Russia",
+   "more_places": [
+    "Dense pine forest",
+    "Clear expanse of scorched earth"
+   ],
+   "key_moments": [
+    "A blinding white light explodes across the forest canopy.",
+    "The scorched clearing, a silent testament to unimaginable force.",
+    "Dimitri stares in disbelief at the perfectly circular devastation."
+   ],
+   "id": "the-tunguska-event-1908",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 8,
+    "visual": 9,
+    "entertainment": 7,
+    "originality": 6,
+    "clarity": 8,
+    "feasibility": 7,
+    "simplicity": 5
+   },
+   "total": 74,
+   "tier": "B",
+   "weakness": "Could benefit from a slightly more active protagonist – Dimitri’s reaction feels a little passive. Fix: Add a moment of,",
+   "fix": "Dimitri actively collecting a sample of the strange soil, increasing his engagement.",
+   "cant_build": [
+    "birds"
+   ]
+  },
+  {
+   "title": "The Lost Expedition of Isabella Bird, 1874",
+   "based_on": "Isabella Bird’s expeditions to Tibet and beyond",
+   "hook": "They said she was mad… but she knew something the Empire didn’t.",
+   "beginning": "The year is 1874. Clara (28, practical explorer clothes - tweed jacket, sturdy boots, short brown hair), a British cartographer, finds a cryptic journal detailing Isabella Bird’s ill-fated attempt to map the remote Gyama",
+   "middle": "Clara follows the journal’s clues, discovering Bird and her small team trapped in a frozen valley, haunted by ancient, unsettling whispers. Bird’s obsession with a rumored ‘Sky Stone’ – a giant crystal said to possess a ",
+   "end": "revealing the stone’s true nature: not a source of power, but a highly accurate astronomical observatory built by a lost Tibetan kingdom centuries before.",
+   "characters": [
+    {
+     "name": "Clara",
+     "look": "28, practical explorer"
+    },
+    {
+     "name": "Isabella Bird",
+     "look": "45, eccentric explorer, long dark hair"
+    },
+    {
+     "name": "Tenzin",
+     "look": "30, Tibetan monk, shaved head, simple robes"
+    }
+   ],
+   "place": "Frozen valley in the Himalayas",
+   "more_places": [
+    "Tibetan monastery",
+    "Bird’s makeshift camp"
+   ],
+   "key_moments": [
+    "A snowstorm isolates Clara and Tenzin amidst the ruins of the observatory",
+    "A flickering lantern reveals the intricate workings of the Sky Stone’s lenses",
+    "Clara and Tenzin discover Bird’s skeletal remains clutching a fragment of the stone."
+   ],
+   "id": "the-lost-expedition-of-isabella-bird-187",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 8,
+    "visual": 8,
+    "entertainment": 7,
+    "originality": 6,
+    "clarity": 9,
+    "feasibility": 6,
+    "simplicity": 5
+   },
+   "total": 72,
+   "tier": "B",
+   "weakness": "Could benefit from a slightly more dramatic reveal of the stone’s true nature.",
+   "fix": "Add a brief, impactful visual of the stone’s astronomical calculations.",
+   "cant_build": [
+    "bird"
+   ]
+  },
+  {
+   "title": "The Silent Surveyor, 1888",
+   "based_on": "Jack the Ripper murders, London",
+   "hook": "He didn’t see the darkness… but he mapped it.",
+   "beginning": "The year is 1888. Silas (40, meticulous surveyor, dark suit, bowler hat) diligently measures the streets of Whitechapel, charting every alley and corner with obsessive precision.",
+   "middle": "Silas discovers a pattern in the murders – a specific sequence of movements, a unique spatial relationship between the crime scenes. He begins to",
+   "end": "document these patterns, creating a chilling map of the killer’s hunting ground. The camera lingers on Silas’s increasingly frantic notes, revealing that he’s not just a surveyor, but a horrified witness to a monstrous, ",
+   "characters": [
+    {
+     "name": "Silas",
+     "look": "40, meticulous surveyor"
+    }
+   ],
+   "place": "Whitechapel, London",
+   "more_places": [
+    "Crime scenes",
+    "Silas's office"
+   ],
+   "key_moments": [
+    "Silas discovering the spatial relationship between the crime scenes",
+    "Silas’s frantic sketching of the map",
+    "Silas’s terrified reaction to a shadowy figure emerging from the fog."
+   ],
+   "id": "the-silent-surveyor-1888",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 7,
+    "entertainment": 7,
+    "originality": 6,
+    "clarity": 9,
+    "feasibility": 9,
+    "simplicity": 6
+   },
+   "total": 72,
+   "tier": "B",
+   "weakness": "The core concept is familiar (Jack the Ripper), needs a fresh angle to stand out.",
+   "fix": "Shift the focus from *solving* the murders to Silas’s increasingly fractured mental state – a psychological horror angle",
+   "cant_build": []
+  },
+  {
+   "title": "The Disappearance of Amelia Earhart, 1937",
+   "based_on": "The Disappearance of Amelia Earhart, 1937",
+   "hook": "Her radio signal ended… but the ocean didn't.",
+   "beginning": "It’s 1937. Evelyn, a skilled navigator and Earhart's former rival, is stationed at a remote naval outpost in the Pacific. She receives a garbled distress call - a voice, strained and desperate.",
+   "middle": "Evelyn and Captain Harding, a grizzled veteran, launch a small boat, navigating through treacherous storms and dense fog. They find only wreckage: shattered aluminum, a single leather glove… and a growing sense of dread.",
+   "end": "They discover a partially submerged map, crudely drawn, depicting a course far beyond any known flight path. Evelyn realizes Earhart wasn't lost – she was deliberately charting an unknown course, a final, desperate gambl",
+   "characters": [
+    {
+     "name": "Evelyn Reed",
+     "look": "32, practical clothes, short brown hair, determined expression."
+    },
+    {
+     "name": "Captain Harding",
+     "look": "55, weathered face, salt-and-pepper beard, weary eyes."
+    }
+   ],
+   "place": "Remote Pacific naval outpost, scattered wreckage in the ocean",
+   "more_places": [
+    "Storm-tossed Pacific ocean",
+    "The edge of a small, uncharted island"
+   ],
+   "key_moments": [
+    "A fragmented radio transmission crackles with static and a desperate plea.",
+    "The grim discovery of the wrecked Lockheed Electra amongst the waves.",
+    "The partially submerged map, hinting at a secret destination."
+   ],
+   "id": "the-disappearance-of-amelia-earhart-1937",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 8,
+    "entertainment": 8,
+    "originality": 7,
+    "clarity": 7,
+    "feasibility": 7,
+    "simplicity": 4
+   },
+   "total": 71,
+   "tier": "B",
+   "weakness": "The ‘gambling’ element feels a little forced. Fix:  Instead of a deliberate gamble, have Evelyn discover a coded message",
+   "fix": "Evelyn discovers a coded message in Earhart’s last log entry, hinting at a previously unknown distress signal.",
+   "cant_build": [
+    "boat"
+   ]
+  },
+  {
+   "title": "The Cartographer’s Gambit, 1497",
+   "based_on": "Christopher Columbus’s first voyage",
+   "hook": "He sought a shortcut to riches… but he found something else.",
+   "beginning": "The year is 1497. Elias (50, experienced cartographer, weathered clothing, concerned expression) works diligently in a Seville workshop, meticulously charting the Atlantic Ocean.",
+   "middle": "Elias is commissioned by Christopher Columbus to refine his maps, but he secretly suspects Columbus’s calculations are wildly inaccurate. Elias discovers a discrepancy",
+   "end": "between Columbus’s maps and the true course of the Gulf Stream, realizing Columbus’s obsession with reaching the Indies was leading him dangerously astray – a catastrophic gamble with the world. The camera shows the map’",
+   "characters": [
+    {
+     "name": "Elias",
+     "look": "50, experienced cartographer"
+    }
+   ],
+   "place": "Seville workshop",
+   "more_places": [
+    "Columbus’s ship",
+    "The open ocean"
+   ],
+   "key_moments": [
+    "Elias discovering the discrepancy in Columbus’s maps",
+    "Columbus’s insistence on following his inaccurate calculations",
+    "The ship being driven off course by the Gulf Stream."
+   ],
+   "id": "the-cartographer-s-gambit-1497",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 7,
+    "entertainment": 7,
+    "originality": 8,
+    "clarity": 8,
+    "feasibility": 6,
+    "simplicity": 5
+   },
+   "total": 70,
+   "tier": "B",
+   "weakness": "The concept is interesting, but the execution feels a little dry – needs more dramatic tension.",
+   "fix": "Increase the sense of urgency and danger as Elias realizes the true extent of Columbus’s error.",
+   "cant_build": [
+    "ship"
+   ]
+  },
+  {
+   "title": "The Shadow of Monte Cassino, 1532",
+   "based_on": "The Siege of Monte Cassino",
+   "hook": "They thought it was impenetrable… they were wrong.",
+   "beginning": "The year is 1532. Francesco (25, Italian soldier, worn armor, determined expression) and his men are tasked with breaching the seemingly impregnable fortress of Monte Cassino, a key strategic location.",
+   "middle": "The fortress is defended by a small but fierce contingent of Hungarian mercenaries. The siege is long and brutal, with constant bombardment and desperate assaults. Francesco discovers a hidden",
+   "end": "tunnel system beneath the fortress – a forgotten Roman aqueduct – allowing a surprise attack. The camera focuses on the moment Francesco’s team breaks through the defenses, signaling a crucial turning point in the battle",
+   "characters": [
+    {
+     "name": "Francesco",
+     "look": "25, Italian soldier"
+    }
+   ],
+   "place": "Fortress of Monte Cassino",
+   "more_places": [
+    "Siege trenches",
+    "Hidden tunnel"
+   ],
+   "key_moments": [
+    "Francesco discovering the hidden tunnel",
+    "The surprise attack through the tunnel",
+    "Francesco’s triumphant yell as the fortress falls."
+   ],
+   "id": "the-shadow-of-monte-cassino-1532",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 6,
+    "visual": 7,
+    "entertainment": 7,
+    "originality": 7,
+    "clarity": 8,
+    "feasibility": 8,
+    "simplicity": 5
+   },
+   "total": 68,
+   "tier": "B",
+   "weakness": "The siege narrative is somewhat generic; needs a more compelling character or a unique tactical element.",
+   "fix": "Focus on Francesco’s internal struggle – his growing obsession with the fortress and the potential consequences of his ‘",
+   "cant_build": []
+  },
+  {
+   "title": "The Vanishing Pilot, 1845",
+   "based_on": "The loss of HMS Beagle during the voyage of Captain Robert FitzRoy",
+   "hook": "The sea swallowed his ship… and his crew.",
+   "beginning": "The year is 1845. Finn (24, experienced pilot, sea-worn clothes, focused expression) steers the HMS Beagle through the treacherous waters of the South Atlantic.",
+   "middle": "A sudden, violent squall descends upon the ship, and Finn struggles to maintain control. The ship begins to list dangerously, and the crew desperately tries to secure the sails. Finn disappears",
+   "end": "into the storm – lost to the vastness of the ocean. The camera shows the desolate waves and the empty deck – a silent testament to the relentless power of nature.",
+   "characters": [
+    {
+     "name": "Finn",
+     "look": "24, experienced pilot"
+    }
+   ],
+   "place": "South Atlantic Ocean",
+   "more_places": [
+    "HMS Beagle deck",
+    "The storm-tossed sea"
+   ],
+   "key_moments": [
+    "The squall descending upon the ship",
+    "Finn struggling to maintain control",
+    "Finn disappearing into the storm."
+   ],
+   "id": "the-vanishing-pilot-1845",
+   "script": "",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 6,
+    "visual": 7,
+    "entertainment": 6,
+    "originality": 6,
+    "clarity": 9,
+    "feasibility": 6,
+    "simplicity": 5
+   },
+   "total": 64,
+   "tier": "C",
+   "weakness": "The concept is historically accurate but lacks a strong emotional core – the loss feels muted.",
+   "fix": "Focus on Elias’s growing desperation and isolation as he realizes the ship is truly lost.",
+   "cant_build": [
+    "ship"
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "id": "the-serpent-s-pact-1541",
+   "title": "The Serpent’s Pact, 1541",
+   "reason": "uses \"death\", which isn't allowed"
+  },
+  {
+   "id": "the-clockmaker-s-secret-1793",
+   "title": "The Clockmaker’s Secret, 1793",
+   "reason": "uses \"bloody\", which isn't allowed"
+  }
+ ],
+ "note": "Written and scored on this computer by a local model: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

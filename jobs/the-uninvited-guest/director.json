@@ -1,0 +1,116 @@
+{
+ "_comment": "What the director imagined for each beat and what the critic said (01-direct): shown in the app's Director view.",
+ "made_at": "2026-12-15T05:29:18.493Z",
+ "source": "local",
+ "vision": "Low-key noir; deep blacks, high contrast, and claustrophobic framing. Paranoia, dread, and helplessness. Psychological horror focusing on sensory deprivation and distortion rather than overt violence. Camera: Restricted movement. Mostly tight shots (Close-up, Insert) to mimic the protagonist's limited view from under the duvet. Light: Starts with cold, clinical security light, shifts to murky moonlight, ends with absolute, suffocating darkness. Motifs: The Locked Door, Elongated Shadows, Distorted Bedding",
+ "era": "Contemporary",
+ "beats": [
+  {
+   "id": "b1",
+   "we_see": "The protagonist checks the lock, then freezes hearing floorboards in the hallway. MUST SHOW: Close up of hand sliding the deadbolt; Slide the deadbolt. The viewer must understand: The protagonist thinks they are safe.",
+   "camera": "Close-up, Static, slight zoom in., Tight on the hand/bolt.",
+   "people": "The Occupant: Hand on deadbolt. → Slide lock home. → Freeze, listening intently.",
+   "atmosphere": "Moonlight cool blue; Sterile safety; Cool/Blue Low saturation"
+  },
+  {
+   "id": "b2",
+   "we_see": "The protagonist breathes, confirming the auditory threat is organic. MUST SHOW: Extreme close up of eye; Holding breath, then exhaling. The viewer must understand: The noise is a person, not the house.",
+   "camera": "Close-up, Slight handheld shake., Focus on eyes.",
+   "people": "The Occupant: Holding breath. → Slow, quiet breath. → Pulling further into blankets. (hesitates: Breath is shaky.)",
+   "atmosphere": "Moonlight cool blue; Sterile safety; Cool/Blue Low saturation"
+  },
+  {
+   "id": "b3",
+   "we_see": "The handle turns. The door lock is defied. MUST SHOW: Handle rotating slowly; Handle rotates. The viewer must understand: The security is failing.",
+   "camera": "Medium, Rack focus from foreground duvet to background door., Door in background.",
+   "people": "The Occupant: Huddling deeper. → Eyes fixated on door. → Trembling hard.",
+   "atmosphere": "Moonlight streaming from door; Intrusion; Desaturated Very Low saturation"
+  },
+  {
+   "id": "b4",
+   "we_see": "The protagonist internally reconciles the impossibility. MUST SHOW: Close up of terrified expression; Eyes darting around. The viewer must understand: The logic of the world is broken.",
+   "camera": "Medium, Rack focus from foreground duvet to background door., Door in background.",
+   "people": "The Occupant: Staring at door. → Pupils dilate further. → Shrinking away from the door. (hesitates: Confusion regarding reality.)",
+   "atmosphere": "Moonlight streaming from door; Intrusion; Desaturated Very Low saturation"
+  },
+  {
+   "id": "b5",
+   "we_see": "The shadow enters the room first. MUST SHOW: Long, stretched shadow falling across the bedroom floor; Shadow sliding slowly. The viewer must understand: The threat is physically abnormal.",
+   "camera": "Wide, Slow pan., Shadow dominant in frame.",
+   "people": "The Intruder: Entering from door. → Stretching across the floor. → Stop at the foot of the bed.",
+   "atmosphere": "Moonlight streaming from door; Intrusion; Desaturated Very Low saturation; Thin mist to help sell the shadow's shape."
+  },
+  {
+   "id": "b6",
+   "we_see": "The figure stops; the auditory trigger (lullaby) plays. MUST SHOW: Shadow shape at foot of bed; Gasping. The viewer must understand: The entity is intimate with the protagonist's history.",
+   "camera": "Wide, Slow pan., Shadow dominant in frame.",
+   "people": "The Occupant: Listening. → Gasp and squeeze eyes shut. → Curling into a ball.",
+   "atmosphere": "Moonlight streaming from door; Intrusion; Desaturated Very Low saturation; Thin mist to help sell the shadow's shape."
+  },
+  {
+   "id": "b7",
+   "we_see": "Protagonist looks; room is vacant. MUST SHOW: POV over the duvet showing empty room; Peeking over duvet edge. The viewer must understand: The room is empty, yet the terror remains.",
+   "camera": "Close-up, Static, then sudden zoom in on eye., Subject centered.",
+   "people": "The Occupant: Lifting duvet. → Slow look around room. → Relieved sigh. (hesitates: Very slow movement.)",
+   "atmosphere": "Faint grey gloom; Isolation; Neutral Zero saturation"
+  },
+  {
+   "id": "b8",
+   "we_see": "Mattress sinks behind the protagonist. MUST SHOW: Mattress indentation visible; Feeling the weight shift. The viewer must understand: The intruder is behind them.",
+   "camera": "Close-up, Static, then sudden zoom in on eye., Subject centered.",
+   "people": "The Occupant: Lying still. → Stiffening body. → Wide-eyed stare into the dark.",
+   "atmosphere": "Faint grey gloom; Isolation; Neutral Zero saturation"
+  }
+ ],
+ "critic": [
+  {
+   "id": "b1",
+   "shows_words": 4,
+   "cinematic": 6,
+   "fix": "Add a close-up of the deadbolt being slid, showing the protagonist's hand and the bolt's movement, to visually reinforce the 'checking' and 'security compromised' elements."
+  },
+  {
+   "id": "b2",
+   "shows_words": 4,
+   "cinematic": 5,
+   "fix": "Use a low-angle close-up of the protagonist's face to show the 'extreme close up of eye' and 'holding breath' elements, enhancing the tension and fear."
+  },
+  {
+   "id": "b3",
+   "shows_words": 4,
+   "cinematic": 6,
+   "fix": "Show the door handle rotating with a tracking shot from the handle to the protagonist's face, to visually represent the 'handle rotating' and 'security failing' elements."
+  },
+  {
+   "id": "b4",
+   "shows_words": 4,
+   "cinematic": 7,
+   "fix": "Use a high-angle close-up of the protagonist's face with wide shots of the room to emphasize the 'terrified expression' and 'eyes darting around' elements."
+  },
+  {
+   "id": "b5",
+   "shows_words": 4,
+   "cinematic": 8,
+   "fix": "Use a wide shot with a long, stretched shadow falling across the floor, and a low-angle shot to emphasize the 'shadow sliding slowly' and 'threat is physically abnormal' elements."
+  },
+  {
+   "id": "b6",
+   "shows_words": 4,
+   "cinematic": 7,
+   "fix": "Use a wide shot of the shadow at the foot of the bed and a close-up of the protagonist's face to show the 'shadow shape' and 'gasping' elements."
+  },
+  {
+   "id": "b7",
+   "shows_words": 4,
+   "cinematic": 6,
+   "fix": "Use a POV shot from under the duvet to show the empty room and a close-up of the protagonist peeking over the edge to emphasize the 'empty room' and 'terror remains' elements."
+  },
+  {
+   "id": "b8",
+   "shows_words": 4,
+   "cinematic": 7,
+   "fix": "Use a close-up of the protagonist's frozen, terrified reaction with a wide shot showing the mattress indentation to emphasize the 'mattress indentation' and 'weight shift' elements."
+  }
+ ],
+ "revisions": []
+}

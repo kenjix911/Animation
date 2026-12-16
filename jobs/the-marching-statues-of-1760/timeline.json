@@ -1,0 +1,1222 @@
+{
+ "fps": 30,
+ "shot_seconds": [
+  2.466666666666667,
+  2.466666666666667,
+  2.466666666666667,
+  2.6333333333333333,
+  1.9333333333333333,
+  2.033333333333333,
+  1.8333333333333333,
+  2.433333333333333,
+  1.8333333333333333,
+  1.8666666666666667,
+  1.5666666666666667,
+  1.5333333333333334,
+  2.2,
+  2.2666666666666666,
+  2.3,
+  2.1333333333333333,
+  2.1,
+  2.1333333333333333,
+  2.1,
+  2.066666666666667,
+  2.1,
+  2.1333333333333333,
+  2.1333333333333333,
+  2.7666666666666666,
+  2.1333333333333333,
+  2.2,
+  2.1666666666666665,
+  2.2
+ ],
+ "shot_starts": [
+  0,
+  2.466666666666667,
+  4.933333333333334,
+  7.4,
+  10.033333333333333,
+  11.966666666666667,
+  14,
+  15.833333333333334,
+  18.266666666666666,
+  20.1,
+  21.966666666666665,
+  23.533333333333335,
+  25.066666666666666,
+  27.266666666666666,
+  29.533333333333335,
+  31.833333333333332,
+  33.96666666666667,
+  36.06666666666667,
+  38.2,
+  40.3,
+  42.36666666666667,
+  44.46666666666667,
+  46.6,
+  48.733333333333334,
+  51.5,
+  53.63333333333333,
+  55.833333333333336,
+  58
+ ],
+ "seconds": 60.2,
+ "audio": [
+  {
+   "file": "voice/b1-0.wav",
+   "start": 0.05,
+   "duration": 7.17,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b2-0.wav",
+   "start": 7.4,
+   "duration": 6.41,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b3-0.wav",
+   "start": 14,
+   "duration": 7.77,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b4-0.wav",
+   "start": 21.966666666666665,
+   "duration": 2.93,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b5-0.wav",
+   "start": 25.066666666666666,
+   "duration": 6.6,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b6-0.wav",
+   "start": 31.833333333333332,
+   "duration": 6.19,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b7-0.wav",
+   "start": 38.2,
+   "duration": 3.46,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b7-1.wav",
+   "start": 41.78,
+   "duration": 2.491,
+   "kind": "dialogue",
+   "character": "clara"
+  },
+  {
+   "file": "voice/b8-0.wav",
+   "start": 44.46666666666667,
+   "duration": 6.32,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b8-1.wav",
+   "start": 50.906666666666666,
+   "duration": 2.546,
+   "kind": "dialogue",
+   "character": "thomas"
+  },
+  {
+   "file": "voice/b9-0.wav",
+   "start": 53.63333333333333,
+   "duration": 5.97,
+   "kind": "narration",
+   "character": "narrator"
+  }
+ ],
+ "captions": [
+  {
+   "w": "Every",
+   "start": 0.10700000000000001,
+   "end": 0.38,
+   "character": "narrator"
+  },
+  {
+   "w": "morning",
+   "start": 0.38,
+   "end": 0.74,
+   "character": "narrator"
+  },
+  {
+   "w": "in",
+   "start": 0.74,
+   "end": 0.8600000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "this",
+   "start": 0.8600000000000001,
+   "end": 1.04,
+   "character": "narrator"
+  },
+  {
+   "w": "foggy",
+   "start": 1.04,
+   "end": 1.46,
+   "character": "narrator"
+  },
+  {
+   "w": "village,",
+   "start": 1.46,
+   "end": 1.9100000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 1.9100000000000001,
+   "end": 2.109,
+   "character": "narrator"
+  },
+  {
+   "w": "stone",
+   "start": 2.109,
+   "end": 2.4499999999999997,
+   "character": "narrator"
+  },
+  {
+   "w": "statues",
+   "start": 2.4499999999999997,
+   "end": 2.9299999999999997,
+   "character": "narrator"
+  },
+  {
+   "w": "in",
+   "start": 2.9299999999999997,
+   "end": 3.022,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 3.022,
+   "end": 3.163,
+   "character": "narrator"
+  },
+  {
+   "w": "square",
+   "start": 3.163,
+   "end": 3.53,
+   "character": "narrator"
+  },
+  {
+   "w": "are",
+   "start": 3.5599999999999996,
+   "end": 3.6799999999999997,
+   "character": "narrator"
+  },
+  {
+   "w": "facing",
+   "start": 3.6799999999999997,
+   "end": 4.04,
+   "character": "narrator"
+  },
+  {
+   "w": "a",
+   "start": 4.04,
+   "end": 4.133,
+   "character": "narrator"
+  },
+  {
+   "w": "brand-new",
+   "start": 4.133,
+   "end": 4.8759999999999994,
+   "character": "narrator"
+  },
+  {
+   "w": "direction—and",
+   "start": 4.8759999999999994,
+   "end": 5.99,
+   "character": "narrator"
+  },
+  {
+   "w": "nobody",
+   "start": 5.99,
+   "end": 6.4399999999999995,
+   "character": "narrator"
+  },
+  {
+   "w": "knows",
+   "start": 6.4399999999999995,
+   "end": 6.8,
+   "character": "narrator"
+  },
+  {
+   "w": "why.",
+   "start": 6.8,
+   "end": 7.1899999999999995,
+   "character": "narrator"
+  },
+  {
+   "w": "In",
+   "start": 7.4,
+   "end": 7.565,
+   "character": "narrator"
+  },
+  {
+   "w": "seventeen-sixty,",
+   "start": 7.565,
+   "end": 8.72,
+   "character": "narrator"
+  },
+  {
+   "w": "Clara",
+   "start": 8.72,
+   "end": 9.08,
+   "character": "narrator"
+  },
+  {
+   "w": "notices",
+   "start": 9.08,
+   "end": 9.59,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 9.59,
+   "end": 9.71,
+   "character": "narrator"
+  },
+  {
+   "w": "three",
+   "start": 9.71,
+   "end": 10.100000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "stone",
+   "start": 10.100000000000001,
+   "end": 10.61,
+   "character": "narrator"
+  },
+  {
+   "w": "knights",
+   "start": 10.61,
+   "end": 10.940000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "in",
+   "start": 10.940000000000001,
+   "end": 11.001000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 11.001000000000001,
+   "end": 11.06,
+   "character": "narrator"
+  },
+  {
+   "w": "mountain",
+   "start": 11.06,
+   "end": 11.33,
+   "character": "narrator"
+  },
+  {
+   "w": "plaza",
+   "start": 11.33,
+   "end": 11.81,
+   "character": "narrator"
+  },
+  {
+   "w": "pointing",
+   "start": 11.9,
+   "end": 12.41,
+   "character": "narrator"
+  },
+  {
+   "w": "at",
+   "start": 12.41,
+   "end": 12.56,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 12.56,
+   "end": 12.74,
+   "character": "narrator"
+  },
+  {
+   "w": "old",
+   "start": 12.74,
+   "end": 13.07,
+   "character": "narrator"
+  },
+  {
+   "w": "town",
+   "start": 13.07,
+   "end": 13.370000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "hall.",
+   "start": 13.370000000000001,
+   "end": 13.760000000000002,
+   "character": "narrator"
+  },
+  {
+   "w": "Determined",
+   "start": 14.06,
+   "end": 14.48,
+   "character": "narrator"
+  },
+  {
+   "w": "to",
+   "start": 14.48,
+   "end": 14.54,
+   "character": "narrator"
+  },
+  {
+   "w": "catch",
+   "start": 14.54,
+   "end": 14.81,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 14.81,
+   "end": 14.9,
+   "character": "narrator"
+  },
+  {
+   "w": "prankster,",
+   "start": 14.9,
+   "end": 15.41,
+   "character": "narrator"
+  },
+  {
+   "w": "she",
+   "start": 15.5,
+   "end": 15.68,
+   "character": "narrator"
+  },
+  {
+   "w": "pulls",
+   "start": 15.68,
+   "end": 16.04,
+   "character": "narrator"
+  },
+  {
+   "w": "her",
+   "start": 16.04,
+   "end": 16.126,
+   "character": "narrator"
+  },
+  {
+   "w": "red",
+   "start": 16.126,
+   "end": 16.43,
+   "character": "narrator"
+  },
+  {
+   "w": "cloak",
+   "start": 16.43,
+   "end": 16.67,
+   "character": "narrator"
+  },
+  {
+   "w": "tight",
+   "start": 16.67,
+   "end": 17,
+   "character": "narrator"
+  },
+  {
+   "w": "and",
+   "start": 17,
+   "end": 17.18,
+   "character": "narrator"
+  },
+  {
+   "w": "hides",
+   "start": 17.18,
+   "end": 17.66,
+   "character": "narrator"
+  },
+  {
+   "w": "behind",
+   "start": 17.66,
+   "end": 17.96,
+   "character": "narrator"
+  },
+  {
+   "w": "a",
+   "start": 17.96,
+   "end": 17.990000000000002,
+   "character": "narrator"
+  },
+  {
+   "w": "stone",
+   "start": 17.990000000000002,
+   "end": 18.44,
+   "character": "narrator"
+  },
+  {
+   "w": "wall",
+   "start": 18.44,
+   "end": 18.71,
+   "character": "narrator"
+  },
+  {
+   "w": "in",
+   "start": 18.71,
+   "end": 18.89,
+   "character": "narrator"
+  },
+  {
+   "w": "swirling",
+   "start": 18.89,
+   "end": 19.73,
+   "character": "narrator"
+  },
+  {
+   "w": "midnight",
+   "start": 19.73,
+   "end": 20.240000000000002,
+   "character": "narrator"
+  },
+  {
+   "w": "fog",
+   "start": 20.240000000000002,
+   "end": 20.66,
+   "character": "narrator"
+  },
+  {
+   "w": "with",
+   "start": 20.75,
+   "end": 20.95,
+   "character": "narrator"
+  },
+  {
+   "w": "her",
+   "start": 20.95,
+   "end": 21.02,
+   "character": "narrator"
+  },
+  {
+   "w": "glowing",
+   "start": 21.02,
+   "end": 21.35,
+   "character": "narrator"
+  },
+  {
+   "w": "lantern.",
+   "start": 21.35,
+   "end": 21.740000000000002,
+   "character": "narrator"
+  },
+  {
+   "w": "As",
+   "start": 21.966666666666665,
+   "end": 22.096666666666664,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 22.096666666666664,
+   "end": 22.236666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "clock",
+   "start": 22.236666666666665,
+   "end": 22.626666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "strikes",
+   "start": 22.626666666666665,
+   "end": 23.016666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "twelve,",
+   "start": 23.016666666666666,
+   "end": 23.496666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 23.526666666666664,
+   "end": 23.676666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "cobblestones",
+   "start": 23.676666666666666,
+   "end": 24.456666666666663,
+   "character": "narrator"
+  },
+  {
+   "w": "rumble.",
+   "start": 24.456666666666663,
+   "end": 24.876666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "Clara",
+   "start": 25.096666666666668,
+   "end": 25.456666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "gasps",
+   "start": 25.456666666666667,
+   "end": 26.086666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "as",
+   "start": 26.086666666666666,
+   "end": 26.266666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 26.266666666666666,
+   "end": 26.386666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "giant",
+   "start": 26.386666666666667,
+   "end": 26.836666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "statues",
+   "start": 26.836666666666666,
+   "end": 27.406666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "grind",
+   "start": 27.406666666666666,
+   "end": 27.916666666666668,
+   "character": "narrator"
+  },
+  {
+   "w": "to",
+   "start": 27.916666666666668,
+   "end": 28.036666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "life,",
+   "start": 28.036666666666665,
+   "end": 28.426666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "marching",
+   "start": 28.636666666666667,
+   "end": 29.086666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "off",
+   "start": 29.086666666666666,
+   "end": 29.206666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "their",
+   "start": 29.206666666666667,
+   "end": 29.326666666666668,
+   "character": "narrator"
+  },
+  {
+   "w": "pedestals",
+   "start": 29.326666666666668,
+   "end": 29.836666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "with",
+   "start": 29.836666666666666,
+   "end": 29.986666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "stone",
+   "start": 29.986666666666665,
+   "end": 30.406666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "swords",
+   "start": 30.406666666666666,
+   "end": 30.826666666666668,
+   "character": "narrator"
+  },
+  {
+   "w": "and",
+   "start": 30.826666666666668,
+   "end": 31.006666666666668,
+   "character": "narrator"
+  },
+  {
+   "w": "torches.",
+   "start": 31.006666666666668,
+   "end": 31.606666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "Instead",
+   "start": 31.89033333333333,
+   "end": 32.25333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "of",
+   "start": 32.25333333333333,
+   "end": 32.343333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "chasing",
+   "start": 32.343333333333334,
+   "end": 32.70333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "her,",
+   "start": 32.70333333333333,
+   "end": 32.943333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "they",
+   "start": 33.00333333333333,
+   "end": 33.123333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "surround",
+   "start": 33.123333333333335,
+   "end": 33.63333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 33.63333333333333,
+   "end": 33.693333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "town",
+   "start": 33.699333333333335,
+   "end": 34.11333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "hall",
+   "start": 34.11333333333333,
+   "end": 34.35333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "cellar",
+   "start": 34.35333333333333,
+   "end": 34.74333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "door",
+   "start": 34.74333333333333,
+   "end": 35.04333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "and",
+   "start": 35.04333333333333,
+   "end": 35.163333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "point",
+   "start": 35.163333333333334,
+   "end": 35.43333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "at",
+   "start": 35.43333333333333,
+   "end": 35.61333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "thick",
+   "start": 35.61333333333333,
+   "end": 36.06333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "gray",
+   "start": 36.093333333333334,
+   "end": 36.54333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "smoke",
+   "start": 36.54333333333333,
+   "end": 36.99333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "curling",
+   "start": 36.99333333333333,
+   "end": 37.413333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "underneath.",
+   "start": 37.413333333333334,
+   "end": 37.92333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "Clara",
+   "start": 38.24,
+   "end": 38.53,
+   "character": "narrator"
+  },
+  {
+   "w": "sprints",
+   "start": 38.53,
+   "end": 39.1,
+   "character": "narrator"
+  },
+  {
+   "w": "down",
+   "start": 39.1,
+   "end": 39.31,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 39.31,
+   "end": 39.400000000000006,
+   "character": "narrator"
+  },
+  {
+   "w": "lantern-lit",
+   "start": 39.400000000000006,
+   "end": 39.963,
+   "character": "narrator"
+  },
+  {
+   "w": "street",
+   "start": 39.963,
+   "end": 40.300000000000004,
+   "character": "narrator"
+  },
+  {
+   "w": "to",
+   "start": 40.300000000000004,
+   "end": 40.45,
+   "character": "narrator"
+  },
+  {
+   "w": "wake",
+   "start": 40.45,
+   "end": 40.720000000000006,
+   "character": "narrator"
+  },
+  {
+   "w": "Watchman",
+   "start": 40.720000000000006,
+   "end": 41.17,
+   "character": "narrator"
+  },
+  {
+   "w": "Thomas.",
+   "start": 41.17,
+   "end": 41.59,
+   "character": "narrator"
+  },
+  {
+   "w": "Thomas!",
+   "start": 41.81,
+   "end": 42.26,
+   "character": "clara"
+  },
+  {
+   "w": "Smoke",
+   "start": 42.26,
+   "end": 42.65,
+   "character": "clara"
+  },
+  {
+   "w": "is",
+   "start": 42.65,
+   "end": 42.77,
+   "character": "clara"
+  },
+  {
+   "w": "coming",
+   "start": 42.77,
+   "end": 43.07,
+   "character": "clara"
+  },
+  {
+   "w": "from",
+   "start": 43.07,
+   "end": 43.19,
+   "character": "clara"
+  },
+  {
+   "w": "the",
+   "start": 43.19,
+   "end": 43.28,
+   "character": "clara"
+  },
+  {
+   "w": "town",
+   "start": 43.28,
+   "end": 43.61,
+   "character": "clara"
+  },
+  {
+   "w": "hall",
+   "start": 43.61,
+   "end": 43.82,
+   "character": "clara"
+  },
+  {
+   "w": "cellar!",
+   "start": 43.82,
+   "end": 44.24,
+   "character": "clara"
+  },
+  {
+   "w": "In",
+   "start": 44.46666666666667,
+   "end": 44.525666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "his",
+   "start": 44.525666666666666,
+   "end": 44.766666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "blue",
+   "start": 44.766666666666666,
+   "end": 44.97666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "coat,",
+   "start": 44.97666666666667,
+   "end": 45.30666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "Thomas",
+   "start": 45.36666666666667,
+   "end": 45.876666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "unlocks",
+   "start": 45.906666666666666,
+   "end": 46.41666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 46.41666666666667,
+   "end": 46.50566666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "cellar",
+   "start": 46.50566666666667,
+   "end": 46.836666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "with",
+   "start": 46.836666666666666,
+   "end": 46.98666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "his",
+   "start": 46.98666666666667,
+   "end": 47.13666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "iron",
+   "start": 47.196666666666665,
+   "end": 47.586666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "key",
+   "start": 47.586666666666666,
+   "end": 47.946666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "and",
+   "start": 47.946666666666665,
+   "end": 48.18666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "stops",
+   "start": 48.18666666666667,
+   "end": 48.60666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "a",
+   "start": 48.60666666666667,
+   "end": 48.64666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "forgotten",
+   "start": 48.64666666666667,
+   "end": 49.236666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "candle",
+   "start": 49.236666666666665,
+   "end": 49.626666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "from",
+   "start": 49.626666666666665,
+   "end": 49.836666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "sparking",
+   "start": 49.836666666666666,
+   "end": 50.31666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "a",
+   "start": 50.31666666666667,
+   "end": 50.376666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "fire.",
+   "start": 50.376666666666665,
+   "end": 50.766666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "Just",
+   "start": 50.93666666666667,
+   "end": 51.20666666666666,
+   "character": "thomas"
+  },
+  {
+   "w": "in",
+   "start": 51.20666666666666,
+   "end": 51.29666666666667,
+   "character": "thomas"
+  },
+  {
+   "w": "time.",
+   "start": 51.29666666666667,
+   "end": 51.74666666666667,
+   "character": "thomas"
+  },
+  {
+   "w": "Good",
+   "start": 51.776666666666664,
+   "end": 52.016666666666666,
+   "character": "thomas"
+  },
+  {
+   "w": "work,",
+   "start": 52.016666666666666,
+   "end": 52.31666666666666,
+   "character": "thomas"
+  },
+  {
+   "w": "Clara.",
+   "start": 52.31666666666666,
+   "end": 52.79666666666667,
+   "character": "thomas"
+  },
+  {
+   "w": "At",
+   "start": 53.63333333333333,
+   "end": 53.843333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "golden",
+   "start": 53.843333333333334,
+   "end": 54.29333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "sunrise,",
+   "start": 54.29333333333333,
+   "end": 54.95333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 54.95333333333333,
+   "end": 55.10333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "knights",
+   "start": 55.10333333333333,
+   "end": 55.49333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "stand",
+   "start": 55.49333333333333,
+   "end": 55.79333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "frozen",
+   "start": 55.79333333333334,
+   "end": 56.33533333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "again—now",
+   "start": 56.33533333333333,
+   "end": 57.129333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "pointing",
+   "start": 57.129333333333335,
+   "end": 57.53333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "their",
+   "start": 57.53333333333333,
+   "end": 57.653333333333336,
+   "character": "narrator"
+  },
+  {
+   "w": "stone",
+   "start": 57.653333333333336,
+   "end": 58.04333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "swords",
+   "start": 58.04333333333334,
+   "end": 58.403333333333336,
+   "character": "narrator"
+  },
+  {
+   "w": "proudly",
+   "start": 58.403333333333336,
+   "end": 58.97333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "at",
+   "start": 58.97333333333333,
+   "end": 59.093333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "Clara.",
+   "start": 59.093333333333334,
+   "end": 59.54333333333334,
+   "character": "narrator"
+  }
+ ],
+ "music": "eerie-ambient",
+ "sfx": [
+  {
+   "name": "ding",
+   "start": 21.966666666666665
+  },
+  {
+   "name": "stomp",
+   "start": 27.266666666666666
+  },
+  {
+   "name": "whoosh",
+   "start": 40.3
+  },
+  {
+   "name": "splat",
+   "start": 48.733333333333334
+  }
+ ],
+ "ambience": [
+  {
+   "name": "wind",
+   "start": 0,
+   "end": 46.6,
+   "volume": 0.26
+  },
+  {
+   "name": "footsteps",
+   "start": 29.533333333333335,
+   "end": 31.833333333333336,
+   "volume": 0.3
+  },
+  {
+   "name": "footsteps",
+   "start": 40.3,
+   "end": 42.36666666666667,
+   "volume": 0.3
+  },
+  {
+   "name": "fire",
+   "start": 44.46666666666667,
+   "end": 53.63333333333333,
+   "volume": 0.32
+  },
+  {
+   "name": "wind",
+   "start": 53.63333333333333,
+   "end": 60.2,
+   "volume": 0.26
+  },
+  {
+   "name": "crowd",
+   "start": 53.63333333333333,
+   "end": 60.2,
+   "volume": 0.2
+  }
+ ],
+ "cards": [],
+ "checks": {
+  "pass": true,
+  "errors": [],
+  "warnings": []
+ }
+}

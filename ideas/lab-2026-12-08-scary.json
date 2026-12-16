@@ -1,0 +1,17 @@
+{
+ "kind": "lab",
+ "made_at": 1796729438.145,
+ "settings": {
+  "category": "scary",
+  "tone": "",
+  "creativity": 2,
+  "length": 45,
+  "seed": "",
+  "count": 1,
+  "engine": "local"
+ },
+ "model": "gemma3:4b",
+ "ideas": [],
+ "dropped": [],
+ "note": "Written and scored on this computer by a local model: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

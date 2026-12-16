@@ -1,0 +1,38 @@
+{
+  "name": "story-shorts-maker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "render:example": "node src/make.ts example-scary-photo",
+    "typecheck": "tsc --noEmit",
+    "app": "cd apps/desktop && npm run start",
+    "app:mac": "cd apps/desktop && npm run dist:mac",
+    "app:win": "cd apps/desktop && npm run dist:win",
+    "make": "node src/make.ts",
+    "audio": "node src/audio/generate.ts",
+    "write": "node src/stages/01-write.ts",
+    "direct": "node src/stages/01-direct.ts",
+    "import": "node src/stages/01-direct.ts --production-file",
+    "build:runtime": "node apps/desktop/node_modules/esbuild/bin/esbuild src/make.ts src/stages/00-ideas.ts src/stages/00-lab.ts src/encode.ts src/stages/01-write.ts src/stages/01-direct.ts src/stages/02-validate.ts src/stages/03-check.ts src/stages/04-look.ts src/stages/05-timing.ts src/stages/06-repair.ts src/stages/07-edit.ts src/audio/generate.ts src/assets/polyhaven.ts --bundle --platform=node --format=esm --target=node20 --outdir=runtime --outbase=src --out-extension:.js=.mjs",
+    "ideas": "node src/stages/00-ideas.ts",
+    "look": "node src/stages/04-look.ts",
+    "lab": "node src/stages/00-lab.ts",
+    "assets": "node src/assets/polyhaven.ts",
+    "repair": "node src/make.ts --repair"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}

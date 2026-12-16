@@ -1,0 +1,318 @@
+{
+ "id": "snore-rule",
+ "preset": "scary",
+ "format": "loop",
+ "idea_id": "snore-rule",
+ "archetype": "deadly-rule",
+ "title": "If Sam STOPS snoring, IT comes out \ud83d\ude28",
+ "hook": {
+  "line": "If Sam stops snoring, the shadow comes out. Jay knows the rule.",
+  "first_shot_shows": "face"
+ },
+ "title_bar": null,
+ "narrator": "narrator",
+ "characters": [
+  {
+   "id": "jay",
+   "name": "Jay",
+   "asset": "hero-kid",
+   "label": null
+  },
+  {
+   "id": "sam",
+   "name": "Sam",
+   "asset": "little-sibling",
+   "label": null
+  },
+  {
+   "id": "shadow",
+   "name": "the Shadow",
+   "asset": "monster-shadow",
+   "label": null
+  }
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "narration": "If Sam stops snoring, the shadow comes out. Jay knows the rule.",
+   "shots": [
+    {
+     "shot": "close-up-reaction",
+     "place": "bedroom",
+     "in_frame": [
+      "jay"
+     ],
+     "focus": "jay",
+     "faces": {
+      "jay": "worried"
+     },
+     "poses": {
+      "jay": "sit"
+     },
+     "actions": {
+      "jay": "talk"
+     }
+    },
+    {
+     "shot": "wide-player",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam"
+     ],
+     "focus": "jay",
+     "faces": {
+      "jay": "worried",
+      "sam": "sleeping"
+     },
+     "poses": {
+      "jay": "sit",
+      "sam": "sleep"
+     },
+     "actions": {
+      "jay": "talk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "narration": "Luckily, Sam snores like a lawnmower.",
+   "shots": [
+    {
+     "shot": "overhead",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam"
+     ],
+     "faces": {
+      "jay": "smug",
+      "sam": "sleeping"
+     },
+     "poses": {
+      "jay": "sleep",
+      "sam": "sleep"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "narration": "Then, at 3 AM... the snoring stopped.",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam"
+     ],
+     "focus": "jay",
+     "faces": {
+      "jay": "shocked",
+      "sam": "sleeping"
+     },
+     "poses": {
+      "jay": "sit",
+      "sam": "sleep"
+     },
+     "actions": {
+      "jay": "flinch"
+     }
+    },
+    {
+     "shot": "push-in",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam",
+      "shadow"
+     ],
+     "focus": "shadow",
+     "faces": {
+      "jay": "scared",
+      "sam": "sleeping",
+      "shadow": "grin"
+     },
+     "poses": {
+      "jay": "sit",
+      "sam": "sleep",
+      "shadow": "idle"
+     },
+     "actions": {
+      "shadow": "lean-in"
+     },
+     "sfx": "whoosh"
+    },
+    {
+     "shot": "close-up-reaction",
+     "place": "bedroom",
+     "in_frame": [
+      "shadow"
+     ],
+     "focus": "shadow",
+     "faces": {
+      "shadow": "grin"
+     },
+     "poses": {
+      "shadow": "idle"
+     },
+     "effect": "vhs-glitch",
+     "actions": {
+      "shadow": "lean-in"
+     },
+     "sfx": "low-hit"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "narration": "The shadow reached for Sam. So Jay did the loudest fake snore in history.",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam",
+      "shadow"
+     ],
+     "focus": "shadow",
+     "faces": {
+      "jay": "scared",
+      "sam": "sleeping",
+      "shadow": "grin"
+     },
+     "poses": {
+      "jay": "sit",
+      "sam": "sleep",
+      "shadow": "point"
+     },
+     "effect": "camera-shake",
+     "actions": {
+      "shadow": "reach",
+      "jay": "flinch"
+     },
+     "sfx": "low-hit"
+    },
+    {
+     "shot": "two-shot",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "shadow"
+     ],
+     "focus": "jay",
+     "faces": {
+      "jay": "sleeping",
+      "shadow": "shocked"
+     },
+     "poses": {
+      "jay": "sit",
+      "shadow": "idle"
+     },
+     "actions": {
+      "jay": "talk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "narration": "It covered its ears and shrank to the size of a sock.",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "shadow"
+     ],
+     "focus": "shadow",
+     "faces": {
+      "jay": "sleeping",
+      "shadow": "shocked"
+     },
+     "poses": {
+      "jay": "sit",
+      "shadow": "fall"
+     },
+     "actions": {
+      "jay": "talk",
+      "shadow": "fall-shrink"
+     },
+     "sfx": "slide-whistle",
+     "effect": "speed-lines"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "narration": "Sam woke up and asked why Jay was snoring. Now they take turns.",
+   "shots": [
+    {
+     "shot": "two-shot",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam"
+     ],
+     "focus": "sam",
+     "faces": {
+      "jay": "grin",
+      "sam": "sleepy"
+     },
+     "poses": {
+      "jay": "sit",
+      "sam": "sit"
+     },
+     "actions": {
+      "sam": "talk"
+     },
+     "sfx": "rimshot",
+     "effect": "zoom-punch"
+    },
+    {
+     "shot": "wide-player",
+     "place": "bedroom",
+     "in_frame": [
+      "jay",
+      "sam"
+     ],
+     "focus": "sam",
+     "faces": {
+      "jay": "sleeping",
+      "sam": "happy"
+     },
+     "poses": {
+      "jay": "sleep",
+      "sam": "sit"
+     },
+     "actions": {
+      "sam": "talk"
+     }
+    }
+   ]
+  }
+ ],
+ "planted_detail": {
+  "description": "Sam's lawnmower snoring, which keeps the shadow away.",
+  "setup_beat": "b2",
+  "payoff_beat": "b4"
+ },
+ "ending": {
+  "type": "wink",
+  "loop": "cut-to-black"
+ },
+ "comment_prompt": "Who snores the loudest in your house?",
+ "music_mood": "tense-drone",
+ "description_draft": "If my little brother stops snoring, the shadow comes out. #shorts #scarystory",
+ "tags": [
+  "scary story",
+  "animation",
+  "shorts",
+  "spooky",
+  "brothers"
+ ]
+}

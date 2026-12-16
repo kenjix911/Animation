@@ -1,0 +1,1421 @@
+{
+  "id": "the-blank-book-of-blackwood-library",
+  "preset": "scary",
+  "format": "loop",
+  "source": "local",
+  "idea_id": null,
+  "archetype": null,
+  "title": "The Blank Book of Blackwood Library",
+  "title_bar": null,
+  "hook": {
+    "line": "If you ever find a blank book in Blackwood Library, never write your name in it.",
+    "first_shot_shows": "premise-text"
+  },
+  "narrator": "narrator",
+  "characters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "kind": "person",
+      "look": {
+        "body": "boy",
+        "outfit": [
+          {
+            "item": "shirt",
+            "color": "#444444"
+          },
+          {
+            "item": "jacket",
+            "color": "#444444"
+          }
+        ],
+        "face_style": "kid",
+        "headwear": {
+          "item": "cap",
+          "color": "#444444"
+        },
+        "hair": {
+          "style": "short",
+          "color": "#444444"
+        },
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "master-corvus",
+      "name": "Master Corvus",
+      "kind": "person",
+      "look": {
+        "body": "man",
+        "outfit": [
+          {
+            "item": "robe",
+            "color": "#444444"
+          }
+        ],
+        "face_style": "old",
+        "headwear": {
+          "item": "cap",
+          "color": "#444444"
+        },
+        "hair": {
+          "style": "long",
+          "color": "#D8D8DC"
+        },
+        "special": "ghost"
+      },
+      "label": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "blackwood-library",
+      "name": "Blackwood Library",
+      "base": "room",
+      "time": "night",
+      "mood": "eerie",
+      "objects": [
+        {
+          "kind": "bookshelf",
+          "zone": "aisles",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                2,
+                1,
+                3
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "center-back",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "lamp",
+          "zone": "back",
+          "material": "metal",
+          "size": 1.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                0.5,
+                1.5
+              ],
+              "at": [
+                0,
+                0,
+                0.75
+              ],
+              "color": "#FFFFFF",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#444444",
+              "material": "metal"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "window",
+          "zone": "left-wall",
+          "material": "glass",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "door",
+          "zone": "left-wall",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1,
+          "leads": "outside"
+        },
+        {
+          "kind": "candle",
+          "zone": "right-wall",
+          "material": "wood",
+          "size": 0.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.2,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#FFD700",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "mirror",
+          "zone": "right-wall",
+          "material": "glass",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "bookshelf",
+          "zone": "left-wall",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                2,
+                1,
+                3
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "open-book",
+          "id": "book",
+          "hero": true
+        }
+      ],
+      "effects": [],
+      "extras": [
+        {
+          "who": "extras",
+          "count": 4,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "shirt",
+                "color": "#444444"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#444444"
+            },
+            "colors": [
+              "#444444",
+              "#888888"
+            ]
+          }
+        }
+      ],
+      "features": [],
+      "caption": "Blackwood Library",
+      "weather": "storm"
+    },
+    {
+      "id": "the-shelves",
+      "name": "The Shelves",
+      "base": "room",
+      "time": "night",
+      "mood": "eerie",
+      "objects": [
+        {
+          "kind": "bookshelf",
+          "zone": "aisles",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                2,
+                1,
+                3
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "center-back",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "lamp",
+          "zone": "back",
+          "material": "metal",
+          "size": 1.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                0.5,
+                1.5
+              ],
+              "at": [
+                0,
+                0,
+                0.75
+              ],
+              "color": "#FFFFFF",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#444444",
+              "material": "metal"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "window",
+          "zone": "left-wall",
+          "material": "glass",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "door",
+          "zone": "left-wall",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                2,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candle",
+          "zone": "right-wall",
+          "material": "wood",
+          "size": 0.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.2,
+                0.5,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#FFD700",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "mirror",
+          "zone": "right-wall",
+          "material": "glass",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#888888",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "bookshelf",
+          "zone": "left-wall",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                2,
+                1,
+                3
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                1,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#444444",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        }
+      ],
+      "effects": [],
+      "extras": [
+        {
+          "who": "extras",
+          "count": 4,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "shirt",
+                "color": "#444444"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#444444"
+            },
+            "colors": [
+              "#444444",
+              "#888888"
+            ]
+          }
+        }
+      ],
+      "features": [],
+      "weather": "storm"
+    },
+    {
+      "id": "master-corvus",
+      "name": "Master Corvus",
+      "base": "room",
+      "time": "night",
+      "mood": "eerie",
+      "objects": [
+        {
+          "kind": "custom",
+          "zone": "center-back",
+          "id": "master_corvus",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#999999",
+              "material": "glass"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#999999",
+              "material": "glass"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#999999",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "custom",
+          "zone": "left-wall",
+          "id": "robes",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                0.5
+              ],
+              "color": "#444444",
+              "material": "fabric"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                0.5
+              ],
+              "color": "#444444",
+              "material": "fabric"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                0.5
+              ],
+              "color": "#444444",
+              "material": "fabric"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "custom",
+          "zone": "right-wall",
+          "id": "beard",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#999999",
+              "material": "fabric"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#999999",
+              "material": "fabric"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                1,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#999999",
+              "material": "fabric"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "custom",
+          "zone": "left-wall",
+          "id": "eyes",
+          "parts": [
+            {
+              "shape": "sphere",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                0.5
+              ],
+              "color": "#FFFFFF",
+              "material": "glass"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                0.5
+              ],
+              "color": "#FFFFFF",
+              "material": "glass"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                0.5
+              ],
+              "color": "#FFFFFF",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        }
+      ],
+      "effects": [],
+      "extras": [
+        {
+          "who": "extras",
+          "count": 4,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "shirt",
+                "color": "#444444"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#444444"
+            },
+            "colors": [
+              "#444444",
+              "#888888"
+            ]
+          }
+        }
+      ],
+      "features": [],
+      "weather": "storm"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "narration": "If you ever find a blank book in Blackwood Library, never write your name in it.",
+      "dialogue": [
+        {
+          "character": "pip",
+          "line": "Never write your name in it."
+        }
+      ],
+      "shots": [
+        {
+          "shot": "establishing",
+          "location": "blackwood-library",
+          "in_frame": [],
+          "focus": null,
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "detail",
+          "location": "blackwood-library",
+          "in_frame": [],
+          "focus": null,
+          "subject": "book",
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "narration": "On a stormy night, twelve-year-old Pip sneaks through the oak doors.",
+      "shots": [
+        {
+          "shot": "establishing",
+          "location": "blackwood-library",
+          "in_frame": [],
+          "focus": null,
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "low-angle",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "sneak-in"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "narration": "Holding his brass lantern high, he searches the endless shelves.",
+      "shots": [
+        {
+          "shot": "tracking",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "walk-forward"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "pip": "lantern"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "raise"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "pip": "lantern"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "pip": "lantern"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "narration": "Then he hears a whisper behind him.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "scared"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-back"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "narration": "Master Corvus, the ancient ghost librarian, glides out from between the shelves.",
+      "shots": [
+        {
+          "shot": "over-shoulder",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip",
+            "master-corvus"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral",
+            "master-corvus": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "walk-forward",
+            "master-corvus": "glide"
+          },
+          "direction": {
+            "master-corvus": "right"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    }
+  ],
+  "planted_detail": {
+    "description": "",
+    "setup_beat": "b1",
+    "payoff_beat": "b5"
+  },
+  "ending": {
+    "type": "wink",
+    "loop": "cut-to-black"
+  },
+  "comment_prompt": "The story is a dark, whimsical, blocky 3D world inspired by Roblox and early 3D animation. The world?",
+  "music_mood": "eerie-ambient",
+  "description_draft": "If you ever find a blank book in Blackwood Library, never write your name in it. #shorts #scary #animation",
+  "tags": [
+    "scary",
+    "story",
+    "animation",
+    "shorts"
+  ]
+}

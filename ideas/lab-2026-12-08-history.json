@@ -1,0 +1,64 @@
+{
+ "kind": "lab",
+ "made_at": 1796724136.939,
+ "settings": {
+  "category": "history",
+  "tone": "",
+  "creativity": 2,
+  "length": 45,
+  "seed": "",
+  "count": 1,
+  "engine": "local"
+ },
+ "model": "gemma3:4b",
+ "ideas": [
+  {
+   "title": "The Siege of Masada, 73 AD",
+   "based_on": "The Siege of Masada, 73 AD",
+   "hook": "Imagine a fortress built on a mountain, surrounded by an army... and refusing to surrender. That’s Masada.",
+   "beginning": "Marcus, a Roman centurion, adjusted his helmet, the sun beating down on the Judean wilderness. His mission: to bring the Zealots of Masada to justice, ending a three-year rebellion.",
+   "middle": "Inside the crumbling fortress, Silas, a young Zealot leader, sharpened his sword, the desperation in his eyes reflecting the dwindling supplies.  A ragged messenger arrived, bearing news – the Romans were scaling the western wall, a section weakened by years of neglect.",
+   "end": "Silas, with a final, defiant shout, ignited the powder kegs, sealing his fate and the fate of his people, a testament to a spirit that refused to break, even in the face of inevitable defeat.  Marcus watched the mountain glow with an eternal flame.",
+   "characters": [
+    {
+     "name": "Marcus",
+     "look": "Mid-30s, Roman Centurion armor, short-cropped brown hair, stern expression."
+    },
+    {
+     "name": "Silas",
+     "look": "Early 20s, ragged tunic, dark hair, intense and determined."
+    }
+   ],
+   "place": "Masada – A multi-tiered fortress built into a mountainside in the Judean Desert.  Includes",
+   "more_places": [
+    "Roman Camp (base of the mountain)",
+    "Collapsed Western Wall of Masada"
+   ],
+   "key_moments": [
+    "A Roman legionary scaling the crumbling wall, silhouetted against a fiery sunset.",
+    "A mass of Zealots desperately pouring oil onto a makeshift barricade.",
+    "The mountain erupting in a brilliant, terrifying light – the last act of defiance."
+   ],
+   "id": "the-siege-of-masada-73-ad",
+   "script": "Imagine a fortress built on a mountain, surrounded by an army… and refusing to surrender. That’s Masada. Marcus, a Roman centurion, adjusted his helmet, the sun beating down on the Judean wilderness. His mission: to bring the Zealots of Masada to justice, ending a three-year rebellion in 73 AD. Inside the crumbling fortress, Silas, a young Zealot leader, sharpened his sword, the desperation in his eyes reflecting the dwindling supplies. A ragged messenger arrived, bearing news – the Romans were scaling the western wall, a section weakened by years of neglect. As the year 73 AD drew to a close, Silas, with a final, defiant shout, ignited the powder kegs, sealing his fate and the fate of his people. Marcus watched the mountain erupt in a brilliant, terrifying light – the last act of defiance. A testament to a spirit that refused to break, even in the end",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 8,
+    "entertainment": 7,
+    "originality": 6,
+    "clarity": 8,
+    "feasibility": 9,
+    "simplicity": 4
+   },
+   "total": 71,
+   "tier": "B",
+   "weakness": "The pacing feels a little slow; a tighter focus on the final moments would significantly boost the entertainment score.",
+   "fix": "Condense the middle section, focusing solely on the Roman assault and Silas’s decision to use the powder kegs.  Cut the ",
+   "cant_build": []
+  }
+ ],
+ "dropped": [],
+ "note": "Written and scored on this computer by a local model: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

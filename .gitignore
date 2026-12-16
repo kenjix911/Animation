@@ -1,0 +1,18 @@
+node_modules/
+.env
+jobs/*/video.mp4
+jobs/*/stills/
+jobs/*/voice/
+cache/
+out/
+.DS_Store
+# Third-party avatar packs: not ours to redistribute (see assets/rigs/LICENSE.txt)
+assets/rigs/*.blend
+assets/faces/roblox/
+*.zip
+jobs/*/frames/
+apps/desktop/node_modules/
+apps/desktop/dist/
+apps/desktop/release/
+jobs/*/progress.json
+jobs/*/run.log

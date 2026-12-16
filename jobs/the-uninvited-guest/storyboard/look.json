@@ -1,0 +1,263 @@
+{
+ "board_made_at": 1797364425.179723,
+ "model": "gemma3:4b",
+ "host": "http://localhost:11434",
+ "started_at": 1797375261.766,
+ "done": true,
+ "checked": 25,
+ "total": 25,
+ "needs_work": 0,
+ "average": 7.2,
+ "shots": [
+  {
+   "index": 0,
+   "score": 7,
+   "see": "A blocky avatar of a person stands on a wooden floor in a room with a dark doorway and a bed.",
+   "problems": [],
+   "missing": "The rest of the room and the details of the door are not visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 9.1
+  },
+  {
+   "index": 1,
+   "score": 7,
+   "see": "A dark wooden bed with white pillows is centered on a wooden floor in a dark room.",
+   "problems": [],
+   "missing": "The bedsheets are not fully visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.1
+  },
+  {
+   "index": 2,
+   "score": 7,
+   "see": "A blocky avatar stands on a wooden floor in a dimly lit room with a window and a bed.",
+   "problems": [],
+   "missing": "The avatar’s arms are raised, as if gesturing.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.3
+  },
+  {
+   "index": 3,
+   "score": 7,
+   "see": "A blocky hand is gripping a dark, rectangular wall-mounted light fixture.",
+   "problems": [],
+   "missing": "The rest of the hand and arm are visible, but not the person holding it.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 4,
+   "score": null,
+   "see": "",
+   "problems": [],
+   "missing": "",
+   "fix": "",
+   "needs_work": false,
+   "error": "Ollama answered 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+  },
+  {
+   "index": 5,
+   "score": 7,
+   "see": "A blocky, yellow avatar with dark hair is shown from the face up, filling the frame with a dark background.",
+   "problems": [],
+   "missing": "The avatar's open mouth and wide eyes, conveying a gasp of surprise, are missing.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.8
+  },
+  {
+   "index": 6,
+   "score": 7,
+   "see": "A blocky, cartoon-style avatar with a square head and a worried expression is positioned in a dark room with a window.",
+   "problems": [],
+   "missing": "The rest of the room and the occupant’s actions are not visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.7
+  },
+  {
+   "index": 7,
+   "score": 7,
+   "see": "A dark wooden door with a gold-colored door handle is visible.",
+   "problems": [],
+   "missing": "The door is open, revealing the space beyond.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.4
+  },
+  {
+   "index": 8,
+   "score": 7,
+   "see": "A blocky yellow avatar is lying on a white bed with a dark gray patterned rug.",
+   "problems": [],
+   "missing": "The rest of the bedroom is visible, but the door handle is not in view.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.5
+  },
+  {
+   "index": 9,
+   "score": 7,
+   "see": "A blocky, yellow avatar with dark hair is facing forward, with hands raised, in a dark room with a window to the right.",
+   "problems": [],
+   "missing": "The avatar's expression and the source of the light are unclear.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.5
+  },
+  {
+   "index": 10,
+   "score": 7,
+   "see": "A blocky avatar of a person is lying on a bed with a white pillow.",
+   "problems": [],
+   "missing": "The occupant's expression and the surrounding details of the bedroom are not fully visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.5
+  },
+  {
+   "index": 11,
+   "score": 7,
+   "see": "A blocky avatar with a square head and simple facial features is facing the camera, with its hands raised in a gesturing pose, set in a dark environment.",
+   "problems": [],
+   "missing": "The avatar’s expression and the surrounding details of the room are obscured by the darkness.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.6
+  },
+  {
+   "index": 12,
+   "score": 9,
+   "see": "A blocky Homer Simpson avatar is lying on a blocky bed in a dark room.",
+   "problems": [],
+   "missing": "The rest of the room and the surrounding space are not visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 13,
+   "score": 7,
+   "see": "A blocky avatar is lying on a blocky bed in a dark room.",
+   "problems": [],
+   "missing": "The rest of the bedroom is visible, but the room is too dark to see details.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 14,
+   "score": 7,
+   "see": "A blocky avatar is lying on a blocky bed in a room with a dark wooden floor and a dark door.",
+   "problems": [],
+   "missing": "The full form of the avatar is missing.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 15,
+   "score": 8,
+   "see": "A blocky avatar lies on a white bed in a dark room.",
+   "problems": [],
+   "missing": "The rest of the room and the surrounding bed are not visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2
+  },
+  {
+   "index": 16,
+   "score": 7,
+   "see": "A blocky, yellow avatar with a square head and simple facial features is positioned in front of a dark, window-like frame.",
+   "problems": [],
+   "missing": "The avatar’s expression and the surrounding environment are obscured by darkness.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.3
+  },
+  {
+   "index": 17,
+   "score": 7,
+   "see": "A dark wooden floor with a blocky armchair and its shadow are visible in a dimly lit room.",
+   "problems": [],
+   "missing": "The Occupant’s blocky avatar is missing from the frame.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 18,
+   "score": 7,
+   "see": "A blocky, cartoon avatar with a square head and simple facial features is positioned in a dark room with a light source to the right.",
+   "problems": [],
+   "missing": "The avatar’s expression and the surrounding environment are obscured by darkness.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.4
+  },
+  {
+   "index": 19,
+   "score": null,
+   "see": "",
+   "problems": [],
+   "missing": "",
+   "fix": "",
+   "needs_work": false,
+   "error": "Unterminated string in JSON at position 864 (line 10 column 572)"
+  },
+  {
+   "index": 20,
+   "score": 7,
+   "see": "A blocky avatar of a person is lying on a white bed with a dark gray patterned rug.",
+   "problems": [],
+   "missing": "The bedsheets are not visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 21,
+   "score": 7,
+   "see": "A blocky avatar lies on a white bed with a gray mattress and a gray bed frame.",
+   "problems": [],
+   "missing": "The rest of the bed and the surrounding room are obscured by darkness.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.4
+  },
+  {
+   "index": 22,
+   "score": 8,
+   "see": "A blocky avatar of a person is lying on a bed in a dark room.",
+   "problems": [],
+   "missing": "The avatar’s arms are raised above its head.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.2
+  },
+  {
+   "index": 23,
+   "score": 7,
+   "see": "A blocky avatar with a square head and simple facial features is positioned in a dark space with a window to the right.",
+   "problems": [],
+   "missing": "The rest of the room and the source of the light are missing.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.6
+  },
+  {
+   "index": 24,
+   "score": 8,
+   "see": "A blocky avatar is lying on a bed with a patterned sheet, a clock, and a pillow.",
+   "problems": [],
+   "missing": "The rest of the room and the surrounding environment are not visible.",
+   "fix": "",
+   "needs_work": false,
+   "seconds": 2.3
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "facts",
+  "length_seconds": {
+    "explainer": [
+      30,
+      60
+    ]
+  },
+  "narration": {
+    "required": true,
+    "style": "energetic third-person explainer",
+    "voice": "config/channel.json narrator_voice",
+    "speed": 0.95
+  },
+  "captions": {
+    "mode": "word",
+    "case": "sentence",
+    "font": "Inter Black",
+    "color": "#FFFFFF",
+    "outline": "#000000",
+    "highlight_keywords": "#FFD400",
+    "position": "lower-center"
+  },
+  "lighting": "bright-clean",
+  "camera": {
+    "habits": [
+      "wide-player",
+      "insert-prop",
+      "push-in"
+    ],
+    "max_shot_seconds": 3.0
+  },
+  "effects_allowed": [
+    "pop-up-label",
+    "arrow",
+    "sparkle-burst"
+  ],
+  "music_moods": [
+    "curious-light",
+    "upbeat-pulse"
+  ],
+  "story_shape": [
+    "surprising claim",
+    "proof",
+    "but wait: bonus fact"
+  ],
+  "ending_types": [
+    "bonus-fact"
+  ],
+  "requires_sources": true,
+  "rules": [
+    "Every fact needs a source_url.",
+    "One object or scene per fact.",
+    "If a fact can't be sourced, drop it."
+  ],
+  "character_lines": 3
+}

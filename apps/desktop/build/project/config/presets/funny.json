@@ -1,0 +1,75 @@
+{
+  "name": "funny",
+  "length_seconds": {
+    "skit": [
+      20,
+      45
+    ],
+    "story": [
+      60,
+      90
+    ]
+  },
+  "narration": {
+    "required": true,
+    "style": "upbeat third-person storyteller, deadpan for jokes; the characters don't speak",
+    "voice": "config/channel.json narrator_voice",
+    "speed": 1.0
+  },
+  "captions": {
+    "mode": "word",
+    "case": "lower",
+    "font": "Inter Black",
+    "color": "#FFFFFF",
+    "outline": "#000000",
+    "shadow": null,
+    "position": "lower-center"
+  },
+  "title_bar": {
+    "when": "no narration",
+    "pattern": "POV: ... | When ...",
+    "position": "top"
+  },
+  "lighting": "bright-day",
+  "camera": {
+    "habits": [
+      "wide-player",
+      "whip-pan",
+      "close-up-reaction"
+    ],
+    "max_shot_seconds": 2.5,
+    "shake_on_hits": true
+  },
+  "effects_allowed": [
+    "camera-shake",
+    "zoom-punch",
+    "speed-lines",
+    "freeze-frame",
+    "impact-burst",
+    "splat"
+  ],
+  "music_moods": [
+    "silly-bounce",
+    "chaotic-upbeat"
+  ],
+  "story_shape": [
+    "relatable premise",
+    "escalation",
+    "absurd ending"
+  ],
+  "ending_types": [
+    "punchline",
+    "absurd",
+    "twist"
+  ],
+  "rules": [
+    "Comedy comes from face swaps, props and timing.",
+    "Kid-safe jokes only.",
+    "Original or licensed music only."
+  ],
+  "comedy": {
+    "min_moments": 2,
+    "_comment": "Each comedic moment gets a comedic sound and a comedic effect on the same shot (owner, 2026-11-29)."
+  },
+  "character_lines": 0
+}

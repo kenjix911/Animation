@@ -1,0 +1,1560 @@
+{
+ "id": "the-marching-statues-of-1760",
+ "preset": "scary",
+ "format": "story",
+ "source": "site",
+ "idea_id": null,
+ "archetype": null,
+ "title": "The Marching Statues of 1760",
+ "title_bar": null,
+ "hook": {
+  "line": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction—and nobody knows why.",
+  "first_shot_shows": "premise-text"
+ },
+ "narrator": "narrator",
+ "characters": [
+  {
+   "id": "clara",
+   "name": "Clara",
+   "kind": "person",
+   "look": {
+    "body": "girl",
+    "skin": "#F2C6A5",
+    "top": "#C9302C",
+    "bottom": "#B89A74",
+    "shoes": "#3B2B22",
+    "trim": "#8F1D1A",
+    "outfit": [
+     {
+      "item": "dress",
+      "color": "#B89A74"
+     },
+     {
+      "item": "cloak",
+      "color": "#C9302C",
+      "trim": "#8F1D1A"
+     }
+    ],
+    "headwear": {
+     "item": "hood",
+     "color": "#C9302C"
+    },
+    "hair": {
+     "style": "ponytail",
+     "color": "#5C3A21"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "none",
+    "face_style": "kid"
+   },
+   "label": null
+  },
+  {
+   "id": "knight-one",
+   "name": "First Stone Knight",
+   "kind": "creature",
+   "look": {
+    "body": "man",
+    "height": 1.55,
+    "skin": "#7D8487",
+    "top": "#6B7275",
+    "bottom": "#5D6366",
+    "shoes": "#4F5457",
+    "trim": "#9BA1A3",
+    "outfit": [
+     {
+      "item": "armor",
+      "color": "#787F82",
+      "trim": "#585E61"
+     }
+    ],
+    "headwear": {
+     "item": "knight-helmet",
+     "color": "#7D8487",
+     "trim": "#555B5E"
+    },
+    "hair": {
+     "style": "none",
+     "color": "#1E1A18"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "none",
+    "face_style": "grumpy"
+   },
+   "label": null
+  },
+  {
+   "id": "knight-two",
+   "name": "Second Stone Knight",
+   "kind": "creature",
+   "look": {
+    "body": "man",
+    "height": 1.55,
+    "skin": "#757C80",
+    "top": "#636A6E",
+    "bottom": "#565C5F",
+    "shoes": "#494E52",
+    "trim": "#8E9496",
+    "outfit": [
+     {
+      "item": "armor",
+      "color": "#B3122E",
+      "trim": "#52585B"
+     }
+    ],
+    "headwear": {
+     "item": "knight-helmet",
+     "color": "#757C80",
+     "trim": "#4F5457"
+    },
+    "hair": {
+     "style": "none",
+     "color": "#C8A060"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "none",
+    "face_style": "man"
+   },
+   "label": null
+  },
+  {
+   "id": "knight-three",
+   "name": "Third Stone Knight",
+   "kind": "creature",
+   "look": {
+    "body": "man",
+    "height": 1.55,
+    "skin": "#82898C",
+    "top": "#6E7578",
+    "bottom": "#606669",
+    "shoes": "#515659",
+    "trim": "#9FA5A8",
+    "outfit": [
+     {
+      "item": "armor",
+      "color": "#E8A52A",
+      "trim": "#5A6063"
+     }
+    ],
+    "headwear": {
+     "item": "knight-helmet",
+     "color": "#82898C",
+     "trim": "#5A6063"
+    },
+    "hair": {
+     "style": "none",
+     "color": "#7A3A1E"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "none",
+    "face_style": "old"
+   },
+   "label": null
+  },
+  {
+   "id": "thomas",
+   "name": "Watchman Thomas",
+   "kind": "person",
+   "look": {
+    "body": "man",
+    "height": 1.1,
+    "skin": "#E8BC98",
+    "top": "#1E3A5F",
+    "bottom": "#2B303A",
+    "shoes": "#291E16",
+    "trim": "#C9A23F",
+    "outfit": [
+     {
+      "item": "jacket",
+      "color": "#1E3A5F",
+      "trim": "#C9A23F"
+     },
+     {
+      "item": "belt",
+      "color": "#3D2B1F",
+      "trim": "#C9A23F"
+     }
+    ],
+    "headwear": {
+     "item": "pirate-hat",
+     "color": "#232830",
+     "trim": "#C9A23F"
+    },
+    "hair": {
+     "style": "short",
+     "color": "#A8ACB0"
+    },
+    "beard": {
+     "style": "mustache",
+     "color": "#A8ACB0"
+    },
+    "special": "none",
+    "face_style": "old"
+   },
+   "label": null
+  }
+ ],
+ "locations": [
+  {
+   "id": "plaza-day",
+   "name": "Mountain Plaza Square",
+   "era": "early-modern",
+   "base": "street",
+   "size": "large",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#6E737B"
+   },
+   "features": [
+    "mountains",
+    "road"
+   ],
+   "time": "day",
+   "mood": "cold",
+   "weather": "fog",
+   "extras": [],
+   "objects": [
+    {
+     "id": "knight-statues",
+     "kind": "statue",
+     "zone": "back",
+     "count": 3,
+     "hero": true,
+     "color": "#7E8487",
+     "material": "stone",
+     "size": 1.8
+    },
+    {
+     "id": "plaza-fountain",
+     "kind": "fountain",
+     "zone": "center-back",
+     "color": "#8D9296",
+     "material": "stone",
+     "count": 1
+    },
+    {
+     "id": "village-bakery",
+     "kind": "workshop",
+     "zone": "left-wall",
+     "label": "Village Bakery",
+     "color": "#B89B72",
+     "count": 1
+    },
+    {
+     "id": "old-town-hall",
+     "kind": "building",
+     "zone": "right-wall",
+     "label": "Old Town Hall",
+     "color": "#5C4A3D",
+     "material": "dark-wood",
+     "size": 1.4,
+     "count": 1
+    },
+    {
+     "id": "market-stalls",
+     "kind": "market-stall",
+     "zone": "left",
+     "count": 2
+    },
+    {
+     "id": "wooden-cart",
+     "kind": "cart",
+     "zone": "right",
+     "count": 1
+    },
+    {
+     "id": "village-cottages",
+     "kind": "townhouse",
+     "zone": "back-wall",
+     "count": 3
+    },
+    {
+     "id": "alpine-pines",
+     "kind": "pine",
+     "zone": "background",
+     "count": 4
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "plaza-night",
+   "name": "Mountain Plaza at Midnight",
+   "era": "early-modern",
+   "base": "street",
+   "size": "large",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#3C424B"
+   },
+   "features": [
+    "mountains"
+   ],
+   "time": "night",
+   "mood": "eerie",
+   "weather": "fog",
+   "effects": [],
+   "objects": [
+    {
+     "id": "town-clock",
+     "kind": "clock",
+     "zone": "right-wall",
+     "hero": true,
+     "color": "#D4AF37",
+     "count": 1
+    },
+    {
+     "id": "town-hall-tower",
+     "kind": "tower",
+     "zone": "right-wall",
+     "color": "#4F4A45",
+     "material": "stone",
+     "size": 1.5,
+     "count": 1
+    },
+    {
+     "id": "cellar-doors",
+     "kind": "custom",
+     "zone": "right",
+     "description": "Slanted oak cellar doors with iron lock and curling gray smoke",
+     "hero": true,
+     "parts": [
+      {
+       "shape": "wedge",
+       "size": [
+        4.2,
+        3.2,
+        1.4
+       ],
+       "at": [
+        0,
+        0,
+        0.7
+       ],
+       "color": "#4A3525",
+       "material": "dark-wood"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.6,
+        0.3,
+        0.7
+       ],
+       "at": [
+        0,
+        1.5,
+        0.8
+       ],
+       "color": "#2B2D30",
+       "material": "metal"
+      },
+      {
+       "shape": "sphere",
+       "size": [
+        1.6,
+        1.4,
+        1.1
+       ],
+       "at": [
+        -0.8,
+        1.9,
+        0.7
+       ],
+       "color": "#9AA0A8",
+       "material": "fabric"
+      },
+      {
+       "shape": "sphere",
+       "size": [
+        1.8,
+        1.4,
+        1.2
+       ],
+       "at": [
+        0.7,
+        2.1,
+        1.1
+       ],
+       "color": "#8B929B",
+       "material": "fabric"
+      },
+      {
+       "shape": "sphere",
+       "size": [
+        1.4,
+        1.2,
+        1.3
+       ],
+       "at": [
+        0.1,
+        2.2,
+        2.1
+       ],
+       "color": "#9EA5AE",
+       "material": "fabric"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "id": "stone-wall",
+     "kind": "broken-wall",
+     "zone": "left",
+     "color": "#696E73",
+     "material": "stone",
+     "count": 1
+    },
+    {
+     "id": "oak-barrel",
+     "kind": "barrel",
+     "zone": "left",
+     "count": 2
+    },
+    {
+     "id": "empty-pedestals",
+     "kind": "custom",
+     "zone": "back",
+     "description": "Three mossy granite statue pedestals",
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        2.8,
+        2.8,
+        2.4
+       ],
+       "at": [
+        -6,
+        0,
+        1.2
+       ],
+       "color": "#6E7573",
+       "material": "stone"
+      },
+      {
+       "shape": "box",
+       "size": [
+        2.8,
+        2.8,
+        2.4
+       ],
+       "at": [
+        0,
+        0,
+        1.2
+       ],
+       "color": "#6E7573",
+       "material": "stone"
+      },
+      {
+       "shape": "box",
+       "size": [
+        2.8,
+        2.8,
+        2.4
+       ],
+       "at": [
+        6,
+        0,
+        1.2
+       ],
+       "color": "#6E7573",
+       "material": "stone"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "id": "night-fountain",
+     "kind": "fountain",
+     "zone": "center-back",
+     "color": "#6B7075",
+     "material": "stone",
+     "count": 1
+    },
+    {
+     "id": "night-cottages",
+     "kind": "townhouse",
+     "zone": "back-wall",
+     "count": 3
+    },
+    {
+     "id": "plaza-lanterns",
+     "kind": "lamp-post",
+     "zone": "sides",
+     "count": 4
+    },
+    {
+     "id": "night-pines",
+     "kind": "pine",
+     "zone": "background",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "lane-night",
+   "name": "Lantern-Lit Village Lane",
+   "era": "early-modern",
+   "base": "street",
+   "size": "medium",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#383E47"
+   },
+   "features": [
+    "road"
+   ],
+   "time": "night",
+   "mood": "dramatic",
+   "weather": "fog",
+   "objects": [
+    {
+     "id": "watch-house",
+     "kind": "house",
+     "zone": "right-wall",
+     "label": "Watchman Thomas",
+     "hero": true,
+     "color": "#7A746E",
+     "material": "stone",
+     "count": 1
+    },
+    {
+     "id": "watch-door",
+     "kind": "door",
+     "zone": "right-wall",
+     "color": "#4E3422",
+     "material": "dark-wood",
+     "count": 1
+    },
+    {
+     "id": "street-lanterns",
+     "kind": "lamp-post",
+     "zone": "sides",
+     "count": 4
+    },
+    {
+     "id": "lane-cottages",
+     "kind": "townhouse",
+     "zone": "left-wall",
+     "count": 3
+    },
+    {
+     "id": "tabby-cat",
+     "kind": "custom",
+     "zone": "left",
+     "description": "A startled blocky tabby cat on a crate",
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        1.1,
+        0.6,
+        0.7
+       ],
+       "at": [
+        0,
+        0,
+        2.3
+       ],
+       "color": "#C97A3B",
+       "material": "fabric"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.6,
+        0.6,
+        0.6
+       ],
+       "at": [
+        0,
+        0.5,
+        2.7
+       ],
+       "color": "#D98A4B",
+       "material": "fabric"
+      },
+      {
+       "shape": "cone",
+       "size": [
+        0.2,
+        0.2,
+        0.3
+       ],
+       "at": [
+        -0.2,
+        0.5,
+        3.1
+       ],
+       "color": "#C97A3B",
+       "material": "fabric"
+      },
+      {
+       "shape": "cone",
+       "size": [
+        0.2,
+        0.2,
+        0.3
+       ],
+       "at": [
+        0.2,
+        0.5,
+        3.1
+       ],
+       "color": "#C97A3B",
+       "material": "fabric"
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.8,
+        1.8,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0.95
+       ],
+       "color": "#73543A",
+       "material": "wood"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "id": "lane-crates",
+     "kind": "crate",
+     "zone": "back",
+     "count": 2
+    },
+    {
+     "id": "hanging-lanterns",
+     "kind": "lantern",
+     "zone": "left-wall",
+     "count": 2
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "town-hall-cellar",
+   "name": "Old Town Hall Cellar",
+   "era": "early-modern",
+   "base": "room",
+   "size": "small",
+   "floor": {
+    "material": "stone",
+    "color": "#4F5256"
+   },
+   "walls": {
+    "material": "stone",
+    "color": "#5C6066"
+   },
+   "ceiling": "beams",
+   "time": "night",
+   "mood": "dramatic",
+   "weather": "clear",
+   "effects": [
+    "smoke",
+    "fire",
+    "embers"
+   ],
+   "objects": [
+    {
+     "id": "tipped-candle",
+     "kind": "candle",
+     "zone": "center-back",
+     "hero": true,
+     "burning": true,
+     "color": "#EFE6C8",
+     "count": 1
+    },
+    {
+     "id": "cellar-stairs",
+     "kind": "stairs",
+     "zone": "back-wall",
+     "material": "stone",
+     "count": 1
+    },
+    {
+     "id": "cellar-door",
+     "kind": "door",
+     "zone": "back-wall",
+     "material": "dark-wood",
+     "count": 1
+    },
+    {
+     "id": "parchment-table",
+     "kind": "table",
+     "zone": "center-back",
+     "material": "dark-wood",
+     "count": 1
+    },
+    {
+     "id": "parchment-bundles",
+     "kind": "open-book",
+     "zone": "center-back",
+     "count": 1
+    },
+    {
+     "id": "dry-crates",
+     "kind": "crate",
+     "zone": "left-wall",
+     "count": 3
+    },
+    {
+     "id": "cellar-barrels",
+     "kind": "barrel",
+     "zone": "right-wall",
+     "count": 2
+    },
+    {
+     "id": "cellar-lantern",
+     "kind": "lantern",
+     "zone": "left",
+     "count": 1
+    }
+   ],
+   "features": []
+  },
+  {
+   "id": "plaza-sunrise",
+   "name": "Mountain Plaza at Sunrise",
+   "era": "early-modern",
+   "base": "street",
+   "size": "large",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#84807A"
+   },
+   "features": [
+    "mountains",
+    "road"
+   ],
+   "time": "dawn",
+   "mood": "warm",
+   "weather": "snow",
+   "extras": [
+    {
+     "who": "cheering villagers",
+     "count": 8,
+     "activity": "watch",
+     "zone": "sides",
+     "look": {
+      "body": "man",
+      "outfit": [
+       {
+        "item": "shirt"
+       },
+       {
+        "item": "apron",
+        "color": "#E5DDD0"
+       }
+      ],
+      "headwear": {
+       "item": "cap",
+       "color": "#423932"
+      },
+      "colors": [
+       "#8B5E4B",
+       "#52637A"
+      ]
+     }
+    }
+   ],
+   "objects": [
+    {
+     "id": "saluting-knights",
+     "kind": "statue",
+     "zone": "back",
+     "count": 3,
+     "hero": true,
+     "color": "#8E9396",
+     "material": "stone",
+     "size": 1.8
+    },
+    {
+     "id": "sunrise-fountain",
+     "kind": "fountain",
+     "zone": "center-back",
+     "color": "#9A9C9E",
+     "material": "stone",
+     "count": 1
+    },
+    {
+     "id": "sunrise-bakery",
+     "kind": "workshop",
+     "zone": "left-wall",
+     "label": "Village Bakery",
+     "color": "#C4A77D",
+     "count": 1
+    },
+    {
+     "id": "sunrise-town-hall",
+     "kind": "building",
+     "zone": "right-wall",
+     "label": "Old Town Hall",
+     "color": "#6B5544",
+     "material": "dark-wood",
+     "size": 1.4,
+     "count": 1
+    },
+    {
+     "id": "sunrise-cottages",
+     "kind": "townhouse",
+     "zone": "back-wall",
+     "count": 3
+    },
+    {
+     "id": "sunrise-stalls",
+     "kind": "market-stall",
+     "zone": "left",
+     "count": 2
+    },
+    {
+     "id": "sunrise-pines",
+     "kind": "pine",
+     "zone": "background",
+     "count": 4
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "plaza-night-fire",
+   "name": "Mountain Plaza at Midnight on fire",
+   "same_as": "plaza-night",
+   "time": "night",
+   "weather": "fog",
+   "mood": "eerie",
+   "effects": [
+    "fire",
+    "smoke",
+    "embers"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "narration": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction—and nobody knows why.",
+   "shots": [
+    {
+     "shot": "establishing",
+     "location": "lane-night",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "low-angle",
+     "location": "plaza-day",
+     "in_frame": [
+      "knight-one"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "knight-one": "neutral"
+     },
+     "poses": {
+      "knight-one": "idle"
+     },
+     "actions": {},
+     "holds": {
+      "knight-one": "sword"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "high-angle",
+     "location": "plaza-day",
+     "in_frame": [
+      "knight-two"
+     ],
+     "focus": "knight-two",
+     "faces": {
+      "knight-two": "neutral"
+     },
+     "poses": {
+      "knight-two": "idle"
+     },
+     "actions": {},
+     "holds": {
+      "knight-two": "sword"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "narration": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "shots": [
+    {
+     "shot": "push-in",
+     "location": "plaza-day",
+     "in_frame": [
+      "clara"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "shocked"
+     },
+     "poses": {
+      "clara": "idle"
+     },
+     "actions": {
+      "clara": "look-around"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "plaza-day",
+     "in_frame": [
+      "clara"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "shocked"
+     },
+     "poses": {
+      "clara": "idle"
+     },
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "over-shoulder",
+     "location": "plaza-day",
+     "in_frame": [
+      "clara",
+      "knight-one",
+      "knight-two"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "clara": "shocked",
+      "knight-one": "neutral",
+      "knight-two": "neutral"
+     },
+     "poses": {
+      "clara": "point",
+      "knight-one": "idle",
+      "knight-two": "point"
+     },
+     "actions": {
+      "clara": "point",
+      "knight-one": "point",
+      "knight-two": "point"
+     },
+     "holds": {
+      "knight-one": "sword",
+      "knight-two": "sword"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "narration": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "location": "plaza-night",
+     "in_frame": [
+      "knight-one"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "knight-one": "neutral"
+     },
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "push-in",
+     "location": "plaza-night",
+     "in_frame": [
+      "clara"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "worried"
+     },
+     "poses": {
+      "clara": "idle"
+     },
+     "actions": {
+      "clara": "hide"
+     },
+     "holds": {
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "wide-player",
+     "location": "plaza-night",
+     "in_frame": [
+      "knight-two"
+     ],
+     "focus": "knight-two",
+     "faces": {
+      "knight-two": "neutral"
+     },
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "wide-player",
+     "location": "plaza-night",
+     "in_frame": [
+      "knight-three"
+     ],
+     "focus": "knight-three",
+     "faces": {
+      "knight-three": "neutral"
+     },
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "narration": "As the clock strikes twelve, the cobblestones rumble.",
+   "shots": [
+    {
+     "shot": "detail",
+     "location": "plaza-night",
+     "in_frame": [],
+     "focus": null,
+     "subject": "town-clock",
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": "ding",
+     "on_screen_text": null
+    },
+    {
+     "shot": "aerial",
+     "location": "plaza-night",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": "camera-shake",
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "narration": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "shots": [
+    {
+     "shot": "close-up-reaction",
+     "location": "plaza-night",
+     "in_frame": [
+      "clara"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "shocked"
+     },
+     "poses": {
+      "clara": "idle"
+     },
+     "actions": {},
+     "holds": {
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "low-angle",
+     "location": "plaza-night",
+     "in_frame": [
+      "knight-one"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "knight-one": "angry"
+     },
+     "poses": {
+      "knight-one": "idle"
+     },
+     "actions": {
+      "knight-one": "stomp"
+     },
+     "holds": {
+      "knight-one": "sword"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": "stomp",
+     "on_screen_text": null
+    },
+    {
+     "shot": "wide-player",
+     "location": "plaza-night",
+     "in_frame": [
+      "knight-one",
+      "knight-two",
+      "clara"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "knight-one": "neutral",
+      "knight-two": "neutral",
+      "clara": "scared"
+     },
+     "poses": {
+      "knight-one": "idle",
+      "knight-two": "idle",
+      "clara": "idle"
+     },
+     "actions": {
+      "knight-two": "march",
+      "clara": "cower"
+     },
+     "direction": {
+      "knight-two": "right"
+     },
+     "holds": {
+      "knight-one": "sword",
+      "knight-two": "torch",
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "narration": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "shots": [
+    {
+     "shot": "high-angle",
+     "location": "plaza-night",
+     "in_frame": [
+      "knight-one",
+      "knight-two",
+      "clara"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "knight-one": "worried",
+      "knight-two": "worried",
+      "clara": "shocked"
+     },
+     "poses": {
+      "knight-one": "idle",
+      "knight-two": "idle",
+      "clara": "idle"
+     },
+     "actions": {
+      "knight-one": "kneel",
+      "knight-two": "point",
+      "clara": "look-around"
+     },
+     "holds": {
+      "knight-one": "sword",
+      "knight-two": "torch",
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "detail",
+     "location": "plaza-night",
+     "in_frame": [],
+     "focus": null,
+     "subject": "cellar-doors",
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "over-shoulder",
+     "location": "plaza-night",
+     "in_frame": [
+      "clara",
+      "knight-two"
+     ],
+     "focus": "knight-two",
+     "faces": {
+      "clara": "worried",
+      "knight-two": "neutral"
+     },
+     "poses": {
+      "clara": "idle",
+      "knight-two": "idle"
+     },
+     "actions": {
+      "clara": "look-around",
+      "knight-two": "point"
+     },
+     "holds": {
+      "clara": "lantern",
+      "knight-two": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "narration": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "dialogue": [
+    {
+     "character": "clara",
+     "line": "Thomas! Smoke is coming from the town hall cellar!"
+    }
+   ],
+   "shots": [
+    {
+     "shot": "establishing",
+     "location": "lane-night",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "tracking",
+     "location": "lane-night",
+     "in_frame": [
+      "clara"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "worried"
+     },
+     "poses": {
+      "clara": "idle"
+     },
+     "actions": {
+      "clara": "run-in"
+     },
+     "direction": {
+      "clara": "right"
+     },
+     "holds": {
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": "whoosh",
+     "on_screen_text": null
+    },
+    {
+     "shot": "low-angle",
+     "location": "lane-night",
+     "in_frame": [
+      "clara",
+      "thomas"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "worried",
+      "thomas": "sleepy"
+     },
+     "poses": {
+      "clara": "idle",
+      "thomas": "idle"
+     },
+     "actions": {
+      "thomas": "look-around"
+     },
+     "holds": {
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b8",
+   "narration": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "dialogue": [
+    {
+     "character": "thomas",
+     "line": "Just in time. Good work, Clara."
+    }
+   ],
+   "shots": [
+    {
+     "shot": "wide-player",
+     "location": "plaza-night-fire",
+     "in_frame": [
+      "thomas",
+      "clara"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "worried",
+      "clara": "worried"
+     },
+     "poses": {
+      "thomas": "idle",
+      "clara": "idle"
+     },
+     "actions": {
+      "thomas": "reach"
+     },
+     "holds": {
+      "thomas": "key",
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "establishing",
+     "location": "town-hall-cellar",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "push-in",
+     "location": "town-hall-cellar",
+     "in_frame": [
+      "thomas",
+      "clara"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "worried",
+      "clara": "worried"
+     },
+     "poses": {
+      "thomas": "idle",
+      "clara": "idle"
+     },
+     "actions": {
+      "thomas": "pour"
+     },
+     "holds": {
+      "clara": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": "splat",
+     "on_screen_text": null
+    },
+    {
+     "shot": "over-shoulder",
+     "location": "town-hall-cellar",
+     "in_frame": [
+      "clara",
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "clara": "happy",
+      "thomas": "happy"
+     },
+     "poses": {
+      "clara": "idle",
+      "thomas": "idle"
+     },
+     "actions": {
+      "clara": "nod",
+      "thomas": "nod"
+     },
+     "holds": {
+      "clara": "lantern",
+      "thomas": "key"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "narration": "At golden sunrise, the knights stand frozen again—now pointing their stone swords proudly at Clara.",
+   "shots": [
+    {
+     "shot": "establishing",
+     "location": "plaza-sunrise",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "two-shot",
+     "location": "plaza-sunrise",
+     "in_frame": [
+      "clara",
+      "thomas"
+     ],
+     "focus": "clara",
+     "faces": {
+      "clara": "happy",
+      "thomas": "happy"
+     },
+     "poses": {
+      "clara": "idle",
+      "thomas": "idle"
+     },
+     "actions": {
+      "clara": "show-off",
+      "thomas": "salute"
+     },
+     "holds": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "low-angle",
+     "location": "plaza-sunrise",
+     "in_frame": [
+      "knight-one",
+      "knight-two",
+      "clara"
+     ],
+     "focus": "knight-one",
+     "faces": {
+      "knight-one": "neutral",
+      "knight-two": "neutral",
+      "clara": "happy"
+     },
+     "poses": {
+      "knight-one": "idle",
+      "knight-two": "point",
+      "clara": "idle"
+     },
+     "actions": {
+      "knight-one": "point",
+      "knight-two": "point",
+      "clara": "wave"
+     },
+     "holds": {
+      "knight-one": "sword",
+      "knight-two": "sword"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  }
+ ],
+ "planted_detail": {
+  "description": "",
+  "setup_beat": "b1",
+  "payoff_beat": "b9"
+ },
+ "ending": {
+  "type": "wink",
+  "loop": "cut-to-black"
+ },
+ "comment_prompt": "Would you hide in the foggy square at midnight to solve the mystery?",
+ "music_mood": "eerie-ambient",
+ "description_draft": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction—and nobody knows why. #shorts #scary #animation",
+ "tags": [
+  "scary",
+  "story",
+  "animation",
+  "shorts"
+ ],
+ "narrator_voice": "shorts-viral-hook"
+}

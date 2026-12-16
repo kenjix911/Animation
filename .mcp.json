@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "/Users/kenji/.local/blender-mcp-venv/bin/blender-mcp",
+      "args": []
+    }
+  }
+}

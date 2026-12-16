@@ -1,0 +1,1613 @@
+{
+ "fps": 24,
+ "shot_seconds": [
+  1.4583333333333333,
+  1.4583333333333333,
+  2.125,
+  1.6666666666666667,
+  1.4166666666666667,
+  2.0416666666666665,
+  1.75,
+  2,
+  0.9166666666666666,
+  1,
+  1.375,
+  1.4166666666666667,
+  2.25,
+  2.2083333333333335,
+  1.4166666666666667,
+  1.3333333333333333,
+  0.9166666666666666,
+  1.25,
+  1.3333333333333333,
+  2,
+  1.8333333333333333,
+  0.8333333333333334,
+  0.8333333333333334,
+  1.4583333333333333,
+  1.9583333333333333
+ ],
+ "shot_starts": [
+  0,
+  1.4583333333333333,
+  2.9166666666666665,
+  5.041666666666667,
+  6.708333333333333,
+  8.125,
+  10.166666666666666,
+  11.916666666666666,
+  13.916666666666666,
+  14.833333333333334,
+  15.833333333333334,
+  17.208333333333332,
+  18.625,
+  20.875,
+  23.083333333333332,
+  24.5,
+  25.833333333333332,
+  26.75,
+  28,
+  29.333333333333332,
+  31.333333333333332,
+  33.166666666666664,
+  34,
+  34.833333333333336,
+  36.291666666666664
+ ],
+ "shot_words": [
+  "I checked the deadbolt three",
+  "times before bed,",
+  "but the hallway floorboards are creaking",
+  "under someone else's weight.",
+  "It’s rhythmic, slow,",
+  "and definitely not the house settling.",
+  "I’m huddled under my duvet,",
+  "listening to the precise click of my",
+  "bedroom door handle",
+  "turning.",
+  "It shouldn't be possible—I have",
+  "the only key.",
+  "A shadow stretches across the carpet,",
+  "casting a silhouette that looks far too",
+  "tall to be human.",
+  "The figure stops at the foot of",
+  "my bed,",
+  "humming a lullaby my",
+  "mother used to sing.",
+  "I slowly peek over the covers,",
+  "but my room is empty.",
+  "Then, I feel the",
+  "mattress depress",
+  "behind me, as if someone",
+  "just sat down."
+ ],
+ "seconds": 38.25,
+ "audio": [
+  {
+   "file": "voice/b1-0.wav",
+   "start": 0.05,
+   "duration": 6.463,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b2-0.wav",
+   "start": 6.708333333333333,
+   "duration": 3.271,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b3-0.wav",
+   "start": 10.166666666666666,
+   "duration": 5.481,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b4-0.wav",
+   "start": 15.833333333333334,
+   "duration": 2.601,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b5-0.wav",
+   "start": 18.625,
+   "duration": 5.684,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b6-0.wav",
+   "start": 24.5,
+   "duration": 4.673,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b7-0.wav",
+   "start": 29.683333333333334,
+   "duration": 3.283,
+   "kind": "narration",
+   "character": "narrator"
+  },
+  {
+   "file": "voice/b8-0.wav",
+   "start": 33.166666666666664,
+   "duration": 4.481,
+   "kind": "narration",
+   "character": "narrator"
+  }
+ ],
+ "captions": [
+  {
+   "w": "I",
+   "start": 0.05,
+   "end": 0.2,
+   "character": "narrator"
+  },
+  {
+   "w": "checked",
+   "start": 0.2,
+   "end": 0.53,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 0.53,
+   "end": 0.62,
+   "character": "narrator"
+  },
+  {
+   "w": "deadbolt",
+   "start": 0.62,
+   "end": 1.19,
+   "character": "narrator"
+  },
+  {
+   "w": "three",
+   "start": 1.19,
+   "end": 1.46,
+   "character": "narrator"
+  },
+  {
+   "w": "times",
+   "start": 1.46,
+   "end": 1.8800000000000001,
+   "character": "narrator"
+  },
+  {
+   "w": "before",
+   "start": 1.8800000000000001,
+   "end": 2.2399999999999998,
+   "character": "narrator"
+  },
+  {
+   "w": "bed,",
+   "start": 2.2399999999999998,
+   "end": 2.6599999999999997,
+   "character": "narrator"
+  },
+  {
+   "w": "but",
+   "start": 3.02,
+   "end": 3.1999999999999997,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 3.1999999999999997,
+   "end": 3.29,
+   "character": "narrator"
+  },
+  {
+   "w": "hallway",
+   "start": 3.29,
+   "end": 3.8299999999999996,
+   "character": "narrator"
+  },
+  {
+   "w": "floorboards",
+   "start": 3.8299999999999996,
+   "end": 4.49,
+   "character": "narrator"
+  },
+  {
+   "w": "are",
+   "start": 4.49,
+   "end": 4.64,
+   "character": "narrator"
+  },
+  {
+   "w": "creaking",
+   "start": 4.64,
+   "end": 5.18,
+   "character": "narrator"
+  },
+  {
+   "w": "under",
+   "start": 5.18,
+   "end": 5.39,
+   "character": "narrator"
+  },
+  {
+   "w": "someone",
+   "start": 5.39,
+   "end": 5.81,
+   "character": "narrator"
+  },
+  {
+   "w": "else's",
+   "start": 5.81,
+   "end": 6.2,
+   "character": "narrator"
+  },
+  {
+   "w": "weight.",
+   "start": 6.2,
+   "end": 6.5,
+   "character": "narrator"
+  },
+  {
+   "w": "It’s",
+   "start": 6.747333333333333,
+   "end": 6.888333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "rhythmic,",
+   "start": 6.888333333333333,
+   "end": 7.458333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "slow,",
+   "start": 7.518333333333333,
+   "end": 8.148333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "and",
+   "start": 8.238333333333333,
+   "end": 8.418333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "definitely",
+   "start": 8.418333333333333,
+   "end": 8.928333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "not",
+   "start": 8.928333333333333,
+   "end": 9.138333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 9.138333333333334,
+   "end": 9.228333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "house",
+   "start": 9.228333333333333,
+   "end": 9.528333333333332,
+   "character": "narrator"
+  },
+  {
+   "w": "settling.",
+   "start": 9.528333333333332,
+   "end": 9.978333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "I’m",
+   "start": 10.196666666666665,
+   "end": 10.376666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "huddled",
+   "start": 10.376666666666667,
+   "end": 10.766666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "under",
+   "start": 10.766666666666666,
+   "end": 10.976666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "my",
+   "start": 10.976666666666667,
+   "end": 11.216666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "duvet,",
+   "start": 11.216666666666667,
+   "end": 11.726666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "listening",
+   "start": 12.056666666666667,
+   "end": 12.596666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "to",
+   "start": 12.596666666666666,
+   "end": 12.716666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 12.716666666666665,
+   "end": 12.836666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "precise",
+   "start": 12.836666666666666,
+   "end": 13.406666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "click",
+   "start": 13.406666666666666,
+   "end": 13.736666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "of",
+   "start": 13.736666666666666,
+   "end": 13.856666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "my",
+   "start": 13.856666666666666,
+   "end": 14.036666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "bedroom",
+   "start": 14.036666666666665,
+   "end": 14.516666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "door",
+   "start": 14.516666666666666,
+   "end": 14.816666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "handle",
+   "start": 14.816666666666666,
+   "end": 15.206666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "turning.",
+   "start": 15.206666666666667,
+   "end": 15.626666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "It",
+   "start": 15.833333333333334,
+   "end": 15.953333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "shouldn't",
+   "start": 15.953333333333333,
+   "end": 16.193333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "be",
+   "start": 16.193333333333335,
+   "end": 16.283333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "possible—I",
+   "start": 16.283333333333335,
+   "end": 17.194333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "have",
+   "start": 17.194333333333333,
+   "end": 17.513333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 17.513333333333335,
+   "end": 17.663333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "only",
+   "start": 17.663333333333334,
+   "end": 17.993333333333332,
+   "character": "narrator"
+  },
+  {
+   "w": "key.",
+   "start": 17.993333333333332,
+   "end": 18.383333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "A",
+   "start": 18.625,
+   "end": 18.715,
+   "character": "narrator"
+  },
+  {
+   "w": "shadow",
+   "start": 18.715,
+   "end": 19.165,
+   "character": "narrator"
+  },
+  {
+   "w": "stretches",
+   "start": 19.165,
+   "end": 19.675,
+   "character": "narrator"
+  },
+  {
+   "w": "across",
+   "start": 19.675,
+   "end": 20.065,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 20.065,
+   "end": 20.155,
+   "character": "narrator"
+  },
+  {
+   "w": "carpet,",
+   "start": 20.155,
+   "end": 20.634999999999998,
+   "character": "narrator"
+  },
+  {
+   "w": "casting",
+   "start": 20.995,
+   "end": 21.445,
+   "character": "narrator"
+  },
+  {
+   "w": "a",
+   "start": 21.445,
+   "end": 21.505,
+   "character": "narrator"
+  },
+  {
+   "w": "silhouette",
+   "start": 21.505,
+   "end": 22.134999999999998,
+   "character": "narrator"
+  },
+  {
+   "w": "that",
+   "start": 22.165,
+   "end": 22.315,
+   "character": "narrator"
+  },
+  {
+   "w": "looks",
+   "start": 22.315,
+   "end": 22.585,
+   "character": "narrator"
+  },
+  {
+   "w": "far",
+   "start": 22.585,
+   "end": 22.945,
+   "character": "narrator"
+  },
+  {
+   "w": "too",
+   "start": 22.945,
+   "end": 23.215,
+   "character": "narrator"
+  },
+  {
+   "w": "tall",
+   "start": 23.215,
+   "end": 23.575,
+   "character": "narrator"
+  },
+  {
+   "w": "to",
+   "start": 23.575,
+   "end": 23.725,
+   "character": "narrator"
+  },
+  {
+   "w": "be",
+   "start": 23.725,
+   "end": 23.845,
+   "character": "narrator"
+  },
+  {
+   "w": "human.",
+   "start": 23.845,
+   "end": 24.295,
+   "character": "narrator"
+  },
+  {
+   "w": "The",
+   "start": 24.5,
+   "end": 24.59,
+   "character": "narrator"
+  },
+  {
+   "w": "figure",
+   "start": 24.59,
+   "end": 24.95,
+   "character": "narrator"
+  },
+  {
+   "w": "stops",
+   "start": 24.95,
+   "end": 25.43,
+   "character": "narrator"
+  },
+  {
+   "w": "at",
+   "start": 25.43,
+   "end": 25.518,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 25.518,
+   "end": 25.609,
+   "character": "narrator"
+  },
+  {
+   "w": "foot",
+   "start": 25.609,
+   "end": 25.82,
+   "character": "narrator"
+  },
+  {
+   "w": "of",
+   "start": 25.82,
+   "end": 25.88,
+   "character": "narrator"
+  },
+  {
+   "w": "my",
+   "start": 25.88,
+   "end": 26.09,
+   "character": "narrator"
+  },
+  {
+   "w": "bed,",
+   "start": 26.09,
+   "end": 26.509999999999998,
+   "character": "narrator"
+  },
+  {
+   "w": "humming",
+   "start": 26.87,
+   "end": 27.259999999999998,
+   "character": "narrator"
+  },
+  {
+   "w": "a",
+   "start": 27.259999999999998,
+   "end": 27.32,
+   "character": "narrator"
+  },
+  {
+   "w": "lullaby",
+   "start": 27.32,
+   "end": 27.98,
+   "character": "narrator"
+  },
+  {
+   "w": "my",
+   "start": 27.98,
+   "end": 28.19,
+   "character": "narrator"
+  },
+  {
+   "w": "mother",
+   "start": 28.19,
+   "end": 28.490000000000002,
+   "character": "narrator"
+  },
+  {
+   "w": "used",
+   "start": 28.490000000000002,
+   "end": 28.762,
+   "character": "narrator"
+  },
+  {
+   "w": "to",
+   "start": 28.762,
+   "end": 28.848,
+   "character": "narrator"
+  },
+  {
+   "w": "sing.",
+   "start": 28.848,
+   "end": 29.15,
+   "character": "narrator"
+  },
+  {
+   "w": "I",
+   "start": 29.713333333333335,
+   "end": 29.803333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "slowly",
+   "start": 29.806333333333335,
+   "end": 30.283333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "peek",
+   "start": 30.283333333333335,
+   "end": 30.553333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "over",
+   "start": 30.553333333333335,
+   "end": 30.703333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 30.703333333333333,
+   "end": 30.793333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "covers,",
+   "start": 30.793333333333333,
+   "end": 31.273333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "but",
+   "start": 31.453333333333333,
+   "end": 31.663333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "my",
+   "start": 31.663333333333334,
+   "end": 31.933333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "room",
+   "start": 31.933333333333334,
+   "end": 32.29333333333334,
+   "character": "narrator"
+  },
+  {
+   "w": "is",
+   "start": 32.29333333333334,
+   "end": 32.443333333333335,
+   "character": "narrator"
+  },
+  {
+   "w": "empty.",
+   "start": 32.443333333333335,
+   "end": 32.92333333333333,
+   "character": "narrator"
+  },
+  {
+   "w": "Then,",
+   "start": 33.166666666666664,
+   "end": 33.526666666666664,
+   "character": "narrator"
+  },
+  {
+   "w": "I",
+   "start": 33.556666666666665,
+   "end": 33.67666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "feel",
+   "start": 33.67666666666666,
+   "end": 33.946666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "the",
+   "start": 33.946666666666665,
+   "end": 34.06666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "mattress",
+   "start": 34.06666666666666,
+   "end": 34.54666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "depress",
+   "start": 34.54666666666667,
+   "end": 34.93666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "behind",
+   "start": 34.93666666666667,
+   "end": 35.446666666666665,
+   "character": "narrator"
+  },
+  {
+   "w": "me,",
+   "start": 35.446666666666665,
+   "end": 35.656666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "as",
+   "start": 35.986666666666665,
+   "end": 36.166666666666664,
+   "character": "narrator"
+  },
+  {
+   "w": "if",
+   "start": 36.166666666666664,
+   "end": 36.28666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "someone",
+   "start": 36.28666666666666,
+   "end": 36.70666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "just",
+   "start": 36.70666666666666,
+   "end": 36.97666666666667,
+   "character": "narrator"
+  },
+  {
+   "w": "sat",
+   "start": 36.97666666666667,
+   "end": 37.24666666666666,
+   "character": "narrator"
+  },
+  {
+   "w": "down.",
+   "start": 37.24666666666666,
+   "end": 37.63666666666666,
+   "character": "narrator"
+  }
+ ],
+ "music": "tense-drone",
+ "sfx": [],
+ "ambience": [],
+ "cards": [],
+ "cameras": [
+  {
+   "az": -22,
+   "el": -4,
+   "move": "hold",
+   "side": 1,
+   "intent": "power"
+  },
+  {
+   "az": 14,
+   "el": 12,
+   "move": "push-quick",
+   "side": 1,
+   "intent": "show_thing"
+  },
+  {
+   "az": -8,
+   "el": -4,
+   "move": "hold",
+   "side": 1,
+   "intent": "power"
+  },
+  {
+   "az": 24,
+   "el": 12,
+   "move": "truck-left",
+   "side": 1,
+   "intent": "show_thing"
+  },
+  {
+   "az": -35,
+   "el": 55,
+   "move": "hold",
+   "side": 1,
+   "intent": "weak_or_fall"
+  },
+  {
+   "az": 18,
+   "el": 6,
+   "move": "hold",
+   "side": 1,
+   "intent": "eyes",
+   "tight": 0.22
+  },
+  {
+   "az": 10,
+   "el": 4,
+   "move": "push-quick",
+   "side": 1,
+   "intent": "reaction",
+   "tight": 0.85
+  },
+  {
+   "az": -22,
+   "el": 12,
+   "move": "truck-right",
+   "side": 1,
+   "intent": "show_thing"
+  },
+  {
+   "az": 35,
+   "el": 55,
+   "move": "hold",
+   "side": 1,
+   "intent": "weak_or_fall"
+  },
+  {
+   "az": 18,
+   "el": 4,
+   "move": "dolly-in",
+   "side": 1,
+   "intent": "reaction",
+   "tight": 0.85
+  },
+  {
+   "az": -35,
+   "el": 55,
+   "move": "hold",
+   "side": 1,
+   "intent": "weak_or_fall"
+  },
+  {
+   "az": 18,
+   "el": 4,
+   "move": "push-quick",
+   "side": 1,
+   "intent": "reaction",
+   "tight": 0.85
+  },
+  {
+   "az": -35,
+   "el": 40,
+   "move": "hold",
+   "side": 1,
+   "intent": "reaction"
+  },
+  {
+   "az": 35,
+   "el": 40,
+   "move": "arc",
+   "side": 1,
+   "intent": "reaction"
+  },
+  {
+   "az": -35,
+   "el": 40,
+   "move": "hold",
+   "side": 1,
+   "intent": "reaction"
+  },
+  {
+   "az": 35,
+   "el": 55,
+   "move": "dolly-out",
+   "side": 1,
+   "intent": "weak_or_fall"
+  },
+  {
+   "az": 10,
+   "el": 4,
+   "move": "push-quick",
+   "side": 1,
+   "intent": "reaction",
+   "tight": 0.85
+  },
+  {
+   "az": -35,
+   "el": 40,
+   "move": "hold",
+   "side": 1,
+   "intent": "reaction"
+  },
+  {
+   "az": 10,
+   "el": 4,
+   "move": "dolly-in",
+   "side": 1,
+   "intent": "reaction",
+   "tight": 0.85
+  },
+  {
+   "az": -35,
+   "el": 40,
+   "move": "hold",
+   "side": 1,
+   "intent": "reaction"
+  },
+  {
+   "az": 35,
+   "el": 55,
+   "move": "dolly-out",
+   "side": 1,
+   "intent": "weak_or_fall"
+  },
+  {
+   "az": -35,
+   "el": 55,
+   "move": "hold",
+   "side": 1,
+   "intent": "weak_or_fall"
+  },
+  {
+   "az": 35,
+   "el": 40,
+   "move": "push-quick",
+   "side": 1,
+   "intent": "show_thing"
+  },
+  {
+   "az": 18,
+   "el": 4,
+   "move": "hold",
+   "side": 1,
+   "intent": "reaction",
+   "tight": 0.85
+  },
+  {
+   "az": -35,
+   "el": 40,
+   "move": "arc",
+   "side": 1,
+   "intent": "reaction"
+  }
+ ],
+ "plan4": {
+  "version": 4,
+  "seconds": 38.25,
+  "shot_starts": [
+   0,
+   1.46,
+   2.92,
+   5.04,
+   6.71,
+   8.13,
+   10.17,
+   11.92,
+   13.92,
+   14.83,
+   15.83,
+   17.21,
+   18.63,
+   20.88,
+   23.08,
+   24.5,
+   25.83,
+   26.75,
+   28,
+   29.33,
+   31.33,
+   33.17,
+   34,
+   34.83,
+   36.29
+  ],
+  "shot_seconds": [
+   1.46,
+   1.46,
+   2.13,
+   1.67,
+   1.42,
+   2.04,
+   1.75,
+   2,
+   0.92,
+   1,
+   1.38,
+   1.42,
+   2.25,
+   2.21,
+   1.42,
+   1.33,
+   0.92,
+   1.25,
+   1.33,
+   2,
+   1.83,
+   0.83,
+   0.83,
+   1.46,
+   1.96
+  ],
+  "captions": {
+   "style": "single-word",
+   "y": 0.4
+  },
+  "premise": null,
+  "intents": [
+   "power",
+   "show_thing",
+   "power",
+   "show_thing",
+   "weak_or_fall",
+   "eyes",
+   "reaction",
+   "show_thing",
+   "weak_or_fall",
+   "reaction",
+   "weak_or_fall",
+   "reaction",
+   "reaction",
+   "reaction",
+   "reaction",
+   "weak_or_fall",
+   "reaction",
+   "reaction",
+   "reaction",
+   "reaction",
+   "weak_or_fall",
+   "weak_or_fall",
+   "show_thing",
+   "reaction",
+   "reaction"
+  ],
+  "faces": [
+   {
+    "shot": 6,
+    "who": "occupant",
+    "face": "worried",
+    "from": "scared",
+    "at": 10.42
+   },
+   {
+    "shot": 19,
+    "who": "occupant",
+    "face": "worried",
+    "from": "scared",
+    "at": 29.71
+   }
+  ],
+  "labels": [
+   {
+    "kind": "counter",
+    "text": "THREE TIMES",
+    "start": 1.19,
+    "end": 2.19,
+    "color": "#FFFFFF"
+   }
+  ],
+  "effects": [
+   {
+    "name": "glow-pulse",
+    "shot": 1,
+    "start": 1.46,
+    "end": 2.92
+   },
+   {
+    "name": "impact-ring",
+    "shot": 4,
+    "start": 6.79,
+    "end": 7.26,
+    "who": "occupant"
+   },
+   {
+    "name": "red-vignette",
+    "shot": 4,
+    "start": 6.71,
+    "end": 8.13,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 5,
+    "start": 8.13,
+    "end": 10.17,
+    "strength": 0.28
+   },
+   {
+    "name": "impact-ring",
+    "shot": 8,
+    "start": 14,
+    "end": 14.47,
+    "who": "occupant"
+   },
+   {
+    "name": "impact-ring",
+    "shot": 10,
+    "start": 15.91,
+    "end": 16.38,
+    "who": "occupant"
+   },
+   {
+    "name": "red-vignette",
+    "shot": 10,
+    "start": 15.83,
+    "end": 17.21,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 11,
+    "start": 17.21,
+    "end": 18.63,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 12,
+    "start": 18.63,
+    "end": 20.88,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 13,
+    "start": 20.88,
+    "end": 23.08,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 14,
+    "start": 23.08,
+    "end": 24.5,
+    "strength": 0.28
+   },
+   {
+    "name": "impact-ring",
+    "shot": 15,
+    "start": 24.58,
+    "end": 25.05,
+    "who": "occupant"
+   },
+   {
+    "name": "red-vignette",
+    "shot": 15,
+    "start": 24.5,
+    "end": 25.83,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 16,
+    "start": 25.83,
+    "end": 26.75,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 17,
+    "start": 26.75,
+    "end": 28,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 18,
+    "start": 28,
+    "end": 29.33,
+    "strength": 0.28
+   },
+   {
+    "name": "white-flash",
+    "shot": 19,
+    "start": 29.64,
+    "end": 29.8
+   },
+   {
+    "name": "impact-ring",
+    "shot": 20,
+    "start": 31.41,
+    "end": 31.88,
+    "who": "occupant"
+   },
+   {
+    "name": "impact-ring",
+    "shot": 21,
+    "start": 33.25,
+    "end": 33.72,
+    "who": "occupant"
+   },
+   {
+    "name": "red-vignette",
+    "shot": 21,
+    "start": 33.17,
+    "end": 34,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 22,
+    "start": 34,
+    "end": 34.83,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 23,
+    "start": 34.83,
+    "end": 36.29,
+    "strength": 0.28
+   },
+   {
+    "name": "red-vignette",
+    "shot": 24,
+    "start": 36.29,
+    "end": 38.25,
+    "strength": 0.28
+   }
+  ],
+  "grade": [
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.75,
+     0.83,
+     1.02
+    ],
+    "sat": 0.64,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.78,
+     0.85,
+     1.05
+    ],
+    "sat": 0.67,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.78,
+     0.85,
+     1.05
+    ],
+    "sat": 0.67,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.78,
+     0.85,
+     1.05
+    ],
+    "sat": 0.67,
+    "lift": 0.02
+   },
+   {
+    "mult": [
+     0.78,
+     0.85,
+     1.05
+    ],
+    "sat": 0.67,
+    "lift": 0.02
+   }
+  ],
+  "fire": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "music": {
+   "duck": 0.355,
+   "points": [
+    {
+     "t": 0,
+     "level": 0.14
+    },
+    {
+     "t": 6.71,
+     "level": 0.14
+    },
+    {
+     "t": 29.33,
+     "level": 0.26
+    },
+    {
+     "t": 29.38,
+     "level": 0.05
+    },
+    {
+     "t": 29.68,
+     "level": 0.28
+    },
+    {
+     "t": 35.25,
+     "level": 0.22
+    },
+    {
+     "t": 38.25,
+     "level": 0.22
+    }
+   ]
+  },
+  "sfx": [
+   {
+    "name": "low-hit",
+    "start": 6.79,
+    "volume": 0.8,
+    "why": "impact"
+   },
+   {
+    "name": "low-hit",
+    "start": 14,
+    "volume": 0.8,
+    "why": "impact"
+   },
+   {
+    "name": "low-hit",
+    "start": 15.91,
+    "volume": 0.8,
+    "why": "impact"
+   },
+   {
+    "name": "low-hit",
+    "start": 24.58,
+    "volume": 0.8,
+    "why": "impact"
+   },
+   {
+    "name": "low-hit",
+    "start": 29.66,
+    "volume": 0.9,
+    "why": "the turn"
+   },
+   {
+    "name": "low-hit",
+    "start": 31.41,
+    "volume": 0.8,
+    "why": "impact"
+   },
+   {
+    "name": "low-hit",
+    "start": 33.25,
+    "volume": 0.8,
+    "why": "impact"
+   }
+  ],
+  "turn": {
+   "at": 29.68,
+   "shot": 19,
+   "pause": 0.35
+  },
+  "loop": null
+ },
+ "checks": {
+  "pass": true,
+  "errors": [],
+  "warnings": [
+   "length 38.3 s is outside every scary format (loop 10-30 s, story 60-90 s): made anyway, because the production package's words are final"
+  ]
+ }
+}

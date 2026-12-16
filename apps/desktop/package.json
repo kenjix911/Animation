@@ -1,0 +1,76 @@
+{
+  "name": "story-shorts-desktop",
+  "productName": "Story Shorts",
+  "version": "1.0.9",
+  "private": true,
+  "description": "Story Shorts: make, check and render animated Shorts on Mac and Windows",
+  "main": "dist/main/main.cjs",
+  "type": "module",
+  "scripts": {
+    "build:main": "esbuild src/main/main.ts src/main/preload.ts --bundle --platform=node --format=cjs --external:electron --outdir=dist/main --out-extension:.js=.cjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "shots": "npm run build && SS_SHOTS=1 electron .",
+    "dist:mac": "npm run build && npm run stage:project && electron-builder --mac --arm64",
+    "dist:win": "npm run build && npm run stage:project && electron-builder --win --x64",
+    "typecheck": "tsc --noEmit",
+    "stage:project": "node scripts/stage-project.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "build": {
+    "appId": "local.storyshorts.app",
+    "productName": "Story Shorts",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.video",
+      "identity": null
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signExecutable": false,
+      "icon": "build-res/icon.png"
+    },
+    "extraResources": [
+      {
+        "from": "build/project",
+        "to": "project"
+      }
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Story Shorts",
+      "artifactName": "Story Shorts Setup ${version}.${ext}",
+      "include": "build-res/installer.nsh"
+    },
+    "icon": "build-res/icon.png"
+  }
+}

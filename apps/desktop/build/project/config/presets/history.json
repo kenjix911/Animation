@@ -1,0 +1,141 @@
+{
+  "name": "history",
+  "_comment": "True history told for an older audience (owner, 2026-11-30: 13+, PG). Deaths and grim facts may be told; nothing gory is shown. Videos in this preset are not made for kids.",
+  "audience": "13+",
+  "made_for_kids": false,
+  "length_seconds": {
+    "story": [
+      20,
+      90
+    ],
+    "loop": [
+      10,
+      30
+    ]
+  },
+  "narration": {
+    "required": true,
+    "style": "third-person storyteller; now and then a character on screen says one short line in their own voice",
+    "voice": "config/channel.json narrator_voice",
+    "speed": 1.0
+  },
+  "captions": {
+    "mode": "word",
+    "case": "upper",
+    "font": "Inter ExtraBold",
+    "color": "#FFFFFF",
+    "outline": null,
+    "shadow": "#000000",
+    "position": "upper-center"
+  },
+  "lighting": "dramatic",
+  "camera": {
+    "habits": [
+      "push-in",
+      "two-shot",
+      "wide-player"
+    ],
+    "max_shot_seconds": 3.5,
+    "allow_hold_on_reveal": true
+  },
+  "effects_allowed": [
+    "camera-shake"
+  ],
+  "_sounds_comment": "History is told straight (owner, 2026-11-30: the stomp 'with a SFX that plays no role... extremely loud and unneeded'): no comedy actions, effects or sounds.",
+  "sfx_allowed": [
+    "whoosh",
+    "low-hit"
+  ],
+  "actions_allowed": [
+    "sneak-in",
+    "raise",
+    "look-back",
+    "talk",
+    "flinch",
+    "lean-in",
+    "walk-in",
+    "walk-out",
+    "walk-across",
+    "walk-forward",
+    "run-in",
+    "run-away",
+    "pace",
+    "turn-around",
+    "order",
+    "point",
+    "salute",
+    "kneel",
+    "bow",
+    "pray",
+    "read",
+    "write",
+    "hide",
+    "look-around",
+    "cower",
+    "nod",
+    "shake-head",
+    "shrug",
+    "argue",
+    "cross-arms",
+    "hands-on-hips",
+    "wave",
+    "beckon",
+    "search",
+    "stand-guard",
+    "carry",
+    "throw",
+    "slump",
+    "sneak",
+    "march"
+  ],
+  "music_moods": [
+    "tense-drone",
+    "eerie-ambient"
+  ],
+  "ending_types": [
+    "twist",
+    "punchline",
+    "wink",
+    "bonus-fact"
+  ],
+  "archetypes": [],
+  "safety_gate": [
+    "gore, blood, wounds or injuries shown on screen (they may be told, never shown)",
+    "cruelty shown in detail: violent acts happen off screen; show reactions instead",
+    "sexual content, nudity or romance beyond a mention",
+    "profanity or slurs",
+    "drugs or alcohol shown as fun",
+    "anything viewers could copy and get hurt",
+    "real living people, brands, games or characters you don't own"
+  ],
+  "banned_words": [
+    "blood",
+    "bloody",
+    "gore",
+    "gory",
+    "guts",
+    "intestines",
+    "decapitated",
+    "beheaded",
+    "sex",
+    "sexy",
+    "nude",
+    "naked",
+    "drugs",
+    "drunk",
+    "damn",
+    "hell",
+    "crap",
+    "shit",
+    "fuck"
+  ],
+  "rules": [
+    "PG for 13+: grim facts can be told, the picture stays clean: show faces, places and reactions, never the act.",
+    "Keep the owner's script word for word; the pictures follow the words.",
+    "Every place the script mentions gets its own location, built to match the time and place in history."
+  ],
+  "comedy": {
+    "min_moments": 0
+  },
+  "character_lines": 5
+}

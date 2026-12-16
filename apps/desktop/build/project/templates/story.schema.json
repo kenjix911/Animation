@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "story.schema.json",
+  "title": "Story",
+  "description": "The one file every pipeline stage reads and extends. The LLM fills the fields under 'written by AI'; later stages add timeline data in separate files.",
+  "type": "object",
+  "required": [
+    "id",
+    "preset",
+    "format",
+    "title",
+    "hook",
+    "characters",
+    "beats",
+    "planted_detail",
+    "ending",
+    "comment_prompt",
+    "music_mood"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Folder name under jobs/. Set by code, not the AI."
+    },
+    "preset": {
+      "enum": [
+        "funny",
+        "scary",
+        "facts",
+        "history"
+      ]
+    },
+    "format": {
+      "type": "string",
+      "description": "Which length range of the preset applies: a key of preset.length_seconds (scary: loop | story, funny: skit | story, facts: explainer). The timeline check compares the voiced length to this range."
+    },
+    "idea_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The idea this story came from (ideas/*.json). Set by code."
+    },
+    "archetype": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Archetype id from config/scoring.json."
+    },
+    "setting": {
+      "type": "string",
+      "description": "Where the whole story happens (one place per video). Must be one of assets/vocabulary.json places; every shot's place equals it. The renderer builds this place for the video."
+    },
+    "source": {
+      "enum": [
+        "writer",
+        "site",
+        "local"
+      ],
+      "description": "Who wrote it: the story writer, or a script from the owner's site directed by the site's model or the local one."
+    },
+    "audience": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{1,2}\\+$",
+      "description": "Set only when the owner chose to make a story for its own older audience (\"16+\", from a production package rated older than its preset). The kids' limits are lifted for this video (config/scoring.json older_audience) and it is never marked made for kids. Absent or null: the preset's audience."
+    },
+    "locations": {
+      "type": "array",
+      "description": "The scene plan: every place of the story, built from scratch for this video (docs/11-scene-plans.md, assets/kit.json). Each location may list effects (assets/kit.json effects: fire, smoke, embers, ash) and any object may have \"burning\": true. Weather snow and rain fall from the sky.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "base"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "base": {
+            "enum": [
+              "room",
+              "outdoor",
+              "street"
+            ]
+          }
+        }
+      }
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 90,
+      "description": "YouTube title draft."
+    },
+    "hook": {
+      "type": "object",
+      "required": [
+        "line",
+        "first_shot_shows"
+      ],
+      "properties": {
+        "line": {
+          "type": "string",
+          "description": "First spoken line or on-screen title. States the strange rule, problem or question."
+        },
+        "first_shot_shows": {
+          "enum": [
+            "face",
+            "premise-text",
+            "event"
+          ],
+          "description": "What the first shot shows: a face, the premise as text, or (event) a preview of the story's big moment when the hook teases it (src/lib/hook.ts)."
+        }
+      }
+    },
+    "title_bar": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fixed top title for wordless skits, e.g. 'POV: ...'. Null for narrated stories."
+    },
+    "narrator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Character id who narrates (first person), or 'narrator', or null for wordless skits."
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Shown/spoken name, e.g. 'Max'."
+          },
+          "asset": {
+            "type": "string",
+            "description": "A ready-made character in assets/characters/ (not needed when the character has a look)."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Text written on the character or its object, e.g. 'KING'."
+          },
+          "kind": {
+            "enum": [
+              "person",
+              "creature"
+            ],
+            "description": "With a look: a person (blinks, can hold things) or a creature (lurks like the monster)."
+          },
+          "look": {
+            "type": "object",
+            "description": "A costume made from scratch with assets/kit.json names: body, height, skin, top, bottom, shoes, trim, outfit [{item,color,trim}], headwear {item,color,trim}, hair {style,color}, beard {style,color}, special, face_style. See docs/11-scene-plans.md."
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "shots"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "narration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dialogue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "character",
+                "line"
+              ],
+              "properties": {
+                "character": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "shots": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "shot",
+                "in_frame"
+              ],
+              "properties": {
+                "shot": {
+                  "type": "string",
+                  "description": "One of assets/vocabulary.json shots: wide-player, two-shot, close-up-reaction, push-in, insert-prop, overhead, establishing, aerial, tracking, follow, low-angle, high-angle, over-shoulder, detail, reveal."
+                },
+                "place": {
+                  "type": "string",
+                  "description": "A ready-made place (assets/vocabulary.json places) when the story has no scene plan."
+                },
+                "in_frame": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Character ids visible. On an insert-prop shot of a screen prop (phone), the characters shown in the photo on the screen."
+                },
+                "focus": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Character id or prop the camera favours."
+                },
+                "coverage": {
+                  "type": "boolean",
+                  "description": "Added by stage 05 (not the writer): an extra camera angle cut into a line too long for one shot."
+                },
+                "faces": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "characterId -> face name from assets/faces/. Every character in in_frame should have one."
+                },
+                "poses": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "characterId -> pose name from assets/poses/ (idle, walk, run, sit, sleep, point, fall, carry, stomp...)."
+                },
+                "prop": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "From assets/props/."
+                },
+                "effect": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "From assets/effects/ and the preset's effects_allowed. Transitions (cut-to-black, flash-out) are not effects; they live in ending.loop."
+                },
+                "sfx": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "From assets/audio/sfx/."
+                },
+                "on_screen_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Signs, calendars, labels. Not captions."
+                },
+                "actions": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "characterId -> what they do during the shot (talk, flinch, show-off, lean-in, reach, stomp, fall-shrink, cheer). Everyone also breathes and blinks; a shot where nobody acts still moves."
+                },
+                "location": {
+                  "type": "string",
+                  "description": "With a scene plan: the id of one of the story's locations (built from scratch for this video)."
+                },
+                "subject": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A detail shot: the id of the object in this shot's location to film close up."
+                },
+                "direction": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "enum": [
+                      "left",
+                      "right",
+                      "away",
+                      "toward"
+                    ]
+                  },
+                  "description": "characterId -> which way a movement action goes: left, right, away (into the distance, out of sight) or toward the camera."
+                },
+                "holds": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "characterId -> a thing in their hands (assets/kit.json held: ledger, papers, torch, lantern, sword...). With the action throw it flies off; with hide it disappears into the coat."
+                },
+                "covered": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "characterId -> what covers them from this shot on (assets/kit.json messes: jam, mud, flour, slime, soot)."
+                },
+                "cue": {
+                  "type": "string",
+                  "maxLength": 40,
+                  "description": "The words of the beat's narration this shot starts on (one or two words, e.g. \"master corvus\"): the cut lands just before they are spoken (stage 05, real word times). Set by show-the-words."
+                },
+                "object_moves": {
+                  "type": "object",
+                  "additionalProperties": { "type": "string" },
+                  "description": "objectId -> what it does by itself in this shot (assets/vocabulary.json object_moves: handle-turn, bolt-lock, bolt-unlock, sink). Built by src/blender/motion.py."
+                },
+                "shadow": {
+                  "type": ["object", "null"],
+                  "properties": { "who": { "type": "string" }, "move": { "type": "string" } },
+                  "description": "A character seen only as their shadow (vocabulary shadow_moves: approach, still), never in in_frame. Needs a room with a door and a bed."
+                },
+                "hand": {
+                  "type": "string",
+                  "description": "A detail shot with a bolt move: whose hand slides it, seen close (their own arm reaches in). Never in in_frame."
+                },
+                "intent": {
+                  "type": "string",
+                  "enum": ["establish", "show_thing", "show_number", "speaker", "reaction", "power", "weak_or_fall", "journey", "conversation", "feeling", "eyes", "reveal", "payoff"],
+                  "description": "Round 4: what the shot is for. The camera height, close-up size and move follow it (src/lib/intent.ts). Leave it out to have it worked out from the shot."
+                },
+                "landmark": {
+                  "type": "boolean",
+                  "description": "Set by code (src/lib/scene-fixes.ts): a quick look at a place the narration names (\"near the Tower of London\"). The fire, night and ruin rules leave it alone."
+                },
+                "preview": {
+                  "type": "boolean",
+                  "description": "Set by code (src/lib/hook.ts): a flash-forward of the story's big moment that opens a teasing hook. The show-the-words rules skip it."
+                },
+                "weight": {
+                  "type": "number",
+                  "minimum": 0.2,
+                  "maximum": 5,
+                  "description": "Set by the owner in the Timeline (not the writer): this shot's share of its beat's time. Default by shot kind (stage 05)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "planted_detail": {
+      "type": "object",
+      "required": [
+        "description",
+        "setup_beat",
+        "payoff_beat"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "setup_beat": {
+          "type": "string"
+        },
+        "payoff_beat": {
+          "type": "string"
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "required": [
+        "type",
+        "loop"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "twist",
+            "punchline",
+            "wink",
+            "still-there",
+            "bonus-fact",
+            "absurd"
+          ],
+          "description": "still-there only after the kid has won (a small cliffhanger, never hopeless)."
+        },
+        "loop": {
+          "enum": [
+            "cut-to-black",
+            "flash-out",
+            "match-first-shot"
+          ],
+          "description": "How the last frame returns to the first. A transition, not an effect."
+        }
+      }
+    },
+    "comment_prompt": {
+      "type": "string",
+      "description": "The question viewers will answer in comments."
+    },
+    "facts": {
+      "type": "array",
+      "description": "Required with at least one item for the facts preset (enforced by allOf below and by the zod schema).",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "source_url"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "music_mood": {
+      "type": "string",
+      "description": "Folder name under assets/audio/music/."
+    },
+    "description_draft": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 15
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Owner feedback from 'redo --note', newest last. Added by code."
+    },
+    "narrator_voice": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional: this video's narrator, a voice id from config/channel.json voice_api.voices. Empty: voice_api.default_voice. Set in the app, not by the writer."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "preset": {
+            "const": "facts"
+          }
+        },
+        "required": [
+          "preset"
+        ]
+      },
+      "then": {
+        "required": [
+          "facts"
+        ],
+        "properties": {
+          "facts": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

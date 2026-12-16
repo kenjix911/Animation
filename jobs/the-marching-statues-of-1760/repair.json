@@ -1,0 +1,119 @@
+{
+ "rounds": 3,
+ "tried": {
+  "b1#1": [
+   "out:knight-three",
+   "out:knight-two"
+  ],
+  "b1#2": [
+   "out:knight-one",
+   "out:knight-three"
+  ],
+  "b2#2": [
+   "stand:knight-one",
+   "stand:knight-three",
+   "out:knight-three"
+  ],
+  "b5#0": [
+   "hands:clara"
+  ],
+  "b5#1": [
+   "stand:knight-one",
+   "out:knight-three",
+   "out:knight-two"
+  ],
+  "b5#2": [
+   "still:knight-one",
+   "still:knight-three",
+   "out:knight-three"
+  ],
+  "b6#0": [
+   "stand:knight-three",
+   "out:knight-three",
+   "stand:knight-two"
+  ],
+  "b6#2": [
+   "stand:knight-three",
+   "stand:knight-two",
+   "out:knight-three"
+  ],
+  "b7#2": [
+   "hands:clara"
+  ],
+  "b8#0": [
+   "hands:clara"
+  ],
+  "b8#2": [
+   "hands:clara"
+  ],
+  "b9#2": [
+   "stand:knight-one",
+   "stand:knight-three",
+   "out:knight-three"
+  ]
+ },
+ "last": [
+  {
+   "shot": 5,
+   "beat": "b2",
+   "was": "over-shoulder",
+   "problem": "knight-one and knight-three pass through each other",
+   "change": "knight-three isn't in this shot",
+   "key": "out:knight-three"
+  },
+  {
+   "shot": 13,
+   "beat": "b5",
+   "was": "low-angle",
+   "problem": "knight-one and knight-two pass through each other",
+   "change": "knight-two isn't in this shot",
+   "key": "out:knight-two"
+  },
+  {
+   "shot": 14,
+   "beat": "b5",
+   "was": "wide-player",
+   "problem": "knight-one and knight-three pass through each other",
+   "change": "knight-three isn't in this shot",
+   "key": "out:knight-three"
+  },
+  {
+   "shot": 15,
+   "beat": "b6",
+   "was": "high-angle",
+   "problem": "knight-one and knight-two pass through each other",
+   "change": "knight-two stands instead of sitting",
+   "key": "stand:knight-two"
+  },
+  {
+   "shot": 17,
+   "beat": "b6",
+   "was": "over-shoulder",
+   "problem": "knight-three and knight-two pass through each other",
+   "change": "knight-three isn't in this shot",
+   "key": "out:knight-three"
+  },
+  {
+   "shot": 27,
+   "beat": "b9",
+   "was": "low-angle",
+   "problem": "knight-one and knight-three pass through each other",
+   "change": "knight-three isn't in this shot",
+   "key": "out:knight-three"
+  }
+ ],
+ "cannot": [
+  "the set itself: dress-crate201x1_lid3.001 and main_tree0-1_t.003 pass into each other (7.71 deep)",
+  "the set itself: dress-crate201x1_plank02.001 and main_tree0-1_t.003 pass into each other (7.83 deep)",
+  "the set itself: dress-crate201x1_plank20.001 and main_tree0-1_t.003 pass into each other (7.66 deep)",
+  "the set itself: ground_main.003 and sunrise-stalls2x0_front have surfaces on top of each other (they will shimmer)",
+  "the set itself: ground_main.003 and sunrise-stalls2x1_front have surfaces on top of each other (they will shimmer)",
+  "shot 8 (b3, a slow push-in): clara's right hand can't be found to check the lantern they hold. Nothing left to try in the plan: write a note on this shot in the storyboard.",
+  "shot 13 (b5, a close-up): clara's right hand can't be found to check the lantern they hold. Nothing left to try in the plan: write a note on this shot in the storyboard.",
+  "shot 20 (b7, a tracking shot): clara's right hand can't be found to check the lantern they hold. Nothing left to try in the plan: write a note on this shot in the storyboard.",
+  "shot 21 (b7, looking up): clara's right hand can't be found to check the lantern they hold. Nothing left to try in the plan: write a note on this shot in the storyboard.",
+  "shot 22 (b8, a wide shot): clara's right hand can't be found to check the lantern they hold. Nothing left to try in the plan: write a note on this shot in the storyboard.",
+  "shot 24 (b8, a slow push-in): clara's right hand can't be found to check the lantern they hold. Nothing left to try in the plan: write a note on this shot in the storyboard."
+ ],
+ "at": "2026-12-12T02:18:17.351Z"
+}

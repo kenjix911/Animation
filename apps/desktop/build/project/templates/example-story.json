@@ -1,0 +1,321 @@
+{
+  "id": "example-scary-photo",
+  "preset": "scary",
+  "format": "loop",
+  "idea_id": null,
+  "archetype": "haunted-everyday",
+  "title": "There's a photo on my phone I never took...",
+  "hook": {
+    "line": "There's a photo on my phone I never took.",
+    "first_shot_shows": "face"
+  },
+  "title_bar": null,
+  "narrator": "jay",
+  "characters": [
+    {
+      "id": "jay",
+      "name": "Jay",
+      "asset": "hero-kid",
+      "label": null
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "asset": "little-sibling",
+      "label": null
+    },
+    {
+      "id": "shadow",
+      "name": "the Shadow",
+      "asset": "monster-shadow",
+      "label": null
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "narration": "There's a photo on my phone I never took.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "place": "bedroom",
+          "in_frame": [
+            "jay"
+          ],
+          "focus": "jay",
+          "faces": {
+            "jay": "shocked"
+          },
+          "poses": {
+            "jay": "sit"
+          },
+          "prop": "phone",
+          "actions": {
+            "jay": "flinch"
+          }
+        },
+        {
+          "shot": "insert-prop",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam",
+            "shadow"
+          ],
+          "focus": "phone",
+          "prop": "phone",
+          "poses": {
+            "jay": "sleep",
+            "sam": "sleep",
+            "shadow": "idle"
+          },
+          "on_screen_text": "11:42 PM"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "narration": "Me and my little brother Sam. Asleep. At 11:42 last night.",
+      "shots": [
+        {
+          "shot": "overhead",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam"
+          ],
+          "faces": {
+            "jay": "sleeping",
+            "sam": "sleeping"
+          },
+          "poses": {
+            "jay": "sleep",
+            "sam": "sleep"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam"
+          ],
+          "focus": "jay",
+          "faces": {
+            "jay": "worried",
+            "sam": "sleepy"
+          },
+          "poses": {
+            "jay": "sit",
+            "sam": "sit"
+          },
+          "prop": "phone",
+          "sfx": "whoosh",
+          "actions": {
+            "jay": "talk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "narration": null,
+      "dialogue": [
+        {
+          "character": "sam",
+          "line": "Relax. Monsters hate my light-up sneakers."
+        }
+      ],
+      "shots": [
+        {
+          "shot": "two-shot",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam"
+          ],
+          "focus": "sam",
+          "faces": {
+            "jay": "worried",
+            "sam": "smug"
+          },
+          "poses": {
+            "jay": "sit",
+            "sam": "point"
+          },
+          "prop": "light-up-sneakers",
+          "actions": {
+            "sam": "show-off"
+          }
+        },
+        {
+          "shot": "insert-prop",
+          "place": "bedroom",
+          "in_frame": [],
+          "focus": "light-up-sneakers",
+          "prop": "light-up-sneakers"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "narration": "So I zoomed in. Something was standing behind our beds.",
+      "shots": [
+        {
+          "shot": "push-in",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam",
+            "shadow"
+          ],
+          "focus": "shadow",
+          "faces": {
+            "jay": "sleeping",
+            "sam": "sleeping",
+            "shadow": "grin"
+          },
+          "poses": {
+            "jay": "sleep",
+            "sam": "sleep",
+            "shadow": "idle"
+          },
+          "actions": {
+            "shadow": "lean-in"
+          }
+        },
+        {
+          "shot": "close-up-reaction",
+          "place": "bedroom",
+          "in_frame": [
+            "shadow"
+          ],
+          "focus": "shadow",
+          "faces": {
+            "shadow": "grin"
+          },
+          "poses": {
+            "shadow": "idle"
+          },
+          "effect": "vhs-glitch",
+          "sfx": "low-hit",
+          "actions": {
+            "shadow": "lean-in"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "narration": "That night it reached for Sam. I grabbed his sneakers and stomped.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam",
+            "shadow"
+          ],
+          "focus": "shadow",
+          "faces": {
+            "jay": "scared",
+            "sam": "sleeping",
+            "shadow": "grin"
+          },
+          "poses": {
+            "jay": "sit",
+            "sam": "sleep",
+            "shadow": "point"
+          },
+          "effect": "camera-shake",
+          "sfx": "stomp",
+          "actions": {
+            "shadow": "reach",
+            "jay": "flinch"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "shadow"
+          ],
+          "focus": "jay",
+          "faces": {
+            "jay": "angry",
+            "shadow": "shocked"
+          },
+          "poses": {
+            "jay": "stomp",
+            "shadow": "fall"
+          },
+          "prop": "light-up-sneakers",
+          "sfx": "squeak",
+          "actions": {
+            "jay": "stomp",
+            "shadow": "fall-shrink"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "narration": "It shrank, squeaked, and ran under the door. Then my phone buzzed. One more photo.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "place": "bedroom",
+          "in_frame": [
+            "jay",
+            "sam"
+          ],
+          "faces": {
+            "jay": "happy",
+            "sam": "happy"
+          },
+          "poses": {
+            "jay": "idle",
+            "sam": "idle"
+          },
+          "actions": {
+            "jay": "cheer",
+            "sam": "cheer"
+          }
+        },
+        {
+          "shot": "insert-prop",
+          "place": "bedroom",
+          "in_frame": [
+            "shadow"
+          ],
+          "focus": "phone",
+          "prop": "phone",
+          "faces": {
+            "shadow": "grin"
+          },
+          "on_screen_text": "6:58 AM"
+        }
+      ]
+    }
+  ],
+  "planted_detail": {
+    "description": "Sam's light-up sneakers, which monsters hate.",
+    "setup_beat": "b3",
+    "payoff_beat": "b5"
+  },
+  "ending": {
+    "type": "wink",
+    "loop": "cut-to-black"
+  },
+  "comment_prompt": "Would you check your gallery tonight?",
+  "music_mood": "tense-drone",
+  "description_draft": "I found a photo on my phone I never took. #shorts #scarystory",
+  "tags": [
+    "scary story",
+    "animation",
+    "shorts",
+    "spooky"
+  ]
+}

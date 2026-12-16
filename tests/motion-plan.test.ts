@@ -1,0 +1,44 @@
+// Things that move by themselves and a character seen only as its shadow (src/blender/motion.py, 2026-12-15): the plan
+// names them as data (shot.object_moves, shot.shadow; assets/vocabulary.json object_moves, shadow_moves) and the
+// validator refuses any use the renderer can't build. The fixture is the real plan of the first Cadence package, made
+// by the local model and the package's rules (jobs/the-uninvited-guest, 2026-12-15).
+// Run: node tests/motion-plan.test.ts
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { validateStory } from "../src/lib/story.ts";
+import { registry } from "../src/lib/capabilities.ts";
+
+const story = () => JSON.parse(readFileSync(new URL("./data/cadence/the-uninvited-guest.story.json", import.meta.url), "utf8"));
+const shots = (s: any) => s.beats.flatMap((b: any) => b.shots);
+
+const s = story();
+assert.deepEqual(validateStory(s).errors, [], "the real plan is valid");
+assert.ok(shots(s).some((sh: any) => sh.object_moves?.deadbolt === "bolt-lock"), "b1: the bolt slides shut");
+assert.ok(shots(s).some((sh: any) => sh.object_moves?.door === "handle-turn"), "b3: the knob turns");
+assert.deepEqual(shots(s).filter((sh: any) => sh.shadow).map((sh: any) => sh.shadow.move), ["approach", "still"], "b5 comes on, b6 stands");
+assert.ok(shots(s).every((sh: any) => !(sh.in_frame ?? []).includes("intruder")), "the Intruder is never in the picture: only its shadow");
+assert.deepEqual(registry().object_moves, ["handle-turn", "bolt-lock", "bolt-unlock", "sink"], "the names the planner may use");
+assert.deepEqual(registry().shadow_moves, ["approach", "still"]);
+
+// what the renderer can't build is refused, with the reason
+const bad = (f: (s: any) => void) => { const x = story(); f(x); return validateStory(x).errors.join(" | "); };
+const knob = (x: any) => shots(x).find((sh: any) => sh.object_moves?.door)!;
+const shadowShot = (x: any) => shots(x).find((sh: any) => sh.shadow)!;
+assert.match(bad((x) => { knob(x).object_moves = { door: "handle-wiggle" }; }), /unknown object move "handle-wiggle"/);
+assert.match(bad((x) => { knob(x).object_moves = { bed: "handle-turn" }; }), /only a door's knob turns \("bed" is a bed\)/);
+assert.match(bad((x) => { knob(x).object_moves = { door: "bolt-lock" }; }), /"door" has no sliding bar to bolt-lock/);
+assert.match(bad((x) => { knob(x).object_moves = { lamp: "handle-turn" }; }), /handle-turn for "lamp", which isn't an object of bedroom/);
+assert.match(bad((x) => { const sh = shadowShot(x); sh.in_frame.push("intruder"); }), /intruder is seen only as a shadow here: take them out of in_frame/);
+assert.match(bad((x) => { shadowShot(x).shadow.move = "dance"; }), /unknown shadow move "dance"/);
+assert.match(bad((x) => { shadowShot(x).shadow.who = "ghost"; }), /the shadow of unknown character "ghost"/);
+assert.match(bad((x) => { const l = x.locations[0]; l.objects = l.objects.filter((o: any) => o.kind !== "bed"); }), /a shadow is staged between a room's door and its bed: bedroom needs both/);
+// a bed that sinks, a hand on a bolt (2026-12-15)
+assert.match(bad((x) => { knob(x).object_moves = { door: "sink" }; }), /only a bed sinks \("door" is a door\)/);
+assert.equal(bad((x) => { shadowShot(x).object_moves = { bed: "sink" }; }), "", "a bed sinks");
+assert.match(bad((x) => { knob(x).hand = "occupant"; }), /a hand works a bolt in a close look at it \(this is a detail shot with no bolt move\)/);
+assert.match(bad((x) => { shadowShot(x).hand = "occupant"; }), /a hand works a bolt in a close look at it/);
+assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "nobody"; }), /the hand of unknown character "nobody"/);
+assert.equal(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; }), "", "a close look at the bolt, the occupant's hand on it");
+assert.match(bad((x) => { const sh = knob(x); sh.object_moves = { deadbolt: "bolt-lock" }; sh.hand = "occupant"; sh.in_frame = ["occupant"]; }), /only the hand of occupant is seen here/);
+assert.match(bad((x) => { knob(x).intent = "eyeballs"; }), /intent/);
+console.log("motion plan: the real plan is valid; 14 wrong uses refused, 2 right ones kept");

@@ -1,0 +1,82 @@
+{
+ "_comment": "What the director imagined for each beat and what the critic said (01-direct): shown in the app's Director view.",
+ "made_at": "2026-12-12T06:38:23.904Z",
+ "source": "site",
+ "vision": "A cozy-spooky Victorian mystery in blocky 3D style, contrasting bustling amber-lit 1882 London with a hushed, cobalt-blue spirit lane. Warm brass lamplight battles swirling ghostly mist until golden light frees the street.",
+ "era": "Victorian London, midnight in 1882",
+ "beats": [
+  {
+   "id": "b1",
+   "we_see": "On a busy 1882 London corner, a horse cab rolls past pedestrians hurrying under warm amber lamps. Holding his glowing brass pole, Toby glances at a crooked street sign, misses the main road, and turns toward a shadowy side alley where blue mist curls around faint ghostly silhouettes.",
+   "camera": "Wide establishing crane shot sweeping down from a bright corner lamppost to frame Toby stepping away from the crowd toward the misty alley.",
+   "people": "A cab driver, hurried Londoners in coats and hats, and Toby breaking away from the crowd.",
+   "atmosphere": "Warm amber bustle colliding with eerie cobalt fog drifting out of the side alley.",
+   "why": "Hooks immediately with the contrast between lively 1882 London and the supernatural wrong turn."
+  },
+  {
+   "id": "b2",
+   "we_see": "Toby pushes through thick, swirling tendrils of blue fog beneath a mossy stone archway. On the other side, the bustling city vanishes behind him, revealing a completely silent, empty cobblestone street lined with dark iron lampposts and shuttered brick houses.",
+   "camera": "Low tracking shot following right behind Toby through the tight archway, rising smoothly to reveal the long, empty street.",
+   "people": "Only Toby, looking small and curious against the tall silent houses.",
+   "atmosphere": "Hushed, heavy silence with glowing blue fog curling softly around Toby's boots.",
+   "why": "Shows the physical threshold between the living city and the quiet spirit world."
+  },
+  {
+   "id": "b3",
+   "we_see": "Toby lifts his brass pole to the glass hood of the nearest iron lamppost. A bright spark catches the wick, casting a pale glow across the cobblestones. Immediately, translucent blocky figures in old cloaks materialize out of the mist along the sidewalks, turning silently toward the light.",
+   "camera": "Tight close-up on the pole tip sparking the lamp, then pulling rapidly back into a medium-wide shot as ghosts fade in all around him.",
+   "people": "Toby standing startled in the center as twenty translucent cloaked spirits appear along doorways and curbs.",
+   "atmosphere": "Sudden awe and spooky wonder as icy blue spirit light mingles with the flickering gas flame.",
+   "why": "Directly visualizes his lamp waking the hidden ghosts without needing dialogue."
+  },
+  {
+   "id": "b4",
+   "we_see": "Through the parting spirits, Watchman Vance marches firmly up the cobblestones, raising a translucent gloved hand to point past the crowd at one dark, unlit lantern hanging beside a chained iron gate. Toby nods, steps forward through the mist, and lifts his blazing pole to ignite the dark wick.",
+   "camera": "Low angle hero shot of Vance marching forward, cutting to an over-the-shoulder shot past Vance's pointing finger toward the dark gate lantern as Toby lights it.",
+   "people": "Watchman Vance leading the gaze, cloaked spirits parting respectfully, and Toby reaching up to light the lantern.",
+   "atmosphere": "Tense, purposeful calm focused on the single dark lantern against the chained iron gate.",
+   "why": "Gives Vance clear authority and focuses the viewer on the final object that breaks the spell."
+  },
+  {
+   "id": "b5",
+   "we_see": "The lantern erupts with brilliant golden light that washes down the entire lane, chasing away the blue fog. The cloaked spirits and Watchman Vance smile gently as their forms dissolve upward into drifting golden embers. As the street settles into warm peace, a heavy antique brass key drops and clinks right beside Toby's boots.",
+   "camera": "Sweeping high wide shot as gold light floods the lane and embers rise, cutting sharply to an extreme close-up on the brass key landing by Toby's boots.",
+   "people": "Toby standing alone on the warm cobblestone lane as Vance and the spirits vanish into embers.",
+   "atmosphere": "Warm, triumphant golden radiance with swirling ember sparks fading into calm night air.",
+   "why": "Delivers a magical visual payoff and leaves a tangible mystery object at Toby's feet."
+  }
+ ],
+ "critic": [
+  {
+   "id": "b1",
+   "shows_words": 6,
+   "cinematic": 7,
+   "fix": "In shot 3, have Toby turn-around and walk-out toward alley-arch rather than walk-across right so the wrong turn is unmistakable."
+  },
+  {
+   "id": "b2",
+   "shows_words": 7,
+   "cinematic": 6,
+   "fix": "Change shot 1 to Toby walk-in from entry-arch with a tracking shot so we visibly see him step through the stone archway into the fog."
+  },
+  {
+   "id": "b3",
+   "shows_words": 9,
+   "cinematic": 8,
+   "fix": ""
+  },
+  {
+   "id": "b4",
+   "shows_words": 7,
+   "cinematic": 7,
+   "fix": "Have Watchman Vance march or walk-in toward Toby in shot 1 instead of standing still, and include locked-gate clearly behind gate-lantern in shot 2."
+  },
+  {
+   "id": "b5",
+   "shows_words": 7,
+   "cinematic": 7,
+   "fix": "Have the spirits fall-shrink amidst the embers in shot 1 instead of waving, and in shot 2 have Toby kneel or reach toward brass-key instead of repeating look-around."
+  }
+ ],
+ "revisions": []
+}

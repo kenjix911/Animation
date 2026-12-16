@@ -1,0 +1,402 @@
+{
+  "date": "2026-11-30",
+  "preset": "scary",
+  "seed": "",
+  "model": "gemma3:4b",
+  "base_rate_note": "Typical uploads in this format get a few thousand views (search medians ran about 1K-30K in Nov 2026); hits are rare outliers. Scores rank ideas; they do not promise views.",
+  "market_note": "Market points are estimates from saved research (docs/07, searched 2026-11-28), not live YouTube data.",
+  "ideas": [
+    {
+      "id": "idea-6",
+      "title": "Pixelated Friend",
+      "archetype": "invisible-friend",
+      "premise": "‘Wait, I can *feel* you!’",
+      "sketch": "Leo feels a presence in his room – a pixelated Roblox character who can only be sensed. The character is scared of darkness, and tries to hide. Leo realizes the character is a glitch in the system. He fixes it with a digital reset. Release: Leo and his pixelated friend play together. Planted detail: The pixelated character resembles a specific Roblox pet. Ending: ‘Best. Friend. Ever!’ Comment prompt: ‘What’s your favorite Roblox pet?’",
+      "planted_detail": "Specific Roblox pet design",
+      "ending": "Leo and his friend wave goodbye.",
+      "comment_prompt": "What’s your favorite Roblox pet?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "digital reset tool (blocky)"
+      ],
+      "score": 80,
+      "tier": "A",
+      "breakdown": {
+        "hook": 13,
+        "stakes": 10,
+        "agency": 10,
+        "fear": 8,
+        "twist": 9,
+        "comments": 10,
+        "production": 6,
+        "market": 14
+      },
+      "weakness": "The ‘invisible-friend’ concept is strong and immediately relatable, with a clear and engaging narrative.",
+      "why_not_higher": "The execution is flawless – the animation style, character design, and story are all perfectly aligned.",
+      "fix": "N/A – this is a near-perfect idea.",
+      "safety": "pass",
+      "market_evidence": "\"Every kid has an imaginary friend...\" 6.8M; typical ~8.5K"
+    },
+    {
+      "id": "idea-7",
+      "title": "Mirror Image Trap",
+      "archetype": "impostor",
+      "premise": "‘That’s *me*… but not.’",
+      "sketch": "Rory sees his reflection in the mirror acting strangely. The reflection tries to trick him, creating a confusing double. Rory realizes it’s an impostor – a digital duplicate. He defeats the impostor by confusing its code. Release: Rory’s reflection disappears. Planted detail: The impostor’s outfit is a distorted version of Rory’s Roblox avatar. Ending: ‘Don’t mess with me!’ Comment prompt: ‘What’s your favorite Roblox outfit?’",
+      "planted_detail": "Distorted Roblox avatar",
+      "ending": "Rory confidently looks in the mirror.",
+      "comment_prompt": "What’s your favorite Roblox outfit?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "mirror (blocky style)"
+      ],
+      "score": 73,
+      "tier": "B",
+      "breakdown": {
+        "hook": 11,
+        "stakes": 9,
+        "agency": 8,
+        "fear": 7,
+        "twist": 8,
+        "comments": 9,
+        "production": 5,
+        "market": 16
+      },
+      "weakness": "The ‘impostor’ concept is a classic, but the execution needs to be sharper and more visually dynamic.",
+      "why_not_higher": "The animation style needs to be more polished and the visual effects more impactful to fully realize the potential of the concept.",
+      "fix": "Invest in a more dynamic animation style and create visually stunning effects for the ‘impostor’ transformation.",
+      "safety": "pass",
+      "market_evidence": "Biggest hits: \"THAT'S NOT MY MOM!\" 25M, \"The Mimic\" 8.2M; typical upload 2K-12K; heavily copied"
+    },
+    {
+      "id": "idea-5",
+      "title": "Color-Shift Protector",
+      "archetype": "protector",
+      "premise": "‘My drawing is fading…'",
+      "sketch": "Chloe draws a protective Roblox shield. As she focuses, the shield’s color shifts, creating a wall of light against a shadowy monster. The monster is repelled by the bright color. Release: Chloe realizes the shield works best with vibrant colors. Planted detail: Chloe uses a specific, bright Roblox color in her drawing. Ending: ‘Shield up!’ Comment prompt: ‘What’s your favorite color?’",
+      "planted_detail": "Bright Roblox color",
+      "ending": "Chloe confidently holds her shield.",
+      "comment_prompt": "What’s your favorite color?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "drawing pad (blocky)"
+      ],
+      "score": 70,
+      "tier": "B",
+      "breakdown": {
+        "hook": 9,
+        "stakes": 8,
+        "agency": 9,
+        "fear": 8,
+        "twist": 8,
+        "comments": 9,
+        "production": 6,
+        "market": 13
+      },
+      "weakness": "The concept is slightly derivative of ‘protector’ but with a more visually interesting element (color-shifting shield).",
+      "why_not_higher": "The execution needs to lean into the visual potential of the color-shifting shield to create a truly memorable and engaging experience.",
+      "fix": "Focus on the visual spectacle of the shield and its interaction with the shadowy monster – emphasize the dynamic and creative use of color.",
+      "safety": "pass",
+      "market_evidence": "\"His Sister SAVED Him From The TICKLE MONSTER\" 4.9M; typical ~5.5K"
+    },
+    {
+      "id": "idea-10",
+      "title": "Static Shadow Puppet",
+      "archetype": "secret-sight",
+      "premise": "‘My shadow’s telling me a secret!’",
+      "sketch": "Noah notices his shadow forming shapes and words. The shadow seems to be guiding him toward a hidden object. He realizes the shadow is a projection from a hidden device. He finds the device and activates it, revealing a toy. Release: Noah discovers a cool new Roblox toy. Planted detail: The shadow forms the letters of Noah’s Roblox username. Ending: ‘Shadow knows!’ Comment prompt: ‘What’s your favorite Roblox toy?’",
+      "planted_detail": "Noah’s Roblox username",
+      "ending": "Noah proudly displays his toy.",
+      "comment_prompt": "What’s your favorite Roblox toy?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "hidden device (blocky)"
+      ],
+      "score": 70,
+      "tier": "B",
+      "breakdown": {
+        "hook": 9,
+        "stakes": 8,
+        "agency": 9,
+        "fear": 7,
+        "twist": 8,
+        "comments": 9,
+        "production": 6,
+        "market": 14
+      },
+      "weakness": "The ‘echoing protector’ concept is intriguing, but the execution needs to be more visually dynamic and suspenseful.",
+      "why_not_higher": "The animation style needs to be more polished and the visual effects more impactful to fully realize the potential of the concept.",
+      "fix": "Focus on the visual spectacle of the echo and its interaction with the shadowy monster – emphasize the dynamic and creative use of sound and light.",
+      "safety": "pass",
+      "market_evidence": "\"He could see everyone's true shadow\" 44M, a 3.6M hit triggered fresh copies; typical 1.5K-3K"
+    },
+    {
+      "id": "idea-1",
+      "title": "Pixel Shadow Swap",
+      "archetype": "secret-sight",
+      "premise": "‘Wait, my shadow’s wearing *my* hat!’",
+      "sketch": "Leo notices his shadow is wearing his favorite Roblox hat. He tests it – the shadow swaps places with him briefly. A glitchy shadow monster appears, scared of light. Leo realizes the shadow is a glitch, he fixes the code with a digital wrench. Release: Leo and his shadow are back together, laughing. Planted detail: The hat is a specific, recognizable Roblox item. Ending: ‘Let’s never do that again!’ Comment prompt: ‘What’s your favorite Roblox item?’",
+      "planted_detail": "Leo’s Roblox hat (specific design)",
+      "ending": "Leo winks, his shadow mirrors him.",
+      "comment_prompt": "What’s your favorite Roblox item?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "digital wrench (blocky design)"
+      ],
+      "score": 67,
+      "tier": "B",
+      "breakdown": {
+        "hook": 12,
+        "stakes": 7,
+        "agency": 8,
+        "fear": 6,
+        "twist": 7,
+        "comments": 8,
+        "production": 5,
+        "market": 14
+      },
+      "weakness": "The core concept of a glitchy shadow monster feels a bit generic and lacks a strong emotional hook.",
+      "why_not_higher": "The execution relies heavily on a recognizable IP (Roblox), which could limit broader appeal and feels somewhat derivative.",
+      "fix": "Introduce a more personal connection for Leo – perhaps a lost item or a cherished memory – to elevate the stakes and emotional impact.",
+      "safety": "pass",
+      "market_evidence": "\"He could see everyone's true shadow\" 44M, a 3.6M hit triggered fresh copies; typical 1.5K-3K"
+    },
+    {
+      "id": "idea-8",
+      "title": "Shadow Swap Scramble",
+      "archetype": "comedy-flip",
+      "premise": "‘My shadow just did a robot dance!’",
+      "sketch": "Liam’s shadow starts doing chaotic, unpredictable Roblox moves. A shadowy figure tries to join in, but they’re too clumsy. Liam uses a series of silly actions to confuse the shadow. Release: The shadow ends up doing the same silly moves as Liam, creating a funny dance. Planted detail: The shadow mimics a specific, over-the-top Roblox character movement. Ending: ‘Best. Shadow. Ever!’ Comment prompt: ‘What’s your favorite Roblox character?’",
+      "planted_detail": "Specific Roblox character movement",
+      "ending": "Liam and his shadow laugh together.",
+      "comment_prompt": "What’s your favorite Roblox character?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "robot costume (blocky)"
+      ],
+      "score": 66,
+      "tier": "B",
+      "breakdown": {
+        "hook": 10,
+        "stakes": 8,
+        "agency": 8,
+        "fear": 7,
+        "twist": 7,
+        "comments": 8,
+        "production": 5,
+        "market": 13
+      },
+      "weakness": "The ‘comedy-flip’ element is promising, but the execution needs to be more consistently funny and visually engaging.",
+      "why_not_higher": "The animation style needs to be more expressive and the character designs more appealing to fully capture the comedic potential of the concept.",
+      "fix": "Focus on creating a more visually dynamic and humorous animation style – emphasize the exaggerated movements and expressions of the characters.",
+      "safety": "pass",
+      "market_evidence": "Horror-comedy: Tickle Monster 4.9M; typical ~5.5K"
+    },
+    {
+      "id": "idea-2",
+      "title": "Static Statue Rule",
+      "archetype": "deadly-rule",
+      "premise": "‘If I stare at the mirror too long…'",
+      "sketch": "Sam is practicing a Roblox dance in front of the mirror. He stares too long, and his reflection turns into a pixelated statue. A goofy shadow monster tries to pull him in. Sam realizes the rule is about concentration – he focuses and the statue melts. Release: Sam finishes his dance, confident. Planted detail: Sam's Roblox avatar is visible in the mirror. Ending: ‘Now THAT’S a good move!’ Comment prompt: ‘What’s your favorite dance move?’",
+      "planted_detail": "Sam’s Roblox avatar in the mirror",
+      "ending": "Sam strikes a triumphant pose.",
+      "comment_prompt": "What’s your favorite dance move?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "mirror (blocky style)"
+      ],
+      "score": 63,
+      "tier": "C",
+      "breakdown": {
+        "hook": 10,
+        "stakes": 6,
+        "agency": 7,
+        "fear": 7,
+        "twist": 6,
+        "comments": 7,
+        "production": 4,
+        "market": 16
+      },
+      "weakness": "The ‘MOVING is deadly’ rule is overly simplistic and doesn’t offer much room for creative problem-solving or suspense.",
+      "why_not_higher": "The concept is a bit too reliant on a common trope (the ‘forbidden’ action) and doesn’t have a unique twist or compelling character.",
+      "fix": "Expand on the rule’s origins and consequences – perhaps it’s tied to a specific event or character in Sam’s world.",
+      "safety": "pass",
+      "market_evidence": "\"MOVING is deadly\" 11M, \"MUSIC is deadly\" 9M in 30 days; typical 3K-33K"
+    },
+    {
+      "id": "idea-9",
+      "title": "Secret Rule Code",
+      "archetype": "deadly-rule",
+      "premise": "‘Touching this rug means I’m trapped!’",
+      "sketch": "Mia steps on a strange rug, and suddenly the room becomes dark and shadowy. A shadowy figure appears, bound by a strange rule. Mia realizes the rule involves a specific code sequence. She deciphers the code and breaks the rule, freeing the shadowy figure. Release: The room returns to normal. Planted detail: The rug has a repeating Roblox symbol on it. Ending: ‘Rule broken!’ Comment prompt: ‘What’s your favorite secret code?’",
+      "planted_detail": "Repeating Roblox symbol on rug",
+      "ending": "Mia smiles, feeling clever.",
+      "comment_prompt": "What’s your favorite secret code?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "strange rug (blocky)"
+      ],
+      "score": 54,
+      "tier": "C",
+      "breakdown": {
+        "hook": 6,
+        "stakes": 5,
+        "agency": 6,
+        "fear": 5,
+        "twist": 6,
+        "comments": 6,
+        "production": 4,
+        "market": 16
+      },
+      "weakness": "The ‘deadly-rule’ concept is a bit too restrictive and doesn’t offer much room for creative problem-solving or suspense.",
+      "why_not_higher": "The premise is too simple and doesn’t have enough depth or complexity to keep viewers engaged.",
+      "fix": "Expand on the rule’s origins and consequences – perhaps it’s tied to a specific event or character in Finn’s world.",
+      "safety": "pass",
+      "market_evidence": "\"MOVING is deadly\" 11M, \"MUSIC is deadly\" 9M in 30 days; typical 3K-33K"
+    },
+    {
+      "id": "idea-3",
+      "title": "Hidden Code Door",
+      "archetype": "whodunit",
+      "premise": "‘This door isn’t on the map!’",
+      "sketch": "Maya finds a hidden door in her room. A code puzzle appears (using Roblox symbols). She works with her brother to solve it. A shadowy figure tries to stop them. Maya uses her Roblox game knowledge to crack the code, unlocking a secret compartment. Release: The compartment contains a cool Roblox item. Planted detail: The Roblox symbols are identical to those in a specific game. Ending: ‘Let’s keep this our secret!’ Comment prompt: ‘What’s your favorite Roblox game?’",
+      "planted_detail": "Roblox game symbols",
+      "ending": "Maya and her brother share the secret item.",
+      "comment_prompt": "What’s your favorite Roblox game?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "code puzzle panel"
+      ],
+      "score": 53,
+      "tier": "C",
+      "breakdown": {
+        "hook": 8,
+        "stakes": 5,
+        "agency": 6,
+        "fear": 5,
+        "twist": 6,
+        "comments": 6,
+        "production": 4,
+        "market": 13
+      },
+      "weakness": "The ‘whodunit’ element feels underdeveloped and lacks a clear mystery to solve, making it feel like a generic treasure hunt.",
+      "why_not_higher": "The premise is too vague and doesn’t offer enough intrigue or suspense to keep viewers engaged.",
+      "fix": "Introduce a more compelling mystery – perhaps a hidden message or a series of clues – to drive the narrative forward.",
+      "safety": "pass",
+      "market_evidence": "\"Someone In My Class Is A Vampire\" 7.4M and 4.7M, but crowded (~30K typical)"
+    },
+    {
+      "id": "idea-4",
+      "title": "Echoing Footsteps",
+      "archetype": "haunted-everyday",
+      "premise": "‘I keep hearing my name…'",
+      "sketch": "Ben hears his name echoing in his room. A small, scared shadow monster follows him, mimicking his movements. He discovers the echo is caused by a loose floorboard. He fixes it, silencing the echo. Release: Ben realizes it was just a noise, not a ghost. Planted detail: The loose floorboard is noticeably out of place. Ending: ‘Just a creaky floor!’ Comment prompt: ‘What’s the spookiest sound you’ve ever heard?’",
+      "planted_detail": "Loose floorboard",
+      "ending": "Ben smiles, relieved.",
+      "comment_prompt": "What’s the spookiest sound you’ve ever heard?",
+      "cast": [
+        "hero-kid",
+        "little-sibling"
+      ],
+      "places": [
+        "bedroom"
+      ],
+      "new_assets_needed": [
+        "loose floorboard (blocky)"
+      ],
+      "score": 49,
+      "tier": "D",
+      "breakdown": {
+        "hook": 7,
+        "stakes": 6,
+        "agency": 7,
+        "fear": 6,
+        "twist": 6,
+        "comments": 7,
+        "production": 4,
+        "market": 6
+      },
+      "weakness": "The ‘haunted-everyday’ element is weak and relies on a very common trope (creaky floors), lacking a unique or memorable scare.",
+      "why_not_higher": "The premise is too predictable and doesn’t offer any surprises or suspenseful moments.",
+      "fix": "Amplify the sense of unease and mystery – perhaps introduce a more tangible or unsettling presence.",
+      "safety": "pass",
+      "market_evidence": "Weak: best results 9K-35K, typical 1K-10K, very crowded"
+    }
+  ],
+  "dropped": [
+    {
+      "id": "idea-11",
+      "title": "Pixelated Ghost Hunt",
+      "reason": "the critic didn't score it"
+    },
+    {
+      "id": "idea-12",
+      "title": "The Rule Repeater",
+      "reason": "the critic didn't score it"
+    },
+    {
+      "id": "idea-13",
+      "title": "Roblox Shadow Detective",
+      "reason": "the critic didn't score it"
+    },
+    {
+      "id": "idea-14",
+      "title": "Echoing Protector",
+      "reason": "the critic didn't score it"
+    }
+  ]
+}

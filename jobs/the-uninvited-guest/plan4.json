@@ -1,0 +1,613 @@
+{
+ "version": 4,
+ "seconds": 38.25,
+ "shot_starts": [
+  0,
+  1.46,
+  2.92,
+  5.04,
+  6.71,
+  8.13,
+  10.17,
+  11.92,
+  13.92,
+  14.83,
+  15.83,
+  17.21,
+  18.63,
+  20.88,
+  23.08,
+  24.5,
+  25.83,
+  26.75,
+  28,
+  29.33,
+  31.33,
+  33.17,
+  34,
+  34.83,
+  36.29
+ ],
+ "shot_seconds": [
+  1.46,
+  1.46,
+  2.13,
+  1.67,
+  1.42,
+  2.04,
+  1.75,
+  2,
+  0.92,
+  1,
+  1.38,
+  1.42,
+  2.25,
+  2.21,
+  1.42,
+  1.33,
+  0.92,
+  1.25,
+  1.33,
+  2,
+  1.83,
+  0.83,
+  0.83,
+  1.46,
+  1.96
+ ],
+ "captions": {
+  "style": "single-word",
+  "y": 0.4
+ },
+ "premise": null,
+ "intents": [
+  "power",
+  "show_thing",
+  "power",
+  "show_thing",
+  "weak_or_fall",
+  "eyes",
+  "reaction",
+  "show_thing",
+  "weak_or_fall",
+  "reaction",
+  "weak_or_fall",
+  "reaction",
+  "reaction",
+  "reaction",
+  "reaction",
+  "weak_or_fall",
+  "reaction",
+  "reaction",
+  "reaction",
+  "reaction",
+  "weak_or_fall",
+  "weak_or_fall",
+  "show_thing",
+  "reaction",
+  "reaction"
+ ],
+ "faces": [
+  {
+   "shot": 6,
+   "who": "occupant",
+   "face": "worried",
+   "from": "scared",
+   "at": 10.42
+  },
+  {
+   "shot": 19,
+   "who": "occupant",
+   "face": "worried",
+   "from": "scared",
+   "at": 29.71
+  }
+ ],
+ "labels": [
+  {
+   "kind": "counter",
+   "text": "THREE TIMES",
+   "start": 1.19,
+   "end": 2.19,
+   "color": "#FFFFFF"
+  }
+ ],
+ "effects": [
+  {
+   "name": "glow-pulse",
+   "shot": 1,
+   "start": 1.46,
+   "end": 2.92
+  },
+  {
+   "name": "impact-ring",
+   "shot": 4,
+   "start": 6.79,
+   "end": 7.26,
+   "who": "occupant"
+  },
+  {
+   "name": "red-vignette",
+   "shot": 4,
+   "start": 6.71,
+   "end": 8.13,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 5,
+   "start": 8.13,
+   "end": 10.17,
+   "strength": 0.28
+  },
+  {
+   "name": "impact-ring",
+   "shot": 8,
+   "start": 14,
+   "end": 14.47,
+   "who": "occupant"
+  },
+  {
+   "name": "impact-ring",
+   "shot": 10,
+   "start": 15.91,
+   "end": 16.38,
+   "who": "occupant"
+  },
+  {
+   "name": "red-vignette",
+   "shot": 10,
+   "start": 15.83,
+   "end": 17.21,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 11,
+   "start": 17.21,
+   "end": 18.63,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 12,
+   "start": 18.63,
+   "end": 20.88,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 13,
+   "start": 20.88,
+   "end": 23.08,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 14,
+   "start": 23.08,
+   "end": 24.5,
+   "strength": 0.28
+  },
+  {
+   "name": "impact-ring",
+   "shot": 15,
+   "start": 24.58,
+   "end": 25.05,
+   "who": "occupant"
+  },
+  {
+   "name": "red-vignette",
+   "shot": 15,
+   "start": 24.5,
+   "end": 25.83,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 16,
+   "start": 25.83,
+   "end": 26.75,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 17,
+   "start": 26.75,
+   "end": 28,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 18,
+   "start": 28,
+   "end": 29.33,
+   "strength": 0.28
+  },
+  {
+   "name": "white-flash",
+   "shot": 19,
+   "start": 29.64,
+   "end": 29.8
+  },
+  {
+   "name": "impact-ring",
+   "shot": 20,
+   "start": 31.41,
+   "end": 31.88,
+   "who": "occupant"
+  },
+  {
+   "name": "impact-ring",
+   "shot": 21,
+   "start": 33.25,
+   "end": 33.72,
+   "who": "occupant"
+  },
+  {
+   "name": "red-vignette",
+   "shot": 21,
+   "start": 33.17,
+   "end": 34,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 22,
+   "start": 34,
+   "end": 34.83,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 23,
+   "start": 34.83,
+   "end": 36.29,
+   "strength": 0.28
+  },
+  {
+   "name": "red-vignette",
+   "shot": 24,
+   "start": 36.29,
+   "end": 38.25,
+   "strength": 0.28
+  }
+ ],
+ "grade": [
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.75,
+    0.83,
+    1.02
+   ],
+   "sat": 0.64,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.78,
+    0.85,
+    1.05
+   ],
+   "sat": 0.67,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.78,
+    0.85,
+    1.05
+   ],
+   "sat": 0.67,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.78,
+    0.85,
+    1.05
+   ],
+   "sat": 0.67,
+   "lift": 0.02
+  },
+  {
+   "mult": [
+    0.78,
+    0.85,
+    1.05
+   ],
+   "sat": 0.67,
+   "lift": 0.02
+  }
+ ],
+ "fire": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "music": {
+  "duck": 0.355,
+  "points": [
+   {
+    "t": 0,
+    "level": 0.14
+   },
+   {
+    "t": 6.71,
+    "level": 0.14
+   },
+   {
+    "t": 29.33,
+    "level": 0.26
+   },
+   {
+    "t": 29.38,
+    "level": 0.05
+   },
+   {
+    "t": 29.68,
+    "level": 0.28
+   },
+   {
+    "t": 35.25,
+    "level": 0.22
+   },
+   {
+    "t": 38.25,
+    "level": 0.22
+   }
+  ]
+ },
+ "sfx": [
+  {
+   "name": "low-hit",
+   "start": 6.79,
+   "volume": 0.8,
+   "why": "impact"
+  },
+  {
+   "name": "low-hit",
+   "start": 14,
+   "volume": 0.8,
+   "why": "impact"
+  },
+  {
+   "name": "low-hit",
+   "start": 15.91,
+   "volume": 0.8,
+   "why": "impact"
+  },
+  {
+   "name": "low-hit",
+   "start": 24.58,
+   "volume": 0.8,
+   "why": "impact"
+  },
+  {
+   "name": "low-hit",
+   "start": 29.66,
+   "volume": 0.9,
+   "why": "the turn"
+  },
+  {
+   "name": "low-hit",
+   "start": 31.41,
+   "volume": 0.8,
+   "why": "impact"
+  },
+  {
+   "name": "low-hit",
+   "start": 33.25,
+   "volume": 0.8,
+   "why": "impact"
+  }
+ ],
+ "turn": {
+  "at": 29.68,
+  "shot": 19,
+  "pause": 0.35
+ },
+ "loop": null
+}

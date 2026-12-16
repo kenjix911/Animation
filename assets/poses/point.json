@@ -1,0 +1,2 @@
+{ "root": { "y": 0, "rx": 0 }, "torso": { "rx": 0 }, "head": { "rx": 8, "ry": -10, "rz": 0 },
+  "armL": { "rx": 0, "rz": 8 }, "armR": { "rx": -40, "rz": -70 }, "legL": { "rx": 0 }, "legR": { "rx": 0 }, "support": "floor" }

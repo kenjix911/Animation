@@ -1,0 +1,7 @@
+Roblox Starter Rigs v1.2 by SoftGB and Paribes (from "Roblox Starter Rigs v1.2.zip").
+Their terms: usable for personal and commercial purposes; redistributing or reselling the
+rigs, modified or not, is PROHIBITED. Keep these files out of any shared or public repo.
+
+Each .blend has one armature collection ("Starter Boy Rig", "Starter Girl Rig", ...),
+plus a "Shapes" collection of bone shapes. Checked 2026-11-28 with scripts disabled:
+no embedded text scripts; drivers use plain math expressions only.

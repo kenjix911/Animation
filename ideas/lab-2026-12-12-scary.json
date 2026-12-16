@@ -1,0 +1,64 @@
+{
+ "kind": "lab",
+ "made_at": 1797034210.286,
+ "settings": {
+  "category": "scary",
+  "tone": "spooky",
+  "creativity": 2,
+  "length": 60,
+  "seed": "",
+  "count": 1,
+  "engine": "site"
+ },
+ "model": "gemini-4-hydrogen",
+ "ideas": [
+  {
+   "title": "The Marching Statues of 1760",
+   "hook": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction—and nobody knows why.",
+   "beginning": "In a quiet 1760 mountain town, thirteen-year-old Clara notices all three stone knight statues in the plaza have turned overnight to point at the old town hall. Carrying a glowing lantern, she hides behind a stone wall in the thick midnight fog to catch the prankster.",
+   "middle": "As the clock strikes twelve, Clara gasps as the heavy stone knights grind to life on their own, marching across the cobblestones with stone swords and torches. Instead of chasing her, they surround the town hall cellar door and point urgently at thick gray smoke curling from beneath it.",
+   "end": "Clara sprints to wake the town watchman, who unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire. At sunrise, the statues stand frozen on their pedestals once more—only now, all three stone knights are pointing proudly at Clara.",
+   "characters": [
+    {
+     "name": "Clara",
+     "look": "13-year-old girl in a red wool cloak, brown boots, and braided dark hair"
+    },
+    {
+     "name": "Watchman Thomas",
+     "look": "Older town guard in a heavy blue coat, tricorne hat, and neat gray beard"
+    }
+   ],
+   "place": "A foggy cobblestone town square in a 1760 mountain village with three stone statues",
+   "more_places": [
+    "The stone steps and wooden cellar door of the old 1760 town hall",
+    "A narrow lantern-lit village street leading to the watchman's post"
+   ],
+   "key_moments": [
+    "In swirling blue midnight fog, three giant stone knight statues step off their pedestals with torches.",
+    "Clara peeks over a stone wall with her lantern as the statues surround the smoking cellar door.",
+    "At golden sunrise, the frozen statues all point their stone swords toward a smiling Clara in the square."
+   ],
+   "id": "the-marching-statues-of-1760",
+   "script": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction—and nobody knows why. In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall. Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern. As the clock strikes twelve, the cobblestones rumble. Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches. Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath. Clara sprints down the lantern-lit street to wake Watchman Thomas. In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire. At golden sunrise, the knights stand frozen again—now pointing their stone swords proudly at Clara.",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 8,
+    "entertainment": 6,
+    "originality": 6,
+    "clarity": 9,
+    "feasibility": 10,
+    "simplicity": 7
+   },
+   "total": 74,
+   "tier": "B",
+   "weakness": "The climax feels low-stakes since the statues just point at smoke from a single forgotten candle.",
+   "fix": "Have the statues bang on the door or shield the square from real flames until Clara leads the watchman back.",
+   "cant_build": [],
+   "made_at": 1797034341.014
+  }
+ ],
+ "dropped": [],
+ "note": "Written and scored by your Cadence Studio site: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

@@ -1,0 +1,87 @@
+{
+  "name": "scary",
+  "length_seconds": {
+    "loop": [
+      10,
+      30
+    ],
+    "story": [
+      60,
+      90
+    ]
+  },
+  "narration": {
+    "required": true,
+    "style": "third-person storyteller (names, he/she/they); now and then a character on screen says one short line in their own voice",
+    "voice": "config/channel.json narrator_voice",
+    "speed": 0.82
+  },
+  "captions": {
+    "mode": "word",
+    "case": "upper",
+    "font": "Inter ExtraBold",
+    "color": "#FFFFFF",
+    "outline": null,
+    "shadow": "#000000",
+    "position": "upper-center"
+  },
+  "lighting": "warm-interior",
+  "camera": {
+    "habits": [
+      "push-in",
+      "pov",
+      "overhead"
+    ],
+    "max_shot_seconds": 3.0,
+    "allow_hold_on_reveal": true
+  },
+  "effects_allowed": [
+    "vhs-glitch",
+    "camera-shake",
+    "zoom-punch",
+    "impact-burst",
+    "freeze-frame",
+    "speed-lines"
+  ],
+  "music_moods": [
+    "tense-drone",
+    "eerie-ambient"
+  ],
+  "story_shape": [
+    "normal moment with a loved one",
+    "wrong detail",
+    "closer look",
+    "reveal (scare)",
+    "comic beat",
+    "the kid's clever move (planted detail)",
+    "relief + a wink"
+  ],
+  "ending_types": [
+    "wink",
+    "twist",
+    "still-there"
+  ],
+  "archetypes": [
+    "impostor",
+    "secret-sight",
+    "deadly-rule",
+    "whodunit",
+    "protector",
+    "invisible-friend",
+    "comedy-flip",
+    "haunted-everyday"
+  ],
+  "rules": [
+    "Fear comes from contrast (dark figure, glowing eyes), not from a dark frame.",
+    "Glitch effects only on the reveal.",
+    "Spooky, not disturbing: fantasy threats only, no gore, no realistic dangers.",
+    "Tension then release: one comic beat after the first scare.",
+    "Someone the hero loves is at stake, and the kid wins.",
+    "Impostor stories: the real person is always safe and comes back."
+  ],
+  "comedy": {
+    "min_moments": 1,
+    "_comment": "Each comedic moment gets a comedic sound and a comedic effect on the same shot (owner, 2026-11-29)."
+  },
+  "character_lines": 4
+}

@@ -1,0 +1,46 @@
+{
+  "id": "little-sibling",
+  "archetype": "cheeky little brother who knows a secret",
+  "color": "#3DBE5B",
+  "item": "light-up-sneakers",
+  "item_color": "#FF3FD0",
+  "skin": "#C98E63",
+  "pants": "#5A3C8C",
+  "shoes": "#F4F4F4",
+  "hair": "#1E1410",
+  "scale": 0.8,
+  "face_style": "kid",
+  "kind": "kid",
+  "blender": {
+    "rig": "Starter_Boy_Rig",
+    "scale": 0.8,
+    "colors": {
+      "skin": "#C68642",
+      "shirt": "#3DBE5B",
+      "stripe": "#FFE14A",
+      "pants": "#5A3C8C",
+      "shoes": "#F7F7F7"
+    },
+    "hair": {
+      "style": "spiky",
+      "color": "#1E1410"
+    },
+    "accessory": null,
+    "accessory_color": null,
+    "glow_shoes": true,
+    "face_ink": null,
+    "faces": {
+      "neutral": "default-roblox-face",
+      "happy": "super-happy-joy",
+      "shocked": "zomg",
+      "worried": "concerned",
+      "scared": "classic-scared-noob",
+      "angry": "furious-george-face",
+      "smug": "smug",
+      "grin": "toothy-grin",
+      "sleepy": "tired-face",
+      "sleeping": "yawn",
+      "blink": "chill"
+    }
+  }
+}

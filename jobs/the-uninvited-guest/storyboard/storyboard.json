@@ -1,0 +1,403 @@
+{
+ "made_at": 1797364425.179723,
+ "story_sha256": "52f5449e29b8afa6f8aea45e6bc03c2ace23d857b877e8502323bab5d655f378",
+ "pass": true,
+ "errors": 0,
+ "warnings": 0,
+ "shots": [
+  {
+   "index": 0,
+   "beat": "b1",
+   "words": "I checked the deadbolt three",
+   "beat_words": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant hands-on-hips"
+   ],
+   "coverage": false,
+   "seconds": 1.46,
+   "still": "shot-00.png",
+   "issues": []
+  },
+  {
+   "index": 1,
+   "beat": "b1",
+   "words": "times before bed,",
+   "beat_words": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+   "shot": "detail",
+   "planned": "detail",
+   "location": "bedroom",
+   "who": [],
+   "coverage": true,
+   "seconds": 1.46,
+   "still": "shot-01.png",
+   "issues": []
+  },
+  {
+   "index": 2,
+   "beat": "b1",
+   "words": "but the hallway floorboards are creaking",
+   "beat_words": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant hands-on-hips"
+   ],
+   "coverage": false,
+   "seconds": 2.12,
+   "still": "shot-02.png",
+   "issues": []
+  },
+  {
+   "index": 3,
+   "beat": "b1",
+   "words": "under someone else's weight.",
+   "beat_words": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+   "shot": "detail",
+   "planned": "detail",
+   "location": "bedroom",
+   "who": [],
+   "coverage": false,
+   "seconds": 1.67,
+   "still": "shot-03.png",
+   "issues": []
+  },
+  {
+   "index": 4,
+   "beat": "b2",
+   "words": "It\u2019s rhythmic, slow,",
+   "beat_words": "<breath> It\u2019s rhythmic, slow, and definitely not the house settling.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.42,
+   "still": "shot-04.png",
+   "issues": []
+  },
+  {
+   "index": 5,
+   "beat": "b2",
+   "words": "and definitely not the house settling.",
+   "beat_words": "<breath> It\u2019s rhythmic, slow, and definitely not the house settling.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant hold-breath"
+   ],
+   "coverage": false,
+   "seconds": 2.04,
+   "still": "shot-05.png",
+   "issues": []
+  },
+  {
+   "index": 6,
+   "beat": "b3",
+   "words": "I\u2019m huddled under my duvet,",
+   "beat_words": "I\u2019m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.75,
+   "still": "shot-06.png",
+   "issues": []
+  },
+  {
+   "index": 7,
+   "beat": "b3",
+   "words": "listening to the precise click of my",
+   "beat_words": "I\u2019m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+   "shot": "detail",
+   "planned": "detail",
+   "location": "bedroom",
+   "who": [],
+   "coverage": false,
+   "seconds": 2.0,
+   "still": "shot-07.png",
+   "issues": []
+  },
+  {
+   "index": 8,
+   "beat": "b3",
+   "words": "bedroom door handle",
+   "beat_words": "I\u2019m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 0.92,
+   "still": "shot-08.png",
+   "issues": []
+  },
+  {
+   "index": 9,
+   "beat": "b3",
+   "words": "turning.",
+   "beat_words": "I\u2019m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant"
+   ],
+   "coverage": true,
+   "seconds": 1.0,
+   "still": "shot-09.png",
+   "issues": []
+  },
+  {
+   "index": 10,
+   "beat": "b4",
+   "words": "It shouldn't be possible\u2014I have",
+   "beat_words": "It shouldn't be possible\u2014I have the only key.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.38,
+   "still": "shot-10.png",
+   "issues": []
+  },
+  {
+   "index": 11,
+   "beat": "b4",
+   "words": "the only key.",
+   "beat_words": "It shouldn't be possible\u2014I have the only key.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.42,
+   "still": "shot-11.png",
+   "issues": []
+  },
+  {
+   "index": 12,
+   "beat": "b5",
+   "words": "A shadow stretches across the carpet,",
+   "beat_words": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 2.25,
+   "still": "shot-12.png",
+   "issues": []
+  },
+  {
+   "index": 13,
+   "beat": "b5",
+   "words": "casting a silhouette that looks far too",
+   "beat_words": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 2.21,
+   "still": "shot-13.png",
+   "issues": []
+  },
+  {
+   "index": 14,
+   "beat": "b5",
+   "words": "tall to be human.",
+   "beat_words": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.42,
+   "still": "shot-14.png",
+   "issues": []
+  },
+  {
+   "index": 15,
+   "beat": "b6",
+   "words": "The figure stops at the foot of",
+   "beat_words": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.33,
+   "still": "shot-15.png",
+   "issues": []
+  },
+  {
+   "index": 16,
+   "beat": "b6",
+   "words": "my bed,",
+   "beat_words": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant gasp"
+   ],
+   "coverage": true,
+   "seconds": 0.92,
+   "still": "shot-16.png",
+   "issues": []
+  },
+  {
+   "index": 17,
+   "beat": "b6",
+   "words": "humming a lullaby my",
+   "beat_words": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.25,
+   "still": "shot-17.png",
+   "issues": []
+  },
+  {
+   "index": 18,
+   "beat": "b6",
+   "words": "mother used to sing.",
+   "beat_words": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.33,
+   "still": "shot-18.png",
+   "issues": []
+  },
+  {
+   "index": 19,
+   "beat": "b7",
+   "words": "I slowly peek over the covers,",
+   "beat_words": "I slowly peek over the covers, but my room is empty.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 2.0,
+   "still": "shot-19.png",
+   "issues": []
+  },
+  {
+   "index": 20,
+   "beat": "b7",
+   "words": "but my room is empty.",
+   "beat_words": "I slowly peek over the covers, but my room is empty.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant"
+   ],
+   "coverage": false,
+   "seconds": 1.83,
+   "still": "shot-20.png",
+   "issues": []
+  },
+  {
+   "index": 21,
+   "beat": "b8",
+   "words": "Then, I feel the",
+   "beat_words": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 0.83,
+   "still": "shot-21.png",
+   "issues": []
+  },
+  {
+   "index": 22,
+   "beat": "b8",
+   "words": "mattress depress",
+   "beat_words": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "bedroom",
+   "who": [
+    "The Occupant"
+   ],
+   "coverage": true,
+   "seconds": 0.83,
+   "still": "shot-22.png",
+   "issues": []
+  },
+  {
+   "index": 23,
+   "beat": "b8",
+   "words": "behind me, as if someone",
+   "beat_words": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": false,
+   "seconds": 1.46,
+   "still": "shot-23.png",
+   "issues": []
+  },
+  {
+   "index": 24,
+   "beat": "b8",
+   "words": "just sat down.",
+   "beat_words": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "bedroom",
+   "who": [
+    "The Occupant look-around"
+   ],
+   "coverage": true,
+   "seconds": 1.96,
+   "still": "shot-24.png",
+   "issues": []
+  }
+ ]
+}

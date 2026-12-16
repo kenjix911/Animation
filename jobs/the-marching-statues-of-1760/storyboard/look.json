@@ -1,0 +1,13 @@
+{
+ "board_made_at": 1797044299.3037488,
+ "model": "gemma3:4b",
+ "host": "http://localhost:11434",
+ "started_at": 1797044302.788,
+ "done": true,
+ "checked": 0,
+ "total": 28,
+ "needs_work": 0,
+ "average": null,
+ "shots": [],
+ "error": "the picture checker needs gemma3:4b on http://localhost:11434: in the app, Settings → Local AI → Download."
+}

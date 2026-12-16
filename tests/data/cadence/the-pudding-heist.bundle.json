@@ -1,0 +1,54 @@
+{
+  "bundleVersion": "1.0",
+  "exportedAt": "2026-12-15T09:00:00.000Z",
+  "story": {
+    "id": "test-pudding-heist",
+    "title": "The Pudding Heist",
+    "genre": "funny",
+    "hook": "Grandma's prize pudding vanished ten minutes before the fair.",
+    "recommendedVoiceId": "warm-storyteller",
+    "scenes": [],
+    "captionIdeas": ["Never trust the cat."],
+    "hashtags": ["#funny"]
+  },
+  "narrationScript": "Grandma's prize pudding vanished ten minutes before the fair. Mia searched the kitchen, but the fridge was empty. <gasp> Out in the garden, a trail of crumbs led straight to the shed. Inside, Biscuit the dog sat licking the plate, looking very proud of himself.",
+  "productionPackage": {
+    "schemaVersion": "cadence.production.v1",
+    "productionId": "prod_test-pudding-heist_0001",
+    "sourceRevision": "rev_test_0001",
+    "title": "The Pudding Heist",
+    "genre": "funny",
+    "originalIdea": "missing dessert",
+    "storySummary": "A girl tracks her grandma's missing prize pudding to the family dog.",
+    "targetAudience": "Kids 8-12 and families.",
+    "intendedDurationSec": 20,
+    "characterRegistry": [
+      { "characterId": "char_mia", "name": "Mia", "narrativeRole": "Detective", "personality": "Curious, determined.", "appearance": "Ten-year-old girl with a yellow raincoat.", "clothing": "Yellow raincoat, blue jeans.", "hair": "Brown ponytail.", "ageCategory": "Child", "relationships": [{ "targetCharacterId": "char_biscuit", "relationship": "Pet owner", "dynamic": "Fond exasperation" }] },
+      { "characterId": "char_biscuit", "name": "Biscuit", "narrativeRole": "Culprit", "personality": "Greedy, pleased with himself.", "appearance": "A fluffy brown dog.", "clothing": "Red collar.", "ageCategory": "Adult dog" }
+    ],
+    "locationRegistry": [
+      { "locationId": "loc_kitchen", "locationName": "Grandma's Kitchen", "environmentCategory": "Domestic Interior", "timeOfDay": "Morning", "timePeriod": "Contemporary", "weather": "Sunny", "importantFurniture": ["Fridge", "Kitchen table"], "requiredPropIds": ["prop_fridge"] },
+      { "locationId": "loc_garden", "locationName": "The Back Garden", "environmentCategory": "Garden", "timeOfDay": "Morning", "timePeriod": "Contemporary", "weather": "Sunny", "importantLandmarks": ["Garden shed"] }
+    ],
+    "propRegistry": [
+      { "propId": "prop_pudding", "objectName": "Prize Pudding", "visualDescription": "A wobbly pink pudding on a plate.", "color": "Pink", "material": "Food", "relativeSize": "Small", "requiredInteractions": ["Licking the plate"], "initialLocationId": "loc_kitchen", "initialOwnerCharacterId": null, "stateChanges": [{ "beatId": "beat_4", "fromState": "Whole", "toState": "Eaten", "cause": "Biscuit ate it." }] },
+      { "propId": "prop_fridge", "objectName": "Fridge", "visualDescription": "A tall white fridge, door open, shelves empty.", "color": "White", "material": "Metal", "relativeSize": "Large", "requiredInteractions": ["Opening"], "initialLocationId": "loc_kitchen" },
+      { "propId": "prop_crumbs", "objectName": "Trail of Crumbs", "visualDescription": "Pink crumbs in a line across the grass.", "color": "Pink", "relativeSize": "Small", "initialLocationId": "loc_garden" }
+    ],
+    "narrativeBeats": [
+      { "beatId": "beat_1", "beatOrder": 1, "exactNarrationText": "Grandma's prize pudding vanished ten minutes before the fair.", "locationId": "loc_kitchen", "characterIds": ["char_mia"], "propIds": ["prop_pudding"], "whatHappens": "Mia finds the empty plate stand.", "audienceMustUnderstand": "The pudding is gone.", "requiredVisibleActions": ["Mia gasps at the empty stand."], "mandatoryVisualRequirements": ["Empty cake stand on the table."] },
+      { "beatId": "beat_2", "beatOrder": 2, "exactNarrationText": "Mia searched the kitchen, but the fridge was empty.", "locationId": "loc_kitchen", "characterIds": ["char_mia"], "propIds": ["prop_fridge"], "whatHappens": "Mia searches and opens the fridge.", "requiredVisibleActions": ["Mia searches the kitchen."], "mandatoryVisualRequirements": ["The empty fridge."] },
+      { "beatId": "beat_3", "beatOrder": 3, "exactNarrationText": "<gasp> Out in the garden, a trail of crumbs led straight to the shed.", "locationId": "loc_garden", "characterIds": ["char_mia"], "propIds": ["prop_crumbs"], "whatHappens": "Mia follows the crumbs.", "requiredVisibleActions": ["Mia walks along the trail."], "mandatoryVisualRequirements": ["A trail of crumbs on the grass."] },
+      { "beatId": "beat_4", "beatOrder": 4, "exactNarrationText": "Inside, Biscuit the dog sat licking the plate, looking very proud of himself.", "locationId": "loc_garden", "characterIds": ["char_mia", "char_biscuit"], "propIds": ["prop_pudding"], "whatHappens": "Biscuit licks the empty plate.", "requiredVisibleActions": ["Biscuit licks the plate."], "mandatoryVisualRequirements": ["Biscuit with the empty plate."] }
+    ],
+    "suggestedShots": [
+      { "shotId": "shot_1", "beatIds": ["beat_1"], "locationId": "loc_kitchen", "characterIds": ["char_mia"], "propIds": ["prop_pudding"], "suggestedFraming": "Wide", "suggestedCameraMovement": "Static" },
+      { "shotId": "shot_2", "beatIds": ["beat_4"], "locationId": "loc_garden", "characterIds": ["char_biscuit"], "suggestedFraming": "Close-up", "suggestedCameraMovement": "Push in" }
+    ],
+    "continuityRequirements": [
+      { "continuityId": "cont_1", "subjectId": "prop_pudding", "category": "prop_state", "beatId": "beat_4", "previousState": "Whole", "newState": "Eaten", "mustRemainTrueUntil": "beat_4" }
+    ],
+    "creativeDirection": { "visualTone": "Bright, sunny cartoon.", "emotionalTone": "Playful suspense.", "cameraLanguage": "Bouncy, curious.", "colorPalette": ["#FFD23F", "#F28CB0"] },
+    "completeNarration": { "fullText": "Grandma's prize pudding vanished ten minutes before the fair. Mia searched the kitchen, but the fridge was empty. <gasp> Out in the garden, a trail of crumbs led straight to the shed. Inside, Biscuit the dog sat licking the plate, looking very proud of himself.", "timingSource": "estimated", "segments": [] }
+  }
+}

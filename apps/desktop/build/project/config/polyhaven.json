@@ -1,0 +1,50 @@
+{
+  "_comment": "Photo textures and skies from Poly Haven (polyhaven.com): every asset there is CC0 (public domain, no credit required, any use). Downloaded once into cache/polyhaven by `npm run assets` (or the app's Setup), never shipped in the installer. Each folder gets a license.json. The keys are the material kinds src/blender/arch.py asks for. Tree photos too (owner approved 2026-12-03): plane-tree bark from Poly Haven, and single-leaf photos with cut-outs from ambientCG (ambientcg.com, also CC0) under \"leaves\". Natural ground too (owner approved 2026-12-03): grass, river pebbles, mud, forest floor, mossy rock, sand. Rooms too (owner approved 2026-12-03): floors (boards, parquet, flags, tiles), furniture woods, leather, cloth.",
+  "resolution": "2k",
+  "sky_resolution": "4k",
+  "textures": {
+    "brick": "red_brick_03",
+    "brownstone": "large_sandstone_blocks",
+    "stone": "stone_brick_wall_001",
+    "stucco": "beige_wall_001",
+    "concrete": "concrete_wall_003",
+    "roof": "clay_roof_tiles_02",
+    "slate": "roof_slates_03",
+    "cobbles": "cobblestone_floor_04",
+    "paving": "seaworn_stone_tiles",
+    "wood": "weathered_brown_planks",
+    "medieval": "medieval_blocks_03",
+    "plaster": "painted_plaster_wall",
+    "trim": "painted_plaster_wall",
+    "ashlar": "large_sandstone_blocks",
+    "asphalt": "asphalt_01",
+    "soil": "brown_mud_leaves_01",
+    "bark": "bark_platanus",
+    "grass": "leafy_grass",
+    "pebbles": "ganges_river_pebbles",
+    "mud": "brown_mud_02",
+    "forest": "forrest_ground_01",
+    "rock": "mossy_rock",
+    "sand": "sand_01",
+    "floorboards": "wood_floor_worn",
+    "parquet": "herringbone_parquet",
+    "flagstone": "stone_tiles_02",
+    "tiles": "floor_tiles_06",
+    "furniture": "wood_table_001",
+    "finewood": "fine_grained_wood",
+    "leather": "leather_red_02",
+    "cloth": "fabric_pattern_07"
+  },
+  "skies": {
+    "day": "kloofendal_48d_partly_cloudy_puresky",
+    "dawn": "kloppenheim_06_puresky",
+    "dusk": "belfast_sunset_puresky",
+    "night": "satara_night_no_lamps"
+  },
+  "leaves": {
+    "leaf1": "Leaf001",
+    "leaf2": "Leaf002",
+    "leaf3": "Leaf003"
+  },
+  "leaf_resolution": "1K-PNG"
+}

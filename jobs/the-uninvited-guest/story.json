@@ -1,0 +1,826 @@
+{
+  "id": "the-uninvited-guest",
+  "preset": "scary",
+  "format": "story",
+  "source": "local",
+  "audience": "16+",
+  "idea_id": null,
+  "archetype": null,
+  "title": "The Uninvited Guest",
+  "title_bar": null,
+  "hook": {
+    "line": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+    "first_shot_shows": "face"
+  },
+  "narrator": "narrator",
+  "characters": [
+    {
+      "id": "occupant",
+      "name": "The Occupant",
+      "kind": "person",
+      "look": {
+        "body": "woman",
+        "outfit": [
+          {
+            "item": "t-shirt",
+            "color": "#8B7355"
+          },
+          {
+            "item": "sash",
+            "color": "#8B7355"
+          }
+        ],
+        "face_style": "woman",
+        "hair": {
+          "style": "long",
+          "color": "#3B2F2F"
+        },
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "intruder",
+      "name": "The Intruder",
+      "kind": "creature",
+      "look": {
+        "body": "blocky",
+        "outfit": [
+          {
+            "item": "cape",
+            "color": "#0B0B0F",
+            "trim": "#0B0B0F"
+          }
+        ],
+        "face_style": "villain",
+        "hair": {
+          "style": "none"
+        },
+        "special": "none",
+        "skin": "#0B0B0F",
+        "top": "#0B0B0F",
+        "bottom": "#0B0B0F",
+        "shoes": "#0B0B0F",
+        "trim": "#0B0B0F",
+        "height": 1.3,
+        "beard": {
+          "style": "none"
+        }
+      },
+      "label": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "bedroom",
+      "name": "The Bedroom",
+      "base": "room",
+      "time": "night",
+      "mood": "gloomy",
+      "objects": [
+        {
+          "kind": "bed",
+          "zone": "center-back",
+          "color": "#1F2A44",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.8,
+                2.8
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#1F2A44",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.8,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#1F2A44",
+              "material": "fabric"
+            }
+          ],
+          "hero": true,
+          "count": 1
+        },
+        {
+          "kind": "door",
+          "zone": "back-wall",
+          "color": "#4A4A4A",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                0.5,
+                0.5,
+                7.5
+              ],
+              "at": [
+                0,
+                0,
+                3.75
+              ],
+              "color": "#4A4A4A",
+              "material": "wood"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                3.75
+              ],
+              "color": "#4A4A4A",
+              "material": "metal"
+            }
+          ],
+          "hero": true,
+          "count": 1
+        },
+        {
+          "kind": "custom",
+          "zone": "back-wall",
+          "id": "deadbolt",
+          "description": "Bedroom Door Deadbolt",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                0.9,
+                0.12,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                3.9
+              ],
+              "material": "metal",
+              "color": "#9AA0A6"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.3,
+                0.16,
+                0.16
+              ],
+              "at": [
+                0.2,
+                0.1,
+                3.9
+              ],
+              "material": "metal",
+              "slides": true,
+              "color": "#9AA0A6"
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.3,
+                0.14,
+                0.4
+              ],
+              "at": [
+                0.95,
+                0.05,
+                3.9
+              ],
+              "material": "metal",
+              "color": "#9AA0A6"
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.3,
+                0.12
+              ],
+              "at": [
+                -0.1,
+                0.24,
+                3.9
+              ],
+              "material": "metal",
+              "slides": true,
+              "color": "#9AA0A6"
+            }
+          ],
+          "count": 1
+        }
+      ],
+      "effects": [],
+      "features": []
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "narration": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "occupant": "hands-on-hips"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "detail",
+          "location": "bedroom",
+          "in_frame": [],
+          "focus": null,
+          "subject": "bed",
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "coverage": true,
+          "intent": "show_thing"
+        },
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "occupant": "hands-on-hips"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "but the"
+        },
+        {
+          "shot": "detail",
+          "location": "bedroom",
+          "in_frame": [],
+          "focus": null,
+          "subject": "deadbolt",
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "under someone",
+          "object_moves": {
+            "deadbolt": "bolt-lock"
+          },
+          "hand": "occupant"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "narration": "<breath> It’s rhythmic, slow, and definitely not the house settling.",
+      "shots": [
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "hold-breath"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "and definitely",
+          "intent": "eyes"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "narration": "I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "detail",
+          "location": "bedroom",
+          "in_frame": [],
+          "focus": null,
+          "subject": "door",
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "listening to",
+          "object_moves": {
+            "door": "handle-turn"
+          }
+        },
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "bedroom door"
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {},
+          "coverage": true,
+          "intent": "reaction",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "narration": "It shouldn't be possible—I have the only key.",
+      "shots": [
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "i have"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "narration": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "casting a"
+        },
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "tall to",
+          "shadow": {
+            "who": "intruder",
+            "move": "approach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "narration": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+      "shots": [
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "gasp"
+          },
+          "coverage": true,
+          "intent": "reaction",
+          "weight": 0.7
+        },
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "at the",
+          "shadow": {
+            "who": "intruder",
+            "move": "still"
+          }
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "humming a"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "narration": "I slowly peek over the covers, but my room is empty.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "worried"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "but my"
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "narration": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+      "shots": [
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "high-angle",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "subject": "bed",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {},
+          "coverage": true,
+          "intent": "show_thing",
+          "object_moves": {
+            "bed": "sink"
+          }
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "actions": {
+            "occupant": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "cue": "behind me"
+        },
+        {
+          "shot": "wide-player",
+          "location": "bedroom",
+          "in_frame": [
+            "occupant"
+          ],
+          "focus": "occupant",
+          "faces": {
+            "occupant": "scared"
+          },
+          "poses": {
+            "occupant": "sleep"
+          },
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true,
+          "actions": {
+            "occupant": "look-around"
+          }
+        }
+      ]
+    }
+  ],
+  "planted_detail": {
+    "description": "",
+    "setup_beat": "b1",
+    "payoff_beat": "b8"
+  },
+  "ending": {
+    "type": "wink",
+    "loop": "cut-to-black"
+  },
+  "comment_prompt": "The viewer must understand: The protagonist thinks they are safe. | changes: The security of theroom?",
+  "music_mood": "tense-drone",
+  "description_draft": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight. #shorts #scary #animation",
+  "tags": [
+    "scary",
+    "story",
+    "animation",
+    "shorts"
+  ]
+}

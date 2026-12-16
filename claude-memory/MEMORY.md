@@ -1,0 +1,6 @@
+- [Show live progress](feedback-show-live-progress.md) — every long app step needs a visual live view; fix outputs in code instead of regenerating; only makeable ideas
+- [Any setting](project-any-setting.md) — build ANY setting + costumes from the script (site scene plans, kit); history preset 13+; no world haze
+- [Director brain](project-director-brain.md) — think like a film crew, show what each line says, crowds everywhere, wild but on-story
+- [Test UI before installer](feedback-test-ui-before-installer.md) — click through the built renderer with a mocked api before shipping
+- [No blocking waits](feedback-no-blocking-waits.md) — run long jobs in the background, keep working; owner backgrounds blocking waits
+- [Installer download link](reference-installer-download-link.md) — LAN link from the Mac; its IP changes, look it up and curl before sending

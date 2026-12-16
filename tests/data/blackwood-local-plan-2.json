@@ -1,0 +1,823 @@
+{
+  "id": "the-whispering-library",
+  "preset": "scary",
+  "format": "loop",
+  "source": "local",
+  "idea_id": null,
+  "archetype": null,
+  "title": "The Whispering Library",
+  "title_bar": null,
+  "hook": {
+    "line": "If you ever find a blank book in Blackwood Library, never write your name in it.",
+    "first_shot_shows": "face"
+  },
+  "narrator": "narrator",
+  "characters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "kind": "person",
+      "look": {
+        "body": "boy",
+        "outfit": [
+          {
+            "item": "hoodie",
+            "color": "#ff0000"
+          },
+          {
+            "item": "shirt",
+            "color": "#ffffff"
+          },
+          {
+            "item": "jacket",
+            "color": "#000000"
+          },
+          {
+            "item": "shirt",
+            "color": "#000000"
+          }
+        ],
+        "face_style": "kid",
+        "hair": {
+          "style": "short",
+          "color": "#ffffff"
+        },
+        "beard": {
+          "style": "none",
+          "color": "#ffffff"
+        },
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "master-corvus",
+      "name": "Master Corvus",
+      "kind": "creature",
+      "look": {
+        "body": "man",
+        "outfit": [
+          {
+            "item": "robe",
+            "color": "#000000"
+          },
+          {
+            "item": "toga",
+            "color": "#000000"
+          }
+        ],
+        "face_style": "old",
+        "hair": {
+          "style": "none",
+          "color": "#D8D8DC"
+        },
+        "beard": {
+          "style": "none",
+          "color": "#000000"
+        },
+        "special": "ghost"
+      },
+      "label": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "blackwood-library",
+      "name": "Blackwood Library",
+      "base": "room",
+      "time": "night",
+      "mood": "eerie",
+      "objects": [
+        {
+          "kind": "bookshelf",
+          "zone": "aisles",
+          "material": "dark-wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#000000",
+              "material": "dark-wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "color": "#000000",
+              "material": "dark-wood"
+            }
+          ],
+          "count": 12
+        },
+        {
+          "kind": "open-book",
+          "zone": "center-back",
+          "label": "blank book",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                0.5,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#ffffff",
+              "material": "wood"
+            },
+            {
+              "shape": "box",
+              "size": [
+                1,
+                0.5,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#000000",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "lantern",
+          "zone": "back",
+          "material": "metal",
+          "size": 1.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                0.5,
+                1.5
+              ],
+              "at": [
+                0,
+                0,
+                0.75
+              ],
+              "color": "#ffff00",
+              "material": "metal"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "at": [
+                0,
+                0,
+                1.2
+              ],
+              "color": "#ffff00",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "torch",
+          "zone": "sides",
+          "material": "metal",
+          "size": 1.2,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.3,
+                0.3,
+                1.2
+              ],
+              "at": [
+                0,
+                0,
+                0.6
+              ],
+              "color": "#ff0000",
+              "material": "metal"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                1.2
+              ],
+              "color": "#ff0000",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "window",
+          "zone": "back-wall",
+          "material": "stone",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                2,
+                0.1
+              ],
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "color": "#000000",
+              "material": "stone"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "door",
+          "zone": "left-wall",
+          "material": "stone",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                2,
+                0.1
+              ],
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "color": "#000000",
+              "material": "stone"
+            }
+          ],
+          "count": 1,
+          "leads": "outside"
+        }
+      ],
+      "effects": [
+        "fire",
+        "smoke",
+        "embers"
+      ],
+      "extras": [
+        {
+          "who": "ghost",
+          "count": 1,
+          "activity": "watch",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "colors": [
+              "#000000",
+              "#000000",
+              "#000000",
+              "#000000"
+            ]
+          }
+        }
+      ],
+      "features": [],
+      "caption": "Blackwood Library",
+      "floor": {
+        "material": "stone"
+      },
+      "walls": {
+        "material": "stone"
+      },
+      "weather": "storm"
+    },
+    {
+      "id": "the-forest",
+      "name": "The Forest",
+      "base": "outdoor",
+      "time": "night",
+      "mood": "gloomy",
+      "objects": [
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                3,
+                3,
+                8
+              ],
+              "at": [
+                0,
+                0,
+                4
+              ],
+              "color": "#000000",
+              "material": "wood"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "at": [
+                0,
+                0,
+                4
+              ],
+              "color": "#000000",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "mountain",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cone",
+              "size": [
+                5,
+                5,
+                10
+              ],
+              "at": [
+                0,
+                0,
+                5
+              ],
+              "color": "#000000",
+              "material": "stone"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candle",
+          "zone": "sides",
+          "material": "metal",
+          "size": 0.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.3,
+                0.3,
+                0.5
+              ],
+              "at": [
+                0,
+                0,
+                0.25
+              ],
+              "color": "#ff0000",
+              "material": "metal"
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "at": [
+                0,
+                0,
+                0.75
+              ],
+              "color": "#ff0000",
+              "material": "glass"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "ladder",
+          "zone": "back",
+          "material": "wood",
+          "size": 2,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.2,
+                0.2,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#000000",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "sign",
+          "zone": "left-wall",
+          "label": "Blackwood Library",
+          "material": "stone",
+          "size": 2,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                2,
+                1,
+                0.1
+              ],
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "color": "#000000",
+              "material": "stone"
+            }
+          ],
+          "count": 1
+        }
+      ],
+      "effects": [
+        "fire",
+        "smoke",
+        "embers"
+      ],
+      "extras": [
+        {
+          "who": "ghost",
+          "count": 1,
+          "activity": "watch",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "colors": [
+              "#000000",
+              "#000000",
+              "#000000",
+              "#000000"
+            ]
+          }
+        }
+      ],
+      "features": [],
+      "weather": "storm"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "narration": "If you ever find a blank book in Blackwood Library, never write your name in it.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "detail",
+          "location": "blackwood-library",
+          "in_frame": [],
+          "focus": null,
+          "subject": "open-book",
+          "faces": {},
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "establishing",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "narration": "On a stormy night, twelve-year-old Pip sneaks through the oak doors.",
+      "shots": [
+        {
+          "shot": "tracking",
+          "location": "the-forest",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "walk-forward"
+          },
+          "direction": {
+            "pip": "toward"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "follow",
+          "location": "the-forest",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "run-away"
+          },
+          "direction": {
+            "pip": "away"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "wide-player",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "sneak-in"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "narration": "Holding his brass lantern high, he searches the endless shelves.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "pip": "lantern"
+          }
+        },
+        {
+          "shot": "push-in",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "pip": "lantern"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "raise"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "pip": "lantern"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "narration": "Then he hears a whisper behind him.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "scared"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-back"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "low-angle",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "scared"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-back"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "narration": "Master Corvus, the ancient ghost librarian, glides out from between the shelves.",
+      "shots": [
+        {
+          "shot": "reveal",
+          "location": "blackwood-library",
+          "in_frame": [
+            "pip",
+            "master-corvus"
+          ],
+          "focus": "pip",
+          "faces": {
+            "pip": "scared",
+            "master-corvus": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "pip": "look-around",
+            "master-corvus": "glide"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "blackwood-library",
+          "in_frame": [
+            "master-corvus"
+          ],
+          "focus": "master-corvus",
+          "faces": {
+            "master-corvus": "neutral"
+          },
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    }
+  ],
+  "planted_detail": {
+    "description": "",
+    "setup_beat": "b1",
+    "payoff_beat": "b5"
+  },
+  "ending": {
+    "type": "wink",
+    "loop": "cut-to-black"
+  },
+  "comment_prompt": "The library feels ancient, with glowing runes and floating shelves. The forest is dark and misty, as?",
+  "music_mood": "eerie-ambient",
+  "description_draft": "If you ever find a blank book in Blackwood Library, never write your name in it. #shorts #scary #animation",
+  "tags": [
+    "scary",
+    "story",
+    "animation",
+    "shorts"
+  ]
+}

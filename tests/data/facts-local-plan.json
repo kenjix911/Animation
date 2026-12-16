@@ -1,0 +1,1254 @@
+{
+ "id": "the-great-fire-of-london-baker-s-secret",
+ "preset": "facts",
+ "format": "explainer",
+ "source": "local",
+ "idea_id": null,
+ "archetype": null,
+ "title": "The Great Fire of London (Baker's Secret)",
+ "title_bar": null,
+ "hook": {
+  "line": "Imagine a baker… who accidentally started the biggest fire in history. It’s 1666, and twelve-year-old Thomas is a baker in Pudding Lane, London. He’s carefully making gingerbread for the King’s table.",
+  "first_shot_shows": "face"
+ },
+ "narrator": "narrator",
+ "characters": [
+  {
+   "id": "thomas",
+   "name": "Thomas",
+   "kind": "person",
+   "look": {
+    "body": "boy",
+    "outfit": [
+     {
+      "item": "apron",
+      "color": "#8B4513"
+     },
+     {
+      "item": "t-shirt",
+      "color": "#D2691E"
+     }
+    ],
+    "face_style": "kid",
+    "headwear": {
+     "item": "none",
+     "color": "#4C260A"
+    },
+    "special": "none"
+   },
+   "label": null
+  },
+  {
+   "id": "samuel",
+   "name": "Samuel",
+   "kind": "person",
+   "look": {
+    "body": "man",
+    "outfit": [
+     {
+      "item": "jacket",
+      "color": "#8B0000"
+     },
+     {
+      "item": "t-shirt",
+      "color": "#D2691E"
+     }
+    ],
+    "face_style": "man",
+    "headwear": {
+     "item": "none",
+     "color": "#4C0000"
+    },
+    "special": "none"
+   },
+   "label": null
+  },
+  {
+   "id": "king-guards",
+   "name": "King’s Guards",
+   "kind": "person",
+   "look": {
+    "body": "man",
+    "outfit": [
+     {
+      "item": "jacket",
+      "color": "#2F6DB5"
+     },
+     {
+      "item": "t-shirt",
+      "color": "#D2691E"
+     }
+    ],
+    "face_style": "man",
+    "headwear": {
+     "item": "none",
+     "color": "#1A3C64"
+    },
+    "special": "none"
+   },
+   "label": null
+  }
+ ],
+ "locations": [
+  {
+   "id": "pudding-lane",
+   "name": "Pudding Lane",
+   "base": "street",
+   "time": "day",
+   "mood": "warm",
+   "objects": [
+    {
+     "kind": "shopfront",
+     "zone": "center-back",
+     "label": "Thomas's Bakery",
+     "material": "wood",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        3,
+        1.5,
+        2.5
+       ],
+       "at": [
+        0,
+        0,
+        1.25
+       ],
+       "color": "#F4C263",
+       "material": "wood"
+      },
+      {
+       "shape": "box",
+       "size": [
+        2.5,
+        0.5,
+        0.5
+       ],
+       "at": [
+        0,
+        0,
+        0.75
+       ],
+       "color": "#B8860B",
+       "material": "tile"
+      },
+      {
+       "shape": "box",
+       "size": [
+        2,
+        0.5,
+        0.5
+       ],
+       "at": [
+        0,
+        0,
+        0.25
+       ],
+       "color": "#B8860B",
+       "material": "tile"
+      }
+     ],
+     "count": 1,
+     "burning": true
+    },
+    {
+     "kind": "window",
+     "zone": "back-wall",
+     "label": "Bakery Window",
+     "material": "wood",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        2,
+        1,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#B8860B",
+       "material": "wood"
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.5,
+        0.5,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#FFFFFF",
+       "material": "glass"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "lamp",
+     "zone": "left-wall",
+     "label": "Oil Lamp",
+     "material": "metal",
+     "size": 1.5,
+     "parts": [
+      {
+       "shape": "cylinder",
+       "size": [
+        0.5,
+        0.5,
+        1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#D2691E",
+       "material": "metal"
+      },
+      {
+       "shape": "sphere",
+       "size": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "at": [
+        0,
+        0,
+        0.8
+       ],
+       "color": "#FFD700",
+       "material": "glass"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "bookshelf",
+     "zone": "sides",
+     "label": "Bakery Supplies",
+     "material": "wood",
+     "size": 2,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        1.5,
+        0.8,
+        2.5
+       ],
+       "at": [
+        0,
+        0,
+        1.25
+       ],
+       "color": "#A0522D",
+       "material": "wood"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "table",
+     "zone": "back",
+     "label": "Worktable",
+     "material": "wood",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        2,
+        1,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#A0522D",
+       "material": "wood"
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.5,
+        0.5,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#FFFFFF",
+       "material": "tile"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "chair",
+     "zone": "left",
+     "label": "Workbench",
+     "material": "wood",
+     "size": 1.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        0.5,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#A0522D",
+       "material": "wood"
+      }
+     ],
+     "count": 1
+    }
+   ],
+   "era": "early-modern",
+   "effects": [
+    "fire",
+    "smoke",
+    "embers"
+   ],
+   "extras": [
+    {
+     "who": "crowds",
+     "count": 10,
+     "activity": "walk",
+     "zone": "background",
+     "look": {
+      "body": "man",
+      "outfit": [
+       {
+        "item": "shirt",
+        "color": "#8B4513"
+       },
+       {
+        "item": "t-shirt",
+        "color": "#D2691E"
+       }
+      ],
+      "headwear": {
+       "item": "cap",
+       "color": "#8B4513"
+      },
+      "colors": [
+       "#8B4513",
+       "#D2691E"
+      ]
+     }
+    },
+    {
+     "who": "Thomas",
+     "count": 1,
+     "activity": "work",
+     "zone": "background",
+     "look": {
+      "body": "boy",
+      "outfit": [
+       {
+        "item": "apron",
+        "color": "#8B4513"
+       },
+       {
+        "item": "t-shirt",
+        "color": "#D2691E"
+       }
+      ],
+      "headwear": {
+       "item": "none"
+      },
+      "colors": [
+       "#8B4513",
+       "#D2691E"
+      ]
+     }
+    }
+   ],
+   "features": []
+  },
+  {
+   "id": "london-streets",
+   "name": "London Streets",
+   "base": "street",
+   "time": "dusk",
+   "mood": "dramatic",
+   "objects": [
+    {
+     "kind": "building",
+     "zone": "background",
+     "label": "Timber-Framed Houses",
+     "material": "wood",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        4,
+        2,
+        2
+       ],
+       "at": [
+        0,
+        0,
+        1
+       ],
+       "color": "#A0522D",
+       "material": "wood"
+      },
+      {
+       "shape": "box",
+       "size": [
+        2,
+        0.5,
+        0.5
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#B8860B",
+       "material": "tile"
+      }
+     ],
+     "count": 1,
+     "burning": true
+    },
+    {
+     "kind": "fireplace",
+     "zone": "right-wall",
+     "label": "Fire",
+     "material": "stone",
+     "size": 2,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        1.5,
+        0.5,
+        0.5
+       ],
+       "at": [
+        0,
+        0,
+        0.25
+       ],
+       "color": "#FF4500",
+       "material": "stone"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "candle",
+     "zone": "left-wall",
+     "label": "Candle",
+     "material": "wood",
+     "size": 0.5,
+     "parts": [
+      {
+       "shape": "cylinder",
+       "size": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "at": [
+        0,
+        0,
+        0.15
+       ],
+       "color": "#FFD700",
+       "material": "wood"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "bush",
+     "zone": "background",
+     "label": "Bush",
+     "material": "grass",
+     "size": 1.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        1,
+        0.5,
+        0.5
+       ],
+       "at": [
+        0,
+        0,
+        0.25
+       ],
+       "color": "#228B22",
+       "material": "grass"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "ladder",
+     "zone": "right",
+     "label": "Ladder",
+     "material": "wood",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "cylinder",
+       "size": [
+        0.5,
+        0.5,
+        3
+       ],
+       "at": [
+        0,
+        0,
+        1.5
+       ],
+       "color": "#A0522D",
+       "material": "wood"
+      }
+     ],
+     "count": 1
+    }
+   ],
+   "era": "early-modern",
+   "effects": [
+    "fire",
+    "smoke",
+    "embers"
+   ],
+   "extras": [
+    {
+     "who": "crowds",
+     "count": 10,
+     "activity": "flee",
+     "zone": "background",
+     "look": {
+      "body": "man",
+      "outfit": [
+       {
+        "item": "shirt",
+        "color": "#8B4513"
+       },
+       {
+        "item": "t-shirt",
+        "color": "#D2691E"
+       }
+      ],
+      "headwear": {
+       "item": "cap",
+       "color": "#8B4513"
+      },
+      "colors": [
+       "#8B4513",
+       "#D2691E"
+      ]
+     }
+    },
+    {
+     "who": "Thomas",
+     "count": 1,
+     "activity": "flee",
+     "zone": "left",
+     "look": {
+      "body": "boy",
+      "outfit": [
+       {
+        "item": "apron",
+        "color": "#8B4513"
+       },
+       {
+        "item": "t-shirt",
+        "color": "#D2691E"
+       }
+      ],
+      "headwear": {
+       "item": "none"
+      },
+      "colors": [
+       "#8B4513",
+       "#D2691E"
+      ]
+     }
+    },
+    {
+     "who": "Samuel",
+     "count": 1,
+     "activity": "stand",
+     "zone": "right",
+     "look": {
+      "body": "man",
+      "outfit": [
+       {
+        "item": "jacket",
+        "color": "#8B0000"
+       },
+       {
+        "item": "t-shirt",
+        "color": "#D2691E"
+       }
+      ],
+      "headwear": {
+       "item": "none"
+      },
+      "colors": [
+       "#8B0000",
+       "#D2691E"
+      ]
+     }
+    }
+   ],
+   "features": []
+  },
+  {
+   "id": "king-hall",
+   "name": "King's Hall",
+   "base": "room",
+   "time": "dusk",
+   "mood": "dramatic",
+   "objects": [
+    {
+     "kind": "table",
+     "zone": "center-back",
+     "label": "King's Table",
+     "material": "wood",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        3,
+        1,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#A0522D",
+       "material": "wood"
+      },
+      {
+       "shape": "box",
+       "size": [
+        2,
+        0.5,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#FFFFFF",
+       "material": "tile"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "banner",
+     "zone": "back-wall",
+     "label": "Royal Banner",
+     "material": "fabric",
+     "size": 2.5,
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        2,
+        1,
+        0.1
+       ],
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "color": "#8B0000",
+       "material": "fabric"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "chandelier",
+     "zone": "ceiling",
+     "label": "Chandelier",
+     "material": "metal",
+     "size": 2,
+     "parts": [
+      {
+       "shape": "sphere",
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "at": [
+        0,
+        0,
+        1
+       ],
+       "color": "#8B0000",
+       "material": "metal"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "kind": "candle",
+     "zone": "left-wall",
+     "label": "Candle",
+     "material": "wood",
+     "size": 0.5,
+     "parts": [
+      {
+       "shape": "cylinder",
+       "size": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "at": [
+        0,
+        0,
+        0.15
+       ],
+       "color": "#FFD700",
+       "material": "wood"
+      }
+     ],
+     "count": 1
+    }
+   ],
+   "era": "early-modern",
+   "effects": [],
+   "extras": [
+    {
+     "who": "King's Guards",
+     "count": 5,
+     "activity": "stand",
+     "zone": "sides",
+     "look": {
+      "body": "man",
+      "outfit": [
+       {
+        "item": "jacket",
+        "color": "#8B0000"
+       },
+       {
+        "item": "t-shirt",
+        "color": "#D2691E"
+       }
+      ],
+      "headwear": {
+       "item": "none"
+      },
+      "colors": [
+       "#8B0000",
+       "#D2691E"
+      ]
+     }
+    }
+   ],
+   "features": []
+  }
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "narration": "Imagine a baker… who accidentally started the biggest fire in history. It’s 1666, and twelve-year-old Thomas is a baker in Pudding Lane, London. He’s carefully making gingerbread for the King’s table.",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "neutral"
+     },
+     "poses": {},
+     "actions": {
+      "thomas": "walk-across"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "neutral"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "wide-player",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "neutral"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "neutral"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "wide-player",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "neutral"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "neutral"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "narration": "He’s using a new oil lamp to heat his ovens – a risky move. <start_of_image> A sudden gust of wind carries a spark. It lands on a pile of dry straw!",
+   "shots": [
+    {
+     "shot": "push-in",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "shocked"
+     },
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null,
+     "holds": {}
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "pudding-lane",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "shocked"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "holds": {
+      "thomas": "bag"
+     },
+     "coverage": true
+    },
+    {
+     "shot": "establishing",
+     "location": "pudding-lane",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "aerial",
+     "location": "pudding-lane",
+     "in_frame": [],
+     "focus": null,
+     "faces": {},
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "narration": "Flames erupt, spreading quickly through the narrow, timber-framed streets. People panic, desperately trying to save their belongings. Smoke fills the air. <start_of_image> Thomas realizes the terrible mistake.",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas",
+      "samuel"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "scared",
+      "samuel": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "thomas": "run-away",
+      "samuel": "stand-guard"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "london-streets",
+     "in_frame": [
+      "samuel"
+     ],
+     "focus": "samuel",
+     "faces": {
+      "thomas": "scared",
+      "samuel": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "wide-player",
+     "location": "london-streets",
+     "in_frame": [
+      "samuel"
+     ],
+     "focus": "samuel",
+     "faces": {
+      "thomas": "scared",
+      "samuel": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "tracking",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas",
+      "samuel"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "scared",
+      "samuel": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "thomas": "run-away",
+      "samuel": "stand-guard"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "london-streets",
+     "in_frame": [
+      "samuel"
+     ],
+     "focus": "samuel",
+     "faces": {
+      "thomas": "scared",
+      "samuel": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "narration": "He grabs buckets of water, frantically trying to stop the fire’s advance. Guard Samuel, a stern man in a red uniform, witnesses the chaos. He understands the oil lamp is the source. Samuel swiftly confiscates the lamp.",
+   "shots": [
+    {
+     "shot": "close-up-reaction",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "thomas": "look-back"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "wide-player",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "two-shot",
+     "location": "london-streets",
+     "in_frame": [
+      "samuel",
+      "thomas"
+     ],
+     "focus": "samuel",
+     "faces": {
+      "samuel": "worried",
+      "thomas": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "samuel": "look-back",
+      "thomas": "look-back"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "wide-player",
+     "location": "london-streets",
+     "in_frame": [
+      "samuel",
+      "thomas"
+     ],
+     "focus": "samuel",
+     "faces": {
+      "samuel": "worried",
+      "thomas": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "two-shot",
+     "location": "london-streets",
+     "in_frame": [
+      "samuel",
+      "thomas"
+     ],
+     "focus": "samuel",
+     "faces": {
+      "samuel": "worried",
+      "thomas": "worried"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "narration": "The King’s guard orders it taken away, preventing the fire from growing even further!",
+   "shots": [
+    {
+     "shot": "wide-player",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas",
+      "samuel",
+      "king-guards"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "grin",
+      "samuel": "grin",
+      "king-guards": "grin"
+     },
+     "poses": {},
+     "actions": {
+      "thomas": "look-back",
+      "samuel": "look-back",
+      "king-guards": "look-back"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "two-shot",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas",
+      "samuel",
+      "king-guards"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "grin",
+      "samuel": "grin",
+      "king-guards": "grin"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    },
+    {
+     "shot": "wide-player",
+     "location": "london-streets",
+     "in_frame": [
+      "thomas",
+      "samuel",
+      "king-guards"
+     ],
+     "focus": "thomas",
+     "faces": {
+      "thomas": "grin",
+      "samuel": "grin",
+      "king-guards": "grin"
+     },
+     "poses": {},
+     "prop": null,
+     "on_screen_text": null,
+     "coverage": true
+    }
+   ]
+  }
+ ],
+ "planted_detail": {
+  "description": "",
+  "setup_beat": "b1",
+  "payoff_beat": "b5"
+ },
+ "ending": {
+  "type": "bonus-fact",
+  "loop": "cut-to-black"
+ },
+ "comment_prompt": "The Great Fire of London (Baker's Secret) is a children's film in the style of Roblox, with a blocky?",
+ "music_mood": "upbeat-pulse",
+ "description_draft": "Imagine a baker… who accidentally started the biggest fire in history. It’s 1666, and twelve-year-old Thomas is a baker in Pudding Lane, London. He’s carefully making gingerbread for the King’s table. #shorts #facts #animation",
+ "tags": [
+  "facts",
+  "story",
+  "animation",
+  "shorts"
+ ],
+ "facts": [
+  {
+   "claim": "It’s 1666, and twelve-year-old Thomas is a baker in Pudding Lane, London.",
+   "source_url": "https://en.wikipedia.org/w/index.php?search=The%20Great%20Fire%20of%20London"
+  }
+ ]
+}

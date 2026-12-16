@@ -1,0 +1,65 @@
+{
+ "_comment": "Things the director wanted on screen but the kit can't build yet (src/stages/01-direct.ts). The most common ones are what to add next.",
+ "wishes": [
+  {
+   "wanted": "Stone knight statues physically rotated to face the bakery instead of the fountain",
+   "beat": "b1",
+   "job": "the-marching-statues-of-1760",
+   "at": "2026-12-12T00:16:12.882Z"
+  },
+  {
+   "wanted": "Stone knight statues rotated with stone swords pointing directly toward Old Town Hall",
+   "beat": "b2",
+   "job": "the-marching-statues-of-1760",
+   "at": "2026-12-12T00:16:12.882Z"
+  },
+  {
+   "wanted": "Pebbles bouncing on wet cobblestones and ripples quivering in a rainwater puddle",
+   "beat": "b4",
+   "job": "the-marching-statues-of-1760",
+   "at": "2026-12-12T00:16:12.882Z"
+  },
+  {
+   "wanted": "Glowing orange embers crackling inside the stone knights' carved seams as they step off pedestals",
+   "beat": "b5",
+   "job": "the-marching-statues-of-1760",
+   "at": "2026-12-12T00:16:12.882Z"
+  },
+  {
+   "wanted": "Brass candle snuffer clamping down over the tipped tallow candle to extinguish it",
+   "beat": "b8",
+   "job": "the-marching-statues-of-1760",
+   "at": "2026-12-12T00:16:12.882Z"
+  },
+  {
+   "wanted": "Frozen stone knight statues on pedestals angled to point their stone swords toward Clara",
+   "beat": "b9",
+   "job": "the-marching-statues-of-1760",
+   "at": "2026-12-12T00:16:12.882Z"
+  },
+  {
+   "wanted": "Long brass-tipped lamplighter pole with a small pilot flame instead of a wooden torch, plus a horse-drawn hansom cab rattling past.",
+   "beat": "b1",
+   "job": "the-midnight-street-of-1882",
+   "at": "2026-12-12T06:38:23.905Z"
+  },
+  {
+   "wanted": "Swirling luminous cyan-blue fog hugging the cobblestones.",
+   "beat": "b2",
+   "job": "the-midnight-street-of-1882",
+   "at": "2026-12-12T06:38:23.905Z"
+  },
+  {
+   "wanted": "Twenty translucent pale-blue spirits fading into view directly out of the mist as the iron lamppost sparks alight.",
+   "beat": "b3",
+   "job": "the-midnight-street-of-1882",
+   "at": "2026-12-12T06:38:23.905Z"
+  },
+  {
+   "wanted": "The spirits dissolving upward into golden embers as the brass key drops and clinks right beside Toby's boots.",
+   "beat": "b5",
+   "job": "the-midnight-street-of-1882",
+   "at": "2026-12-12T06:38:23.905Z"
+  }
+ ]
+}

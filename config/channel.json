@@ -1,0 +1,97 @@
+{
+  "channel_name": "TBD",
+  "language": "en",
+  "made_for_kids": null,
+  "contains_synthetic_media": true,
+  "default_privacy": "private",
+  "schedule": {
+    "timezone": "America/Los_Angeles",
+    "slots": [
+      "15:30"
+    ],
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ]
+  },
+  "variety_window": 20,
+  "watermark": null,
+  "_comment": "made_for_kids must be set to true or false deliberately before the first upload.",
+  "writer": {
+    "model": "gemma3:4b",
+    "host": "http://localhost:11434",
+    "_comment": "Default only: each computer's app Settings choose the model (Mac: gemma3:4b fits 8 GB; Windows PC with an RTX 3060 Ti: qwen3:8b)."
+  },
+  "voice_api": {
+    "_comment": "The owner's Cadence Studio voice site (owner's choice 2026-11-29: the only voice engine). Key: the app's Settings → Voice (kept in the Keychain / Credential Manager), or CADENCE_API_KEY for the command line. A video can pick its own voice (story.json narrator_voice).",
+    "url": "https://cadencestudio911.ai.studio/api/v1/tts",
+    "default_voice": "shorts-viral-hook",
+    "voices": [
+      {
+        "id": "shorts-viral-hook",
+        "label": "Viral Storyteller (Puck): punchy and fast"
+      },
+      {
+        "id": "shorts-hype-commentary",
+        "label": "Hype Commentary (Fenrir): bold and driven"
+      },
+      {
+        "id": "shorts-pop-explainer",
+        "label": "Pop Explainer (Kore): bright and crisp"
+      },
+      {
+        "id": "shorts-story-gossip",
+        "label": "Fast Recap Host (Zephyr): lively and expressive"
+      },
+      {
+        "id": "shorts-apex-deep-hype",
+        "label": "Apex Deep Hype (Charon): resonant and punchy"
+      }
+    ]
+  },
+  "voice_engine": "cadence",
+  "local_voice": {
+    "_comment": "Kokoro-82M voices (Apache-2.0), offline on this computer. Ids: a = American, b = British; f/m = female/male.",
+    "default_voice": "am_michael",
+    "speed": 1.05,
+    "voices": [
+      {
+        "id": "am_michael",
+        "label": "Michael (American, warm storyteller)"
+      },
+      {
+        "id": "am_fenrir",
+        "label": "Fenrir (American, deep and dramatic)"
+      },
+      {
+        "id": "am_puck",
+        "label": "Puck (American, lively)"
+      },
+      {
+        "id": "af_heart",
+        "label": "Heart (American, bright)"
+      },
+      {
+        "id": "af_bella",
+        "label": "Bella (American, energetic)"
+      },
+      {
+        "id": "bm_george",
+        "label": "George (British, documentary)"
+      },
+      {
+        "id": "bm_fable",
+        "label": "Fable (British, classic narrator)"
+      },
+      {
+        "id": "bf_emma",
+        "label": "Emma (British, clear)"
+      }
+    ]
+  }
+}

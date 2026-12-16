@@ -1,0 +1,1227 @@
+{
+ "id": "the-midnight-street-of-1882",
+ "preset": "scary",
+ "format": "loop",
+ "source": "site",
+ "idea_id": null,
+ "archetype": null,
+ "title": "The Midnight Street of 1882",
+ "title_bar": null,
+ "hook": {
+  "line": "In 1882, a London lamplighter took one wrong turn and accidentally lit up a street of ghosts.",
+  "first_shot_shows": "face"
+ },
+ "narrator": "narrator",
+ "characters": [
+  {
+   "id": "toby",
+   "name": "Toby",
+   "kind": "person",
+   "look": {
+    "body": "boy",
+    "skin": "#f2c6a0",
+    "top": "#d6cbb8",
+    "bottom": "#4a3b2c",
+    "shoes": "#2e2017",
+    "trim": "#b58b38",
+    "outfit": [
+     {
+      "item": "shirt",
+      "color": "#d6cbb8"
+     },
+     {
+      "item": "jacket",
+      "color": "#6b4b34",
+      "trim": "#8c674a"
+     },
+     {
+      "item": "belt",
+      "color": "#38261a"
+     }
+    ],
+    "headwear": {
+     "item": "cap",
+     "color": "#35383d"
+    },
+    "hair": {
+     "style": "short",
+     "color": "#543723"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "none",
+    "face_style": "kid"
+   },
+   "label": null
+  },
+  {
+   "id": "vance",
+   "name": "Watchman Vance",
+   "kind": "person",
+   "look": {
+    "body": "man",
+    "skin": "#b8e5f5",
+    "top": "#6fa9c4",
+    "bottom": "#5388a3",
+    "shoes": "#3a657d",
+    "trim": "#d6f2fc",
+    "outfit": [
+     {
+      "item": "uniform",
+      "color": "#649cb8",
+      "trim": "#c9ecfa"
+     },
+     {
+      "item": "belt",
+      "color": "#45758f"
+     }
+    ],
+    "headwear": {
+     "item": "cap",
+     "color": "#5388a3"
+    },
+    "hair": {
+     "style": "short",
+     "color": "#9cd2e8"
+    },
+    "beard": {
+     "style": "mustache",
+     "color": "#a8dbf0"
+    },
+    "special": "ghost",
+    "face_style": "ghost"
+   },
+   "label": null
+  },
+  {
+   "id": "spirit-a",
+   "name": "Cloaked Spirit",
+   "kind": "person",
+   "look": {
+    "body": "woman",
+    "skin": "#c2eaf7",
+    "top": "#7eb8d1",
+    "bottom": "#669db5",
+    "shoes": "#508299",
+    "outfit": [
+     {
+      "item": "cloak",
+      "color": "#75afc9"
+     },
+     {
+      "item": "dress",
+      "color": "#8ac3db"
+     }
+    ],
+    "headwear": {
+     "item": "hood",
+     "color": "#75afc9"
+    },
+    "hair": {
+     "style": "long",
+     "color": "#b2e2f2"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "ghost",
+    "face_style": "ghost"
+   },
+   "label": null
+  },
+  {
+   "id": "spirit-b",
+   "name": "Tall Spirit",
+   "kind": "person",
+   "look": {
+    "body": "man",
+    "skin": "#bce6f5",
+    "top": "#669eb8",
+    "bottom": "#54879e",
+    "shoes": "#426d82",
+    "outfit": [
+     {
+      "item": "cloak",
+      "color": "#6095ad"
+     },
+     {
+      "item": "suit",
+      "color": "#DCE4EE"
+     }
+    ],
+    "headwear": {
+     "item": "top-hat",
+     "color": "#53859c"
+    },
+    "hair": {
+     "style": "short",
+     "color": "#a2d6eb"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "ghost",
+    "face_style": "ghost"
+   },
+   "label": null
+  },
+  {
+   "id": "spirit-c",
+   "name": "Shawl Spirit",
+   "kind": "person",
+   "look": {
+    "body": "woman",
+    "skin": "#c7edf7",
+    "top": "#85bed6",
+    "bottom": "#6ea5bd",
+    "shoes": "#58899e",
+    "outfit": [
+     {
+      "item": "robe",
+      "color": "#DCE4EE"
+     },
+     {
+      "item": "sash",
+      "color": "#a8def0"
+     }
+    ],
+    "headwear": {
+     "item": "veil",
+     "color": "#9cd3e8"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#b8e6f5"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "special": "ghost",
+    "face_style": "ghost"
+   },
+   "label": null
+  }
+ ],
+ "locations": [
+  {
+   "id": "aldgate-corner",
+   "name": "Aldgate Brick Corner",
+   "caption": "London, 1882",
+   "era": "industrial",
+   "base": "street",
+   "size": "large",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#45494f"
+   },
+   "features": [
+    "road"
+   ],
+   "time": "night",
+   "mood": "warm",
+   "weather": "rain",
+   "extras": [
+    {
+     "who": "Hurried Londoners",
+     "count": 6,
+     "activity": "walk",
+     "zone": "sides",
+     "look": {
+      "body": "man",
+      "outfit": [
+       {
+        "item": "suit",
+        "color": "#2b2e33"
+       }
+      ],
+      "headwear": {
+       "item": "top-hat",
+       "color": "#1c1d21"
+      },
+      "colors": [
+       "#2b2e33",
+       "#3e332c"
+      ]
+     }
+    },
+    {
+     "who": "Women in wool shawls",
+     "count": 4,
+     "activity": "walk",
+     "zone": "background",
+     "look": {
+      "body": "woman",
+      "outfit": [
+       {
+        "item": "dress",
+        "color": "#4a3338"
+       },
+       {
+        "item": "cloak"
+       }
+      ],
+      "headwear": {
+       "item": "none"
+      },
+      "colors": [
+       "#4a3338",
+       "#384047"
+      ]
+     }
+    }
+   ],
+   "objects": [
+    {
+     "id": "apothecary",
+     "kind": "shopfront",
+     "zone": "left-wall",
+     "label": "Apothecary",
+     "color": "#75332d",
+     "count": 1
+    },
+    {
+     "id": "bakery",
+     "kind": "shopfront",
+     "zone": "right-wall",
+     "label": "Aldgate Bakery",
+     "color": "#874a30",
+     "count": 1
+    },
+    {
+     "id": "corner-houses",
+     "kind": "townhouse",
+     "zone": "sides",
+     "count": 2
+    },
+    {
+     "id": "corner-lamp",
+     "kind": "lamp-post",
+     "zone": "left",
+     "hero": true,
+     "count": 1
+    },
+    {
+     "id": "street-lamps",
+     "kind": "lamp-post",
+     "zone": "right",
+     "count": 2
+    },
+    {
+     "id": "street-sign",
+     "kind": "sign",
+     "zone": "center-back",
+     "label": "Aldgate Corner",
+     "count": 1
+    },
+    {
+     "id": "alley-arch",
+     "kind": "arch",
+     "zone": "back-wall",
+     "hero": true,
+     "color": "#485259",
+     "count": 1
+    },
+    {
+     "id": "hansom-cab",
+     "kind": "cart",
+     "zone": "back",
+     "color": "#2e241f",
+     "count": 1
+    }
+   ],
+   "effects": []
+  },
+  {
+   "id": "midnight-street",
+   "name": "The Midnight Street",
+   "era": "industrial",
+   "base": "street",
+   "size": "large",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#2b3642"
+   },
+   "time": "night",
+   "mood": "cold",
+   "weather": "fog",
+   "objects": [
+    {
+     "id": "lane-houses",
+     "kind": "townhouse",
+     "zone": "sides",
+     "count": 4,
+     "color": "#382f30"
+    },
+    {
+     "id": "iron-lamp",
+     "kind": "lamp-post",
+     "zone": "left",
+     "hero": true,
+     "count": 1
+    },
+    {
+     "id": "dark-posts",
+     "kind": "lamp-post",
+     "zone": "right",
+     "count": 2
+    },
+    {
+     "id": "locked-gate",
+     "kind": "custom",
+     "zone": "back-wall",
+     "description": "Tall iron-barred gate chained shut",
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        0.5,
+        0.5,
+        7
+       ],
+       "at": [
+        -3.5,
+        0,
+        3.5
+       ],
+       "color": "#23272e",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.5,
+        0.5,
+        7
+       ],
+       "at": [
+        3.5,
+        0,
+        3.5
+       ],
+       "color": "#23272e",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        7.5,
+        0.4,
+        0.4
+       ],
+       "at": [
+        0,
+        0,
+        6.5
+       ],
+       "color": "#23272e",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        7.5,
+        0.4,
+        0.4
+       ],
+       "at": [
+        0,
+        0,
+        0.6
+       ],
+       "color": "#23272e",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        -2.2,
+        0,
+        3.5
+       ],
+       "color": "#2c313a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        -1.1,
+        0,
+        3.5
+       ],
+       "color": "#2c313a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        0,
+        0,
+        3.5
+       ],
+       "color": "#2c313a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        1.1,
+        0,
+        3.5
+       ],
+       "color": "#2c313a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        2.2,
+        0,
+        3.5
+       ],
+       "color": "#2c313a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.2,
+        0.45,
+        0.8
+       ],
+       "at": [
+        0,
+        0,
+        3.2
+       ],
+       "color": "#6e5a38",
+       "material": "metal"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "id": "gate-lantern",
+     "kind": "lantern",
+     "zone": "center-back",
+     "hero": true,
+     "count": 1
+    },
+    {
+     "id": "cobble-railings",
+     "kind": "railing",
+     "zone": "sides",
+     "count": 2,
+     "material": "metal"
+    },
+    {
+     "id": "alley-barrels",
+     "kind": "barrel",
+     "zone": "corners",
+     "count": 2
+    },
+    {
+     "id": "entry-arch",
+     "kind": "arch",
+     "zone": "left",
+     "color": "#455059",
+     "count": 1
+    }
+   ],
+   "effects": [],
+   "features": []
+  },
+  {
+   "id": "midnight-gold",
+   "name": "The Midnight Street in Golden Light",
+   "era": "industrial",
+   "base": "street",
+   "size": "large",
+   "ground": {
+    "material": "cobblestone",
+    "color": "#5e4e3b"
+   },
+   "time": "night",
+   "mood": "warm",
+   "weather": "clear",
+   "effects": [
+    "embers"
+   ],
+   "objects": [
+    {
+     "id": "lane-houses-gold",
+     "kind": "townhouse",
+     "zone": "sides",
+     "count": 4,
+     "color": "#5c4335"
+    },
+    {
+     "id": "iron-lamp-gold",
+     "kind": "lamp-post",
+     "zone": "left",
+     "count": 1
+    },
+    {
+     "id": "lit-posts-gold",
+     "kind": "lamp-post",
+     "zone": "right",
+     "count": 2
+    },
+    {
+     "id": "locked-gate-gold",
+     "kind": "custom",
+     "zone": "back-wall",
+     "description": "Tall iron-barred gate bathed in golden light",
+     "parts": [
+      {
+       "shape": "box",
+       "size": [
+        0.5,
+        0.5,
+        7
+       ],
+       "at": [
+        -3.5,
+        0,
+        3.5
+       ],
+       "color": "#38322a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.5,
+        0.5,
+        7
+       ],
+       "at": [
+        3.5,
+        0,
+        3.5
+       ],
+       "color": "#38322a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        7.5,
+        0.4,
+        0.4
+       ],
+       "at": [
+        0,
+        0,
+        6.5
+       ],
+       "color": "#38322a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        7.5,
+        0.4,
+        0.4
+       ],
+       "at": [
+        0,
+        0,
+        0.6
+       ],
+       "color": "#38322a",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        -2.2,
+        0,
+        3.5
+       ],
+       "color": "#453d33",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        -1.1,
+        0,
+        3.5
+       ],
+       "color": "#453d33",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        0,
+        0,
+        3.5
+       ],
+       "color": "#453d33",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        1.1,
+        0,
+        3.5
+       ],
+       "color": "#453d33",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.22,
+        0.22,
+        6.2
+       ],
+       "at": [
+        2.2,
+        0,
+        3.5
+       ],
+       "color": "#453d33",
+       "material": "metal"
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.2,
+        0.45,
+        0.8
+       ],
+       "at": [
+        0,
+        0,
+        3.2
+       ],
+       "color": "#b88e3d",
+       "material": "metal"
+      }
+     ],
+     "count": 1
+    },
+    {
+     "id": "gate-lantern-gold",
+     "kind": "lantern",
+     "zone": "center-back",
+     "hero": true,
+     "count": 1
+    },
+    {
+     "id": "railings-gold",
+     "kind": "railing",
+     "zone": "sides",
+     "count": 2,
+     "material": "metal"
+    },
+    {
+     "id": "entry-arch-gold",
+     "kind": "arch",
+     "zone": "left",
+     "color": "#615447",
+     "count": 1
+    },
+    {
+     "id": "brass-key",
+     "kind": "custom",
+     "zone": "center-back",
+     "hero": true,
+     "description": "Heavy antique brass key on cobblestones",
+     "parts": [
+      {
+       "shape": "cylinder",
+       "size": [
+        0.7,
+        0.7,
+        0.18
+       ],
+       "at": [
+        -0.6,
+        0,
+        0.12
+       ],
+       "color": "#e0ae3f",
+       "material": "gold"
+      },
+      {
+       "shape": "box",
+       "size": [
+        1.1,
+        0.2,
+        0.16
+       ],
+       "at": [
+        0.25,
+        0,
+        0.12
+       ],
+       "color": "#e0ae3f",
+       "material": "gold"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.18,
+        0.35,
+        0.16
+       ],
+       "at": [
+        0.55,
+        0.22,
+        0.12
+       ],
+       "color": "#cf982b",
+       "material": "gold"
+      },
+      {
+       "shape": "box",
+       "size": [
+        0.18,
+        0.28,
+        0.16
+       ],
+       "at": [
+        0.78,
+        0.18,
+        0.12
+       ],
+       "color": "#cf982b",
+       "material": "gold"
+      }
+     ],
+     "count": 1
+    }
+   ],
+   "features": []
+  }
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "narration": "In 1882, a London lamplighter took one wrong turn and accidentally lit up a street of ghosts.",
+   "shots": [
+    {
+     "shot": "establishing",
+     "location": "aldgate-corner",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "neutral"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "look-around"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "detail",
+     "location": "aldgate-corner",
+     "in_frame": [],
+     "focus": null,
+     "subject": "street-sign",
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "tracking",
+     "location": "aldgate-corner",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "walk-across"
+     },
+     "direction": {
+      "toby": "right"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "narration": "Toby follows swirling blue fog through a stone archway onto a silent cobblestone street.",
+   "shots": [
+    {
+     "shot": "follow",
+     "location": "midnight-street",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "walk-out"
+     },
+     "direction": {
+      "toby": "away"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "reveal",
+     "location": "midnight-street",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "shocked"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "look-around"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "narration": "He sparks an iron lamp, and translucent figures in old cloaks appear.",
+   "shots": [
+    {
+     "shot": "detail",
+     "location": "midnight-street",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "subject": "iron-lamp",
+     "faces": {
+      "toby": "neutral"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "raise"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": "ding",
+     "on_screen_text": null
+    },
+    {
+     "shot": "wide-player",
+     "location": "midnight-street",
+     "in_frame": [
+      "toby",
+      "spirit-a",
+      "spirit-b",
+      "spirit-c"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "shocked",
+      "spirit-a": "neutral",
+      "spirit-b": "neutral",
+      "spirit-c": "neutral"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "flinch",
+      "spirit-a": "glide",
+      "spirit-b": "glide",
+      "spirit-c": "glide"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "close-up-reaction",
+     "location": "midnight-street",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "scared"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "look-back"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "narration": "Watchman Vance marches up, pointing at one dark lantern by a locked gate. Toby lights it.",
+   "shots": [
+    {
+     "shot": "low-angle",
+     "location": "midnight-street",
+     "in_frame": [
+      "vance",
+      "spirit-a",
+      "spirit-b"
+     ],
+     "focus": "vance",
+     "faces": {
+      "vance": "neutral",
+      "spirit-a": "neutral",
+      "spirit-b": "neutral"
+     },
+     "poses": {},
+     "actions": {
+      "spirit-a": "look-around",
+      "spirit-b": "look-around"
+     },
+     "holds": {
+      "vance": "lantern"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "over-shoulder",
+     "location": "midnight-street",
+     "in_frame": [
+      "vance",
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "vance": "neutral",
+      "toby": "worried"
+     },
+     "poses": {},
+     "actions": {
+      "vance": "point",
+      "toby": "nod"
+     },
+     "holds": {
+      "vance": "lantern",
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "detail",
+     "location": "midnight-street",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "subject": "gate-lantern",
+     "faces": {
+      "toby": "neutral"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "raise"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "narration": "Golden light floods the lane, the spirits dissolve into embers, and a brass key drops by his boots.",
+   "shots": [
+    {
+     "shot": "aerial",
+     "location": "midnight-gold",
+     "in_frame": [
+      "toby",
+      "vance",
+      "spirit-a",
+      "spirit-b"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "happy",
+      "vance": "happy",
+      "spirit-a": "happy",
+      "spirit-b": "happy"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "look-around",
+      "vance": "bow",
+      "spirit-a": "wave",
+      "spirit-b": "wave"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    },
+    {
+     "shot": "push-in",
+     "location": "midnight-gold",
+     "in_frame": [
+      "toby"
+     ],
+     "focus": "toby",
+     "faces": {
+      "toby": "shocked"
+     },
+     "poses": {},
+     "actions": {
+      "toby": "look-around"
+     },
+     "holds": {
+      "toby": "torch"
+     },
+     "prop": null,
+     "effect": null,
+     "sfx": "ding",
+     "on_screen_text": null
+    },
+    {
+     "shot": "detail",
+     "location": "midnight-gold",
+     "in_frame": [],
+     "focus": null,
+     "subject": "brass-key",
+     "faces": {},
+     "poses": {},
+     "actions": {},
+     "prop": null,
+     "effect": null,
+     "sfx": null,
+     "on_screen_text": null
+    }
+   ]
+  }
+ ],
+ "planted_detail": {
+  "description": "",
+  "setup_beat": "b1",
+  "payoff_beat": "b5"
+ },
+ "ending": {
+  "type": "wink",
+  "loop": "cut-to-black"
+ },
+ "comment_prompt": "Where do you think that antique brass key leads?",
+ "music_mood": "eerie-ambient",
+ "description_draft": "In 1882, a London lamplighter took one wrong turn and accidentally lit up a street of ghosts. #shorts #scary #animation",
+ "tags": [
+  "scary",
+  "story",
+  "animation",
+  "shorts"
+ ],
+ "narrator_voice": "shorts-viral-hook"
+}

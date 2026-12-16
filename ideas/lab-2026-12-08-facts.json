@@ -1,0 +1,57 @@
+{
+ "kind": "lab",
+ "made_at": 1796733174.428,
+ "settings": {
+  "category": "facts",
+  "tone": "",
+  "creativity": 2,
+  "length": 45,
+  "seed": "",
+  "count": 1,
+  "engine": "local"
+ },
+ "model": "gemma3:4b",
+ "ideas": [
+  {
+   "title": "The Great Fire of London (Baker’s Secret)",
+   "based_on": "The Great Fire of London, 1666",
+   "hook": "Imagine a fire that changed London forever.",
+   "beginning": "In September 1666, Thomas Farriner, a baker, left his oven burning overnight. The fire started in his bakery on Pudding Lane, near the Tower of London.",
+   "middle": "Flames quickly spread because the houses were made of wood and packed close together. A pie oven caught fire and spread to nearby houses.",
+   "end": "The Great Fire of London raged for days, destroying thousands of homes and changing the city forever. New buildings were made of brick and stone, making London safer for future generations.",
+   "characters": [
+    {
+     "name": "Thomas",
+     "look": ""
+    }
+   ],
+   "place": "A narrow, cobbled street in Pudding Lane, London, 1666. Timber-framed houses line the lane",
+   "more_places": [
+    "The King’s Palace (briefly visible in the background)",
+    "A small, smoky alleyway choked with fleeing townsfolk"
+   ],
+   "key_moments": [],
+   "id": "the-great-fire-of-london-baker-s-secret",
+   "script": "Imagine a fire that changed London forever. In September 1666, Thomas Farriner, a baker, left his oven burning overnight. The fire started in his bakery on Pudding Lane, near the Tower of London. Flames quickly spread because the houses were made of wood and packed close together. A pie oven caught fire and spread to nearby houses. The Great Fire of London raged for days, destroying thousands of homes and changing the city forever. New buildings were made of brick and stone, making London safer for future generations.",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 8,
+    "entertainment": 7,
+    "originality": 5,
+    "clarity": 8,
+    "feasibility": 9,
+    "simplicity": 4
+   },
+   "total": 69,
+   "tier": "B",
+   "weakness": "The ‘accidental’ element feels a little too convenient. It needs a stronger sense of escalating chaos. Fix: Introduce a ",
+   "fix": "Add a moment where a small, contained fire quickly spirals out of control due to a chain reaction – emphasizing the *unr",
+   "cant_build": [],
+   "edited": true
+  }
+ ],
+ "dropped": [],
+ "note": "Written and scored on this computer by a local model: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

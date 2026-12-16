@@ -1,0 +1,64 @@
+{
+ "kind": "lab",
+ "made_at": 1796731098.946,
+ "settings": {
+  "category": "funny",
+  "tone": "",
+  "creativity": 2,
+  "length": 45,
+  "seed": "",
+  "count": 1,
+  "engine": "local"
+ },
+ "model": "gemma3:4b",
+ "ideas": [
+  {
+   "title": "The Royal Pudding Panic",
+   "hook": "Did you know that in 1666, the King of England nearly lost his mind... over a pudding?",
+   "beginning": "Barnaby Buttons, a nervous young courtier (11, wearing a slightly-too-big velvet coat and a powdered wig), was tasked with delivering the King’s favorite strawberry pudding to a visiting dignitary. But a mischievous sprite named Pip, hidden amongst the palace chandeliers, decided to add a *lot* of nutmeg.",
+   "middle": "The King, a portly fellow named Reginald (12, sporting a magnificent red beard and a jeweled crown), took one bite and let out a HUGE sneeze – sending the entire pudding flying across the grand hall, splattering dignitaries and knocking over a meticulously crafted model of a miniature Roman chariot.",
+   "end": "Pip, covered in nutmeg and strawberry, simply giggled, revealing that the whole mess was a carefully orchestrated prank to prove that even the most important people can be delightfully silly.",
+   "characters": [
+    {
+     "name": "Barnaby Buttons",
+     "look": "Nervous, 11, velvet coat, powdered wig"
+    },
+    {
+     "name": "Reginald",
+     "look": "Portly, 12, red beard, jeweled crown"
+    },
+    {
+     "name": "Pip",
+     "look": "Sprite, tiny, mischievous"
+    }
+   ],
+   "place": "A grand hall in the Palace of Whitehall, 1666 London",
+   "more_places": [],
+   "key_moments": [
+    "A cascade of strawberry pudding erupts across the hall, coating startled dignitaries in red.",
+    "Reginald the King unleashes a massive sneeze, sending the pudding flying.",
+    "Pip, the sprite, bursts into a fit of joyous giggles amidst the chaos."
+   ],
+   "id": "the-royal-pudding-panic",
+   "script": "Did you know that in 1666, the King of England nearly lost his mind… over a pudding? Barnaby Buttons, a nervous young courtier, was tasked with delivering the King’s favorite strawberry pudding. But Pip, a mischievous sprite, added a lot of nutmeg! 11-year-old Barnaby, in a velvet coat and wig, nervously carried the pudding. Suddenly, King Reginald, a portly fellow with a magnificent red beard, took a bite. He let out a HUGE sneeze! The pudding exploded across the grand hall in the Palace of Whitehall. Dignitaries were covered in red! A miniature Roman chariot model tumbled down. Pip, covered in nutmeg and strawberry, simply giggled. It was all a prank! The silly sprite proved that even the most important people can be delightfully silly.",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 8,
+    "visual": 8,
+    "entertainment": 8,
+    "originality": 7,
+    "clarity": 9,
+    "feasibility": 9,
+    "simplicity": 7
+   },
+   "total": 80,
+   "tier": "A",
+   "weakness": "Could benefit from a slightly more dynamic visual of the pudding explosion – needs a bigger ‘wow’ moment.",
+   "fix": "Add a slow-motion shot of the pudding cascading, emphasizing the chaos and visual impact.",
+   "cant_build": []
+  }
+ ],
+ "dropped": [],
+ "note": "Written and scored on this computer by a local model: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

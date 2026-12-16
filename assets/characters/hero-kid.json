@@ -1,0 +1,46 @@
+{
+  "id": "hero-kid",
+  "archetype": "curious older sibling, the hero",
+  "color": "#2F7DE1",
+  "item": "headphones",
+  "item_color": "#FF8A1F",
+  "skin": "#E8B48A",
+  "pants": "#2B3245",
+  "shoes": "#F4F4F4",
+  "hair": "#3A2418",
+  "scale": 1.0,
+  "face_style": "kid",
+  "kind": "kid",
+  "blender": {
+    "rig": "Starter_2.0_Rig",
+    "scale": 1.0,
+    "colors": {
+      "skin": "#F1C27D",
+      "shirt": "#2F7DE1",
+      "stripe": "#FFFFFF",
+      "pants": "#2B3245",
+      "shoes": "#F4F4F4"
+    },
+    "hair": {
+      "style": "swoop",
+      "color": "#3A2418"
+    },
+    "accessory": "headphones",
+    "accessory_color": "#FF8A1F",
+    "glow_shoes": false,
+    "face_ink": null,
+    "faces": {
+      "neutral": "default-roblox-face",
+      "happy": "joyful-smile",
+      "shocked": "zomg",
+      "worried": "concerned",
+      "scared": "classic-scared-noob",
+      "angry": "furious-george-face",
+      "smug": "smug",
+      "grin": "toothy-grin",
+      "sleepy": "tired-face",
+      "sleeping": "yawn",
+      "blink": "chill"
+    }
+  }
+}

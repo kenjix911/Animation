@@ -1,0 +1,138 @@
+{
+ "_comment": "What the director imagined for each beat and what the critic said (01-direct): shown in the app's Director view.",
+ "made_at": "2026-12-12T00:16:12.880Z",
+ "source": "site",
+ "vision": "A tactile, storybook mystery in chunky blocky 3D animation framed for vertical 9:16. Thick alpine fog, cool slate-blue midnight shadows, and warm amber lantern light turn a quiet 1760 mountain village into a living puzzle. Every shot uses bold vertical height—towering stone knights looming above a tiny red-cloaked heroine—cutting cleanly on the narration from bustling morning confusion to breathless midnight suspense and a glowing golden-hour payoff.",
+ "era": "1760 colonial-alpine mountain village, cobblestone streets, timber-framed buildings, brass lanterns, and hand-carved stone",
+ "beats": [
+  {
+   "id": "b1",
+   "we_see": "Morning mist drifts across the cobblestone square. Towering above the village, three giant mossy stone knight statues stand frozen on their pedestals, all turned sharply to face the village bakery instead of the fountain. Below them, blocky townsfolk stop mid-stride, pointing upward and scratching their heads in bewilderment.",
+   "camera": "Striking low-angle wide crane shot sweeping vertically up from the puzzled crowd to frame all three redirected knights against the misty mountain peaks.",
+   "people": "A baker holding a tray of loaves, two merchants beside a wooden cart, and a mother with a basket, all frozen in confused conversation.",
+   "atmosphere": "Cool foggy morning blue with soft pale sunlight breaking over distant pine ridges.",
+   "why": "Hooks the viewer in the first second with towering scale and an instant visual mystery."
+  },
+  {
+   "id": "b2",
+   "we_see": "In the bustling afternoon square, Clara pauses beside a market cart and looks up. Her eyes widen as she notices the three stone knights have shifted again—now every stone sword and outstretched gauntlet points straight at the dark wooden Old Town Hall across the plaza.",
+   "camera": "Medium over-the-shoulder shot from behind Clara's red-cloaked shoulder, drawing a clear sightline past hurrying townsfolk straight to the pointing knights and Town Hall.",
+   "people": "Villagers weaving past with firewood, cloth bolts, and wooden buckets, oblivious while Clara stays locked on the statues.",
+   "atmosphere": "Crisp 1760 mountain daylight with lingering wisps of valley haze.",
+   "why": "Establishes Clara's sharp observation and connects the knights visually to the Old Town Hall."
+  },
+  {
+   "id": "b3",
+   "we_see": "Swirling midnight fog swallows the empty square. Behind a low mossy stone wall, Clara pulls her bright red cloak tight around her chin, crouching low and peeking over the cold stones while cradling a glowing brass lantern that casts warm amber light across her determined face.",
+   "camera": "Tight close-up tucked behind the stone wall, keeping Clara's glowing red cloak and watchful eyes sharp against blurred misty pedestals behind her.",
+   "people": "Clara alone on vigil in the sleeping square.",
+   "atmosphere": "Deep indigo midnight, thick curling fog, and a single warm pool of lantern light.",
+   "why": "Builds quiet suspense and emphasizes Clara's bravery in the cold dark."
+  },
+  {
+   "id": "b4",
+   "we_see": "High on the Town Hall tower, the golden clock hands click onto twelve. Immediately down in the square, tiny pebbles bounce off the wet cobblestones, dust puffs from cracks around the statue pedestals, and ripples quiver across a rainwater puddle.",
+   "camera": "Rapid vertical tilt-down from the glowing clocktower face straight to a ground-level macro close-up of trembling cobblestones.",
+   "people": "No people visible; the village architecture itself seems to shake awake.",
+   "atmosphere": "Tense midnight silence broken by dust clouds and vibrating puddle reflections.",
+   "why": "Turns an unseen rumble into unmistakable physical action on screen."
+  },
+  {
+   "id": "b5",
+   "we_see": "Clara gasps, clutching her lantern as golden-orange embers crackle inside the statues' stone joints. With grinding stone dust, the three colossal knights step heavily off their pedestals, hoisting stone swords and stone torches that burst with warm flickering flames as they march in unison across the fog.",
+   "camera": "Dramatic low-angle shot past Clara's shadowed silhouette in the foreground, tilting slightly to amplify the immense height of the marching stone giants.",
+   "people": "Clara crouching in shock as the three towering stone knights come alive.",
+   "atmosphere": "Swirling fog lit from within by blazing orange torchlight and glowing stone seams.",
+   "why": "Delivers the central magical spectacle with maximum vertical scale."
+  },
+  {
+   "id": "b6",
+   "we_see": "Clara peeks from behind an oak barrel, braced to run, but the knights stride right past her. They form a tight semicircle around the Old Town Hall's slanted cellar doors, kneeling and pointing their stone blades downward as thick gray smoke curls steadily from beneath the wooden crack.",
+   "camera": "Elevated three-quarter wide shot looking down over the square to reveal the knights' protective formation and the curling gray smoke trail.",
+   "people": "Clara watching in amazed relief as the three stone knights point earnestly at the smoky cellar door.",
+   "atmosphere": "Eerie gray smoke mixing with midnight fog and warm orange torchlight.",
+   "why": "Flips the suspense into revelation—the knights are guardians, not monsters."
+  },
+  {
+   "id": "b7",
+   "we_see": "Clara bolts down the winding cobblestone lane, her red cloak streaming behind her under glowing iron street lanterns. Passing shuttered cottages and startling a blocky cat onto a ledge, she skids to Watchman Thomas's oak door and hammers on it with both fists.",
+   "camera": "Fast side-tracking shot sprinting alongside Clara down the lantern-lit alley before whipping around to face the cottage door as she knocks.",
+   "people": "Clara sprinting urgently; a startled tabby cat darting onto a windowsill; sleeping houses all around.",
+   "atmosphere": "Rhythmic pools of warm amber streetlamp light cutting through dark blue night.",
+   "why": "Injects urgency and kinetic speed into the rescue."
+  },
+  {
+   "id": "b8",
+   "we_see": "Watchman Thomas bursts onto the Town Hall steps in his navy blue coat and tricorn hat, jamming a heavy iron key into the cellar padlock. He yanks the smoky doors wide, hurries down the stone steps, and clamps a brass snuffer firmly over a tipped tallow candle beside dry crates and parchment before any sparks catch.",
+   "camera": "Dynamic medium action shot following Thomas from the padlock turn straight down into the smoky cellar to spotlight the snuffed candle.",
+   "people": "Watchman Thomas taking decisive action while Clara holds her lantern brightly at the top of the cellar steps.",
+   "atmosphere": "Thick curling gray smoke clearing into relief under warm lantern glow.",
+   "why": "Shows the exact heroic save clearly and safely for kids—a candle stopped before a fire starts."
+  },
+  {
+   "id": "b9",
+   "we_see": "Warm golden sunrise bathes the mountain plaza as lingering mist dissolves. Gathering villagers look up in wonder while Watchman Thomas rests a proud hand on Clara's shoulder in the center of the square. Behind them on their pedestals, the three stone knights stand frozen and gray once more—all three stone swords angled proudly straight at Clara.",
+   "camera": "Slow rising heroic pull-back from Clara's proud smile to a grand sunlit wide shot of the entire plaza, villagers, and saluting stone knights.",
+   "people": "Watchman Thomas smiling beside Clara, surrounded by amazed villagers gazing up at the newly positioned statues.",
+   "atmosphere": "Radiant golden-hour sunlight, crisp clear mountain air, and triumphant warmth.",
+   "why": "Closes the mystery with a heartwarming full-circle visual tribute to Clara."
+  }
+ ],
+ "critic": [
+  {
+   "id": "b1",
+   "shows_words": 4,
+   "cinematic": 4,
+   "fix": "Replace shot 1 with an establishing shot of Mountain Plaza Square in morning fog with villager extras talking and shrugging, and show the three knights facing a different direction between shot 2 and shot 3."
+  },
+  {
+   "id": "b2",
+   "shows_words": 7,
+   "cinematic": 6,
+   "fix": "Add a reveal shot of old-town-hall so the audience sees what the knights are pointing at, and have Clara look-around instead of point in shot 2."
+  },
+  {
+   "id": "b3",
+   "shows_words": 6,
+   "cinematic": 3,
+   "fix": "Cut shots 3 and 4, replace shot 1 with an establishing shot of Mountain Plaza at Midnight in thick fog, and use a low-angle shot of Clara sneaking behind stone-wall before the push-in hide."
+  },
+  {
+   "id": "b4",
+   "shows_words": 8,
+   "cinematic": 7,
+   "fix": "Change shot 2 from aerial to a low-angle shot of the plaza cobblestones and pedestals with camera-shake so the ground rumble feels immediate."
+  },
+  {
+   "id": "b5",
+   "shows_words": 8,
+   "cinematic": 8,
+   "fix": "Have Third Stone Knight raise a torch instead of standing still in shot 2 for torch continuity, and frame empty-pedestals in shot 3 as the knights march right."
+  },
+  {
+   "id": "b6",
+   "shows_words": 5,
+   "cinematic": 6,
+   "fix": "Add a smoke effect at cellar-doors in Mountain Plaza at Midnight so thick gray smoke visibly curls out in shot 2, and make shot 3 a push-in on Clara peering at the smoking door."
+  },
+  {
+   "id": "b7",
+   "shows_words": 8,
+   "cinematic": 7,
+   "fix": "Have Clara beckon at watch-house while Watchman Thomas walks-out of watch-door in shot 3 so waking him reads clearly."
+  },
+  {
+   "id": "b8",
+   "shows_words": 6,
+   "cinematic": 6,
+   "fix": "Use Mountain Plaza at Midnight with smoke instead of fire in shot 1, replace shot 2 with a reveal of tipped-candle on fire, and have Watchman Thomas hold a bucket as he pours in shot 3."
+  },
+  {
+   "id": "b9",
+   "shows_words": 8,
+   "cinematic": 8,
+   "fix": "In shot 3, frame the three frozen knights pointing their swords toward Clara in the center with the cheering villagers watching behind her."
+  }
+ ],
+ "revisions": []
+}

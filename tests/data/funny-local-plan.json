@@ -1,0 +1,1469 @@
+{
+  "id": "the-royal-pudding-panic",
+  "preset": "funny",
+  "format": "story",
+  "source": "local",
+  "idea_id": null,
+  "archetype": null,
+  "title": "The Royal Pudding Panic",
+  "title_bar": null,
+  "hook": {
+    "line": "Did you know that in 1666, the King of England nearly lost his mind… over a pudding? Barnaby Buttons, a nervous young courtier, was tasked with delivering the King’s favorite strawberry pudding.",
+    "first_shot_shows": "face"
+  },
+  "narrator": "narrator",
+  "characters": [
+    {
+      "id": "barnaby-buttons",
+      "name": "Barnaby Buttons",
+      "kind": "person",
+      "look": {
+        "body": "boy",
+        "outfit": [
+          {
+            "item": "shirt",
+            "color": "#8B4513"
+          },
+          {
+            "item": "belt",
+            "color": "#4B0082"
+          },
+          {
+            "item": "jacket",
+            "color": "#8B4513"
+          }
+        ],
+        "face_style": "kid",
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "pip",
+      "name": "Pip",
+      "kind": "creature",
+      "look": {
+        "body": "kid",
+        "outfit": [
+          {
+            "item": "shirt",
+            "color": "#FF4500"
+          },
+          {
+            "item": "belt",
+            "color": "#FF8C00"
+          },
+          {
+            "item": "cape",
+            "color": "#FF4500"
+          }
+        ],
+        "face_style": "villain",
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "king-reginald",
+      "name": "King Reginald",
+      "kind": "person",
+      "look": {
+        "body": "man",
+        "outfit": [
+          {
+            "item": "jacket",
+            "color": "#2F6DB5"
+          },
+          {
+            "item": "belt",
+            "color": "#4B0082"
+          },
+          {
+            "item": "cape",
+            "color": "#8B4513"
+          }
+        ],
+        "face_style": "man",
+        "special": "none"
+      },
+      "label": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "palace-of-whitehall",
+      "name": "Palace of Whitehall",
+      "base": "room",
+      "time": "day",
+      "mood": "bright",
+      "objects": [
+        {
+          "kind": "table",
+          "zone": "center-back",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                2.8
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "chandelier",
+          "zone": "back-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                3,
+                3,
+                5
+              ],
+              "at": [
+                0,
+                0,
+                2.5
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "throne",
+          "zone": "center-back",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                5
+              ],
+              "at": [
+                0,
+                0,
+                2.5
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "left-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "right-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "stool",
+          "zone": "right",
+          "material": "wood",
+          "size": 1.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                0.5,
+                1.5
+              ],
+              "at": [
+                0,
+                0,
+                0.75
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "stool",
+          "zone": "left",
+          "material": "wood",
+          "size": 1.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1,
+                0.5,
+                1.5
+              ],
+              "at": [
+                0,
+                0,
+                0.75
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "back-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "left-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "right-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "throne",
+          "zone": "center-back",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                5
+              ],
+              "at": [
+                0,
+                0,
+                2.5
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "back",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                2.8
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "back-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "left-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        }
+      ],
+      "extras": [
+        {
+          "who": "dignitaries",
+          "count": 4,
+          "activity": "stand",
+          "zone": "sides",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "shirt",
+                "color": "#4B0082"
+              },
+              {
+                "item": "belt",
+                "color": "#8B4513"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4B0082"
+            },
+            "colors": [
+              "#4B0082",
+              "#8B4513"
+            ]
+          }
+        },
+        {
+          "who": "guards",
+          "count": 2,
+          "activity": "stand",
+          "zone": "sides",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "jacket",
+                "color": "#8B4513"
+              },
+              {
+                "item": "belt",
+                "color": "#4B0082"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#8B4513"
+            },
+            "colors": [
+              "#8B4513",
+              "#4B0082"
+            ]
+          }
+        }
+      ],
+      "effects": [],
+      "features": [],
+      "era": "early-modern"
+    },
+    {
+      "id": "royal-court",
+      "name": "Royal Court",
+      "base": "room",
+      "time": "day",
+      "mood": "bright",
+      "objects": [
+        {
+          "kind": "throne",
+          "zone": "center-back",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                5
+              ],
+              "at": [
+                0,
+                0,
+                2.5
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "back",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                2.8
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "left-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "right-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "back-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "throne",
+          "zone": "center-back",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                5
+              ],
+              "at": [
+                0,
+                0,
+                2.5
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "back",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                2.8
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "left-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "right-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "back-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "throne",
+          "zone": "center-back",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                5
+              ],
+              "at": [
+                0,
+                0,
+                2.5
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "back",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3,
+                1.5,
+                2.8
+              ],
+              "at": [
+                0,
+                0,
+                1.4
+              ],
+              "color": "#B3122E",
+              "material": "wood"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "left-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        },
+        {
+          "kind": "candelabra",
+          "zone": "right-wall",
+          "material": "gold",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2.5
+              ],
+              "at": [
+                0,
+                0,
+                1.25
+              ],
+              "color": "#D4AF37",
+              "material": "gold"
+            }
+          ],
+          "count": 1
+        }
+      ],
+      "extras": [
+        {
+          "who": "courtiers",
+          "count": 4,
+          "activity": "stand",
+          "zone": "sides",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "shirt",
+                "color": "#4B0082"
+              },
+              {
+                "item": "belt",
+                "color": "#8B4513"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4B0082"
+            },
+            "colors": [
+              "#4B0082",
+              "#8B4513"
+            ]
+          }
+        },
+        {
+          "who": "guards",
+          "count": 2,
+          "activity": "stand",
+          "zone": "sides",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "jacket",
+                "color": "#8B4513"
+              },
+              {
+                "item": "belt",
+                "color": "#4B0082"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#8B4513"
+            },
+            "colors": [
+              "#8B4513",
+              "#4B0082"
+            ]
+          }
+        }
+      ],
+      "effects": [],
+      "features": [],
+      "era": "early-modern"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "narration": "Did you know that in 1666, the King of England nearly lost his mind… over a pudding? Barnaby Buttons, a nervous young courtier, was tasked with delivering the King’s favorite strawberry pudding.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons",
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "barnaby-buttons": "worried",
+            "king-reginald": "neutral"
+          },
+          "poses": {},
+          "actions": {
+            "barnaby-buttons": "walk-forward"
+          },
+          "direction": {
+            "barnaby-buttons": "right"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "two-shot",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons",
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "barnaby-buttons": "worried",
+            "king-reginald": "neutral"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons",
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "barnaby-buttons": "worried",
+            "king-reginald": "neutral"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "two-shot",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons",
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "barnaby-buttons": "worried",
+            "king-reginald": "neutral"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "barnaby-buttons": "read"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "narration": "But Pip, a mischievous sprite, added a lot of nutmeg! 11-year-old Barnaby, in a velvet coat and wig, nervously carried the pudding.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "barnaby-buttons": "carry"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "barnaby-buttons": "read"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "worried"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "narration": "Suddenly, King Reginald, a portly fellow with a magnificent red beard, took a bite. He let out a HUGE sneeze! The pudding exploded across the grand hall in the Palace of Whitehall. Dignitaries were covered in red!",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "actions": {
+            "king-reginald": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "actions": {
+            "king-reginald": "read"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "king-reginald"
+          ],
+          "focus": "king-reginald",
+          "faces": {
+            "king-reginald": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "coverage": true
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "narration": "A miniature Roman chariot model tumbled down. Pip, covered in nutmeg and strawberry, simply giggled. It was all a prank! The silly sprite proved that even the most important people can be delightfully silly.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "actions": {
+            "barnaby-buttons": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          }
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "actions": {
+            "barnaby-buttons": "read"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "wide-player",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        },
+        {
+          "shot": "close-up-reaction",
+          "location": "palace-of-whitehall",
+          "in_frame": [
+            "barnaby-buttons"
+          ],
+          "focus": "barnaby-buttons",
+          "faces": {
+            "barnaby-buttons": "smug"
+          },
+          "poses": {},
+          "prop": null,
+          "on_screen_text": null,
+          "holds": {
+            "barnaby-buttons": "bag"
+          },
+          "coverage": true
+        }
+      ]
+    }
+  ],
+  "planted_detail": {
+    "description": "",
+    "setup_beat": "b1",
+    "payoff_beat": "b4"
+  },
+  "ending": {
+    "type": "punchline",
+    "loop": "cut-to-black"
+  },
+  "comment_prompt": "Design the locations, the characters and the shots for every beat (b1, b2, b3, b4)?",
+  "music_mood": "silly-bounce",
+  "description_draft": "Did you know that in 1666, the King of England nearly lost his mind… over a pudding? Barnaby Buttons, a nervous young courtier, was tasked with delivering the King’s favorite strawberry pudding. #shorts #funny #animation",
+  "tags": [
+    "funny",
+    "story",
+    "animation",
+    "shorts"
+  ]
+}

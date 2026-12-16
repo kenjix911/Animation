@@ -1,0 +1,3 @@
+Inter (variable, woff2), copied from Blender 5.3's bundled fonts.
+Inter by Rasmus Andersson, licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Used for captions.

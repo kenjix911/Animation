@@ -1,0 +1,1007 @@
+{
+  "id": "the-great-fire-of-london-baker-s-sec-2",
+  "preset": "facts",
+  "format": "explainer",
+  "source": "local",
+  "idea_id": null,
+  "archetype": null,
+  "title": "The Great Fire of London (Baker's Secret)",
+  "title_bar": null,
+  "hook": {
+    "line": "Imagine a fire that changed London forever.",
+    "first_shot_shows": "face"
+  },
+  "narrator": "narrator",
+  "characters": [
+    {
+      "id": "thomas-farriner",
+      "name": "Thomas Farriner",
+      "kind": "person",
+      "look": {
+        "body": "man",
+        "outfit": [
+          {
+            "item": "t-shirt",
+            "color": "#8B4513"
+          },
+          {
+            "item": "apron",
+            "color": "#8B4513"
+          }
+        ],
+        "face_style": "man",
+        "headwear": {
+          "item": "cap",
+          "color": "#8B4513"
+        },
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "thomas-family",
+      "name": "Thomas's Family",
+      "kind": "person",
+      "look": {
+        "body": "woman",
+        "outfit": [
+          {
+            "item": "dress",
+            "color": "#B3122E"
+          }
+        ],
+        "face_style": "woman",
+        "headwear": {
+          "item": "cap",
+          "color": "#A0522D"
+        },
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "neighbors-and-t",
+      "name": "Neighbors and Townspeople",
+      "kind": "person",
+      "look": {
+        "body": "man",
+        "outfit": [
+          {
+            "item": "t-shirt",
+            "color": "#4682B4"
+          }
+        ],
+        "face_style": "man",
+        "headwear": {
+          "item": "cap",
+          "color": "#4682B4"
+        },
+        "special": "none"
+      },
+      "label": null
+    },
+    {
+      "id": "firefighters",
+      "name": "Firefighters (Symbolic)",
+      "kind": "person",
+      "look": {
+        "body": "man",
+        "outfit": [
+          {
+            "item": "t-shirt",
+            "color": "#3E8E4E"
+          }
+        ],
+        "face_style": "man",
+        "headwear": {
+          "item": "cap",
+          "color": "#4682B4"
+        },
+        "special": "none"
+      },
+      "label": null
+    }
+  ],
+  "locations": [
+    {
+      "id": "pudding-lane-bakery",
+      "name": "Pudding Lane Bakery",
+      "base": "room",
+      "time": "day",
+      "mood": "warm",
+      "objects": [
+        {
+          "kind": "custom",
+          "zone": "back-wall",
+          "material": "wood",
+          "size": 2.5,
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#999999",
+              "material": "glass"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#999999",
+              "material": "glass"
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                1,
+                1,
+                2
+              ],
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "color": "#999999",
+              "material": "glass"
+            }
+          ],
+          "saved_as": "master-corvus",
+          "id": "master-corvus",
+          "description": "master_corvus",
+          "count": 1
+        },
+        {
+          "kind": "door",
+          "zone": "left-wall",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "window",
+          "zone": "right-wall",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "table",
+          "zone": "center-back",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "stove",
+          "zone": "back",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "cabinet",
+          "zone": "left",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "chandelier",
+          "zone": "ceiling",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "candle",
+          "zone": "sides",
+          "material": "wood",
+          "size": 0.5,
+          "count": 1
+        },
+        {
+          "kind": "candle",
+          "zone": "sides",
+          "material": "wood",
+          "size": 0.5,
+          "count": 1
+        },
+        {
+          "kind": "candle",
+          "zone": "sides",
+          "material": "wood",
+          "size": 0.5,
+          "count": 1
+        },
+        {
+          "kind": "bookshelf",
+          "zone": "aisles",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "bookshelf",
+          "zone": "aisles",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "bookshelf",
+          "zone": "aisles",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "chair",
+          "zone": "right",
+          "material": "wood",
+          "size": 0.5,
+          "count": 1
+        }
+      ],
+      "era": "early-modern",
+      "effects": [
+        "fire",
+        "smoke",
+        "embers"
+      ],
+      "extras": [
+        {
+          "who": "Thomas's Family",
+          "count": 3,
+          "activity": "kneel",
+          "zone": "left",
+          "look": {
+            "body": "woman",
+            "outfit": [
+              {
+                "item": "dress"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#A0522D"
+            }
+          }
+        },
+        {
+          "who": "Neighbors and Townspeople",
+          "count": 4,
+          "activity": "walk",
+          "zone": "sides",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "id": "london-streets",
+      "name": "London Streets",
+      "base": "street",
+      "time": "day",
+      "mood": "warm",
+      "objects": [
+        {
+          "kind": "shopfront",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1,
+          "burning": true
+        },
+        {
+          "kind": "shopfront",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1,
+          "burning": true
+        },
+        {
+          "kind": "shopfront",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1,
+          "burning": true
+        },
+        {
+          "kind": "market-stall",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1,
+          "burning": true
+        },
+        {
+          "kind": "cart",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1,
+          "burning": true
+        },
+        {
+          "kind": "sign",
+          "zone": "background",
+          "label": "Pudding Lane",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "sign",
+          "zone": "background",
+          "label": "Tower of London",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "sign",
+          "zone": "background",
+          "label": "New London",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "wood",
+          "size": 2.5,
+          "count": 1
+        }
+      ],
+      "era": "early-modern",
+      "effects": [
+        "fire",
+        "smoke",
+        "embers"
+      ],
+      "extras": [
+        {
+          "who": "Passers-by",
+          "count": 6,
+          "activity": "walk",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        },
+        {
+          "who": "Merchants",
+          "count": 3,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        },
+        {
+          "who": "Firefighters (Symbolic)",
+          "count": 4,
+          "activity": "carry",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "id": "tower-of-london",
+      "name": "Tower of London",
+      "base": "outdoor",
+      "time": "day",
+      "mood": "warm",
+      "objects": [
+        {
+          "kind": "tower",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "bridge",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "sign",
+          "zone": "background",
+          "label": "Tower of London",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "sign",
+          "zone": "background",
+          "label": "New London",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        }
+      ],
+      "era": "early-modern",
+      "effects": [],
+      "extras": [
+        {
+          "who": "Soldiers",
+          "count": 3,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        },
+        {
+          "who": "Guards",
+          "count": 2,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        },
+        {
+          "who": "Nobles",
+          "count": 2,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "id": "new-london",
+      "name": "The New London",
+      "base": "outdoor",
+      "time": "day",
+      "mood": "warm",
+      "objects": [
+        {
+          "kind": "building",
+          "zone": "background",
+          "material": "brick",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "building",
+          "zone": "background",
+          "material": "brick",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "building",
+          "zone": "background",
+          "material": "brick",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "building",
+          "zone": "background",
+          "material": "brick",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "sign",
+          "zone": "background",
+          "label": "New London, 1670",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        },
+        {
+          "kind": "tree",
+          "zone": "background",
+          "material": "stone",
+          "size": 2.5,
+          "count": 1
+        }
+      ],
+      "era": "modern",
+      "effects": [],
+      "extras": [
+        {
+          "who": "Children Playing",
+          "count": 3,
+          "activity": "walk",
+          "zone": "background",
+          "look": {
+            "body": "kid",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        },
+        {
+          "who": "Merchants",
+          "count": 2,
+          "activity": "stand",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        },
+        {
+          "who": "Workers",
+          "count": 2,
+          "activity": "walk",
+          "zone": "background",
+          "look": {
+            "body": "man",
+            "outfit": [
+              {
+                "item": "t-shirt"
+              }
+            ],
+            "headwear": {
+              "item": "cap",
+              "color": "#4682B4"
+            }
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "narration": "Imagine a fire that changed London forever.",
+      "dialogue": [
+        {
+          "character": "thomas-farriner",
+          "line": "The fire will change everything."
+        }
+      ],
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "pudding-lane-bakery",
+          "in_frame": [
+            "thomas-farriner"
+          ],
+          "focus": "thomas-farriner",
+          "faces": {
+            "thomas-farriner": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "thomas-farriner": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "narration": "In September 1666, Thomas Farriner, a baker, left his oven burning overnight.",
+      "dialogue": [
+        {
+          "character": "thomas-farriner",
+          "line": "The oven is still burning."
+        }
+      ],
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "pudding-lane-bakery",
+          "in_frame": [
+            "thomas-farriner"
+          ],
+          "focus": "thomas-farriner",
+          "faces": {
+            "thomas-farriner": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "thomas-farriner": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "narration": "The fire started in his bakery on Pudding Lane, near the Tower of London.",
+      "dialogue": [
+        {
+          "character": "thomas-farriner",
+          "line": "The fire started near the Tower."
+        }
+      ],
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "london-streets",
+          "in_frame": [
+            "thomas-farriner"
+          ],
+          "focus": "thomas-farriner",
+          "faces": {
+            "thomas-farriner": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "thomas-farriner": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "narration": "Flames quickly spread because the houses were made of wood and packed close together.",
+      "shots": [
+        {
+          "shot": "tracking",
+          "location": "london-streets",
+          "in_frame": [
+            "neighbors-and-t"
+          ],
+          "focus": "neighbors-and-t",
+          "faces": {
+            "neighbors-and-t": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "neighbors-and-t": "run-away"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "narration": "A pie oven caught fire and spread to nearby houses.",
+      "shots": [
+        {
+          "shot": "close-up-reaction",
+          "location": "pudding-lane-bakery",
+          "in_frame": [
+            "thomas-farriner"
+          ],
+          "focus": "thomas-farriner",
+          "faces": {
+            "thomas-farriner": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "thomas-farriner": "look-around"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        },
+        {
+          "shot": "wide-player",
+          "location": "pudding-lane-bakery",
+          "in_frame": [
+            "neighbors-and-t"
+          ],
+          "focus": "neighbors-and-t",
+          "faces": {
+            "neighbors-and-t": "neutral"
+          },
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "narration": "The Great Fire of London raged for days, destroying thousands of homes and changing the city forever.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "london-streets",
+          "in_frame": [
+            "firefighters"
+          ],
+          "focus": "firefighters",
+          "faces": {
+            "firefighters": "worried"
+          },
+          "poses": {},
+          "actions": {
+            "firefighters": "carry"
+          },
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null,
+          "holds": {
+            "firefighters": "bag"
+          }
+        },
+        {
+          "shot": "wide-player",
+          "location": "london-streets",
+          "in_frame": [
+            "neighbors-and-t"
+          ],
+          "focus": "neighbors-and-t",
+          "faces": {
+            "neighbors-and-t": "neutral"
+          },
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "narration": "New buildings were made of brick and stone, making London safer for future generations.",
+      "shots": [
+        {
+          "shot": "wide-player",
+          "location": "new-london",
+          "in_frame": [
+            "neighbors-and-t"
+          ],
+          "focus": "neighbors-and-t",
+          "faces": {
+            "neighbors-and-t": "neutral"
+          },
+          "poses": {},
+          "actions": {},
+          "prop": null,
+          "effect": null,
+          "sfx": null,
+          "on_screen_text": null
+        }
+      ]
+    }
+  ],
+  "planted_detail": {
+    "description": "",
+    "setup_beat": "b1",
+    "payoff_beat": "b7"
+  },
+  "ending": {
+    "type": "bonus-fact",
+    "loop": "cut-to-black"
+  },
+  "comment_prompt": "The Great Fire of London (Baker's Secret) is a vertical, blocky, Roblox-like 3D animated film, with?",
+  "music_mood": "upbeat-pulse",
+  "description_draft": "Imagine a fire that changed London forever. #shorts #facts #animation",
+  "tags": [
+    "facts",
+    "story",
+    "animation",
+    "shorts"
+  ],
+  "facts": [
+    {
+      "claim": "In September 1666, Thomas Farriner, a baker, left his oven burning overnight.",
+      "source_url": "https://en.wikipedia.org/w/index.php?search=The%20Great%20Fire%20of%20London"
+    },
+    {
+      "claim": "The fire started in his bakery on Pudding Lane, near the Tower of London.",
+      "source_url": "https://en.wikipedia.org/w/index.php?search=The%20Great%20Fire%20of%20London"
+    },
+    {
+      "claim": "The Great Fire of London raged for days, destroying thousands of homes and changing the city forever.",
+      "source_url": "https://en.wikipedia.org/w/index.php?search=The%20Great%20Fire%20of%20London"
+    }
+  ]
+}

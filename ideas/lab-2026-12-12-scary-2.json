@@ -1,0 +1,63 @@
+{
+ "kind": "lab",
+ "made_at": 1797057237.329,
+ "settings": {
+  "category": "scary",
+  "tone": "spooky",
+  "creativity": 3,
+  "length": 30,
+  "seed": "",
+  "count": 1,
+  "engine": "site"
+ },
+ "model": "gemini-4-hydrogen",
+ "ideas": [
+  {
+   "title": "The Midnight Street of 1882",
+   "hook": "In 1882, a London lamplighter took one wrong turn into the fog and accidentally lit up a street of ghosts.",
+   "beginning": "Young lamplighter Toby follows a trail of cold blue fog through a forgotten stone archway. On the other side lies a silent cobblestone street lined with unlit iron lamps that aren't on any city map.",
+   "middle": "Toby raises his flaming torch to light the first lamp, and translucent figures in 1700s cloaks suddenly fade out of the mist. As he lights more lamps, a stern watchman in a tricorn hat marches toward him, pointing at the final dark lantern by a locked iron gate.",
+   "end": "Holding his breath, Toby touches his flame to the last lantern, and golden light floods the street. The ghostly crowd smiles, tips their hats, and dissolves into glowing embers, leaving a real antique brass key resting at Toby's boots.",
+   "characters": [
+    {
+     "name": "Toby",
+     "look": "13-year-old boy in a ragged wool coat, flat cap, soot-smudged cheeks, brown messy hair."
+    },
+    {
+     "name": "Watchman Vance",
+     "look": "Pale ghostly man in a tattered 1700s tricorn hat, long cloak, and a short gray beard."
+    }
+   ],
+   "place": "A foggy 1882 London brick alley with a narrow stone archway",
+   "more_places": [
+    "A silent cobblestone street lined with unlit iron lamps and a locked iron gate"
+   ],
+   "key_moments": [
+    "Toby steps through the stone archway carrying a blazing torch as swirling blue fog parts around him.",
+    "Translucent figures in old cloaks fade out of the mist as Watchman Vance points toward the final dark lantern.",
+    "Golden lantern light sweeps the street as the ghostly crowd tips their hats and turns into floating embers."
+   ],
+   "id": "the-midnight-street-of-1882",
+   "script": "In 1882, a London lamplighter took one wrong turn and accidentally lit up a street of ghosts. Toby follows swirling blue fog through a stone archway onto a silent cobblestone street. He sparks an iron lamp, and translucent figures in old cloaks appear. Watchman Vance marches up, pointing at one dark lantern by a locked gate. Toby lights it. Golden light floods the lane, the spirits dissolve into embers, and a brass key drops by his boots.",
+   "favourite": false,
+   "made_job": null,
+   "scores": {
+    "hook": 7,
+    "visual": 8,
+    "entertainment": 6,
+    "originality": 6,
+    "clarity": 8,
+    "feasibility": 8,
+    "simplicity": 8
+   },
+   "total": 72,
+   "tier": "B",
+   "weakness": "Low stakes because the ghosts pose no real obstacle, and the final brass key has no clear payoff.",
+   "fix": "Have the watchman block the exit until the final lamp is lit, and show the gate or chest the brass key unlocks.",
+   "cant_build": [],
+   "made_at": 1797057353.182
+  }
+ ],
+ "dropped": [],
+ "note": "Written and scored by your Cadence Studio site: a separate critic scores the rubric, code adds it up and checks what the studio can build. Scores rank ideas; they don't promise views."
+}

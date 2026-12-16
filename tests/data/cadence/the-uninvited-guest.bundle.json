@@ -1,0 +1,1220 @@
+{
+  "bundleVersion": "1.0",
+  "exportedAt": "2026-12-15T04:48:32.047Z",
+  "story": {
+    "id": "story-1797310053140-652792",
+    "title": "The Uninvited Guest",
+    "genre": "scary",
+    "hook": "The front door was locked, but the muddy footprints lead into my bedroom.",
+    "estimatedSeconds": 45,
+    "recommendedVoiceId": "shorts-viral-hook",
+    "scenes": [
+      {
+        "beatNumber": 1,
+        "timeRange": "0-11s",
+        "spokenLine": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight. <breath> It’s rhythmic, slow, and definitely not the house settling.",
+        "visualPrompt": "Close up of trembling hand checking a metal deadbolt on a dark door.",
+        "onScreenCaption": "Locked doors aren't enough."
+      },
+      {
+        "beatNumber": 2,
+        "timeRange": "12-22s",
+        "spokenLine": "I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning. It shouldn't be possible—I have the only key.",
+        "visualPrompt": "POV from under covers looking at bedroom door handle turning slowly in shadow.",
+        "onScreenCaption": "Who has the key?"
+      },
+      {
+        "beatNumber": 3,
+        "timeRange": "23-34s",
+        "spokenLine": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human. <gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+        "visualPrompt": "Distorted elongated shadow creeping across wooden bedroom floor toward a bed.",
+        "onScreenCaption": "Something is inside."
+      },
+      {
+        "beatNumber": 4,
+        "timeRange": "35-45s",
+        "spokenLine": "I slowly peek over the covers, but my room is empty. Then, I feel the mattress depress behind me, as if someone just sat down.",
+        "visualPrompt": "Extreme close up of terrified eye looking back as mattress sinks beside them.",
+        "onScreenCaption": "Don't turn around."
+      }
+    ],
+    "captionIdeas": [
+      "You are never truly alone.",
+      "The midnight visitor.",
+      "Do you lock your bedroom door?"
+    ],
+    "hashtags": [
+      "#horrorstory",
+      "#creepy",
+      "#shortscare",
+      "#thriller"
+    ]
+  },
+  "narrationScript": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight. <breath> It’s rhythmic, slow, and definitely not the house settling. I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning. It shouldn't be possible—I have the only key. A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human. <gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing. I slowly peek over the covers, but my room is empty. Then, I feel the mattress depress behind me, as if someone just sat down.",
+  "productionPackage": {
+    "targetAudience": "Horror enthusiasts, young adults (16+), fans of psychological thriller animation.",
+    "characterRegistry": [
+      {
+        "personality": "Anxious, meticulous, observant.",
+        "bodyLanguage": "Curled into a fetal position, trembling.",
+        "hair": "Messy, unkempt dark hair.",
+        "movementCharacteristics": "Jerky, erratic, suppressed.",
+        "relationships": [
+          {
+            "targetCharacterId": "char_intruder",
+            "relationship": "Unknown",
+            "dynamic": "Fear-induced paralysis vs. predatory intrusion"
+          }
+        ],
+        "name": "The Occupant",
+        "appearance": "Hidden mostly under duvet, only eyes and hair visible.",
+        "motivation": "To feel safe in their own home.",
+        "facialExpressionTendencies": "Wide-eyed, rapid blinking, sweaty.",
+        "narrativeRole": "Victim",
+        "appearanceContinuityRequirements": "Visible sweat on forehead, dilated pupils.",
+        "ageCategory": "Young Adult",
+        "emotionalTendencies": "Paranoia, hyper-vigilance.",
+        "clothing": "Simple cotton sleepwear, neutral colors.",
+        "characterId": "char_protagonist",
+        "distinctiveAccessories": []
+      },
+      {
+        "distinctiveAccessories": [],
+        "name": "The Intruder",
+        "personality": "Malevolent, patient.",
+        "relationships": [
+          {
+            "targetCharacterId": "char_protagonist",
+            "relationship": "Target",
+            "dynamic": "One-sided predator-prey"
+          }
+        ],
+        "hair": "N/A",
+        "appearanceContinuityRequirements": "Must never be fully revealed; silhouette is the primary form.",
+        "ageCategory": "Unknown",
+        "characterId": "char_intruder",
+        "narrativeRole": "Antagonist",
+        "movementCharacteristics": "Gliding, heavy footfalls.",
+        "bodyLanguage": "Slow, rhythmic, deliberate movement.",
+        "facialExpressionTendencies": "N/A",
+        "emotionalTendencies": "Predatory calm.",
+        "clothing": "N/A",
+        "motivation": "Terrorize the protagonist.",
+        "appearance": "Only manifest as a shadow and a tactile sensation."
+      }
+    ],
+    "intendedDurationSec": 45,
+    "importantVisualRequirements": [
+      "Deadbolt must clearly be in the locked position.",
+      "Door handle rotation must look organic.",
+      "Shadow shape must be distinctly non-human (too long/tall).",
+      "Mattress indentation must look like real weight is being applied."
+    ],
+    "propRegistry": [
+      {
+        "objectName": "Bedroom Door Deadbolt",
+        "stateChanges": [
+          {
+            "toState": "Locked",
+            "fromState": "Unlocked",
+            "beatId": "beat_1",
+            "cause": "Protagonist locks it."
+          }
+        ],
+        "material": "Brushed steel",
+        "continuityRequirements": "Must appear locked throughout the duration.",
+        "distinctiveFeatures": [
+          "Scratched surface"
+        ],
+        "narrativeImportance": "Represents the protagonist's failed attempt at safety.",
+        "propId": "prop_deadbolt",
+        "initialLocationId": "loc_bedroom",
+        "visualDescription": "Old-fashioned metal deadbolt with a visible slide mechanism.",
+        "relativeSize": "Small",
+        "color": "Grey/Silver",
+        "requiredInteractions": [
+          "Sliding bolt locked"
+        ],
+        "initialOwnerCharacterId": "char_protagonist"
+      },
+      {
+        "continuityRequirements": "Must catch moonlight to highlight movement.",
+        "relativeSize": "Medium",
+        "propId": "prop_doorhandle",
+        "color": "Gold/Brass",
+        "objectName": "Bedroom Door Handle",
+        "distinctiveFeatures": [
+          "Tarnished finish"
+        ],
+        "narrativeImportance": "Auditory focal point for the entry of the intruder.",
+        "stateChanges": [
+          {
+            "beatId": "beat_3",
+            "fromState": "Static",
+            "cause": "Intruder attempting entry.",
+            "toState": "Rotating"
+          }
+        ],
+        "requiredInteractions": [
+          "Turning rotation"
+        ],
+        "visualDescription": "Round brass knob.",
+        "initialOwnerCharacterId": null,
+        "material": "Brass",
+        "initialLocationId": "loc_bedroom"
+      },
+      {
+        "material": "Heavy fabric",
+        "stateChanges": [],
+        "narrativeImportance": "Hiding place for the protagonist.",
+        "requiredInteractions": [
+          "Holding tight",
+          "Peeking over"
+        ],
+        "initialOwnerCharacterId": "char_protagonist",
+        "propId": "prop_duvet",
+        "color": "Dark Blue",
+        "visualDescription": "Thick, dark blue comforter.",
+        "initialLocationId": "loc_bedroom",
+        "relativeSize": "Large",
+        "objectName": "Duvet",
+        "continuityRequirements": "Must remain pulled up to the character's eyes until beat 7.",
+        "distinctiveFeatures": [
+          "Wrinkled texture"
+        ]
+      }
+    ],
+    "completeNarration": {
+      "vocalCuesIncluded": true,
+      "fullText": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight. <breath> It’s rhythmic, slow, and definitely not the house settling. I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning. It shouldn't be possible—I have the only key. A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human. <gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing. I slowly peek over the covers, but my room is empty. Then, I feel the mattress depress behind me, as if someone just sat down.",
+      "segments": [
+        {
+          "endSec": 7.36,
+          "beatId": "beat_1",
+          "segmentId": "seg_1",
+          "text": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+          "startSec": 0,
+          "timingConfidence": "estimated",
+          "estimatedDurationSec": 7.36
+        },
+        {
+          "segmentId": "seg_2",
+          "endSec": 11.04,
+          "beatId": "beat_2",
+          "text": "<breath> It’s rhythmic, slow, and definitely not the house settling.",
+          "timingConfidence": "estimated",
+          "estimatedDurationSec": 3.68,
+          "startSec": 7.36
+        },
+        {
+          "segmentId": "seg_3",
+          "timingConfidence": "estimated",
+          "startSec": 11.04,
+          "estimatedDurationSec": 6.55,
+          "text": "I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+          "beatId": "beat_3",
+          "endSec": 17.59
+        },
+        {
+          "startSec": 17.59,
+          "estimatedDurationSec": 3.27,
+          "text": "It shouldn't be possible—I have the only key.",
+          "timingConfidence": "estimated",
+          "segmentId": "seg_4",
+          "endSec": 20.86,
+          "beatId": "beat_4"
+        },
+        {
+          "timingConfidence": "estimated",
+          "endSec": 27.81,
+          "beatId": "beat_5",
+          "segmentId": "seg_5",
+          "text": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+          "startSec": 20.86,
+          "estimatedDurationSec": 6.95
+        },
+        {
+          "beatId": "beat_6",
+          "endSec": 34.76,
+          "text": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+          "timingConfidence": "estimated",
+          "estimatedDurationSec": 6.95,
+          "segmentId": "seg_6",
+          "startSec": 27.81
+        },
+        {
+          "timingConfidence": "estimated",
+          "segmentId": "seg_7",
+          "startSec": 34.76,
+          "endSec": 39.26,
+          "beatId": "beat_7",
+          "text": "I slowly peek over the covers, but my room is empty.",
+          "estimatedDurationSec": 4.5
+        },
+        {
+          "timingConfidence": "estimated",
+          "startSec": 39.26,
+          "segmentId": "seg_8",
+          "text": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+          "estimatedDurationSec": 5.73,
+          "endSec": 44.99,
+          "beatId": "beat_8"
+        }
+      ],
+      "timingSource": "estimated",
+      "estimatedDurationSec": 44.99,
+      "timingNote": "Estimated from word count and target pacing; Story Shorts must perform final audio alignment using the generated WAV duration."
+    },
+    "genre": "scary",
+    "creativeDirection": {
+      "colorPalette": [
+        "#0a0a0c",
+        "#1a1c24",
+        "#4a4a52",
+        "#7a0000"
+      ],
+      "cameraLanguage": "Restricted movement. Mostly tight shots (Close-up, Insert) to mimic the protagonist's limited view from under the duvet.",
+      "emotionalTone": "Paranoia, dread, and helplessness.",
+      "environmentalDetail": "The room is cluttered but dimly lit, focusing on textural details like splintering wood floorboards and fraying duvet fabric.",
+      "lightingProgression": "Starts with cold, clinical security light, shifts to murky moonlight, ends with absolute, suffocating darkness.",
+      "importantVisualReveals": [
+        "The shadow stretching beyond human proportions.",
+        "The mattress indentation occurring without a visible source."
+      ],
+      "genreApproach": "Psychological horror focusing on sensory deprivation and distortion rather than overt violence.",
+      "creativeOpportunities": [
+        "Using volumetric fog to make the shadow seem more substantial and unnatural.",
+        "Varying the frequency of the 'click' sound to create unease."
+      ],
+      "animationIntensity": "subtle",
+      "visualMotifs": [
+        "The Locked Door",
+        "Elongated Shadows",
+        "Distorted Bedding"
+      ],
+      "visualTone": "Low-key noir; deep blacks, high contrast, and claustrophobic framing."
+    },
+    "narrativeStructure": {
+      "pacingNotes": "The pacing starts deliberate and slow, building tension through silence, then spikes in the final 10 seconds with rapid, claustrophobic camera work.",
+      "setup": "The protagonist establishes security by locking their door, creating a false sense of safety.",
+      "escalation": "Auditory cues of movement escalate to physical intrusion, challenging the reality of the locked door.",
+      "resolution": "The protagonist checks, finds nothing, and is then confronted by physical contact from an invisible entity.",
+      "climax": "A visual manifestation of the intruder (shadow) appears, followed by an impossible auditory trigger (the mother's lullaby)."
+    },
+    "continuityRequirements": [
+      {
+        "subjectId": "prop_deadbolt",
+        "continuityId": "cont_001",
+        "category": "prop_possession",
+        "previousState": "Unlocked",
+        "newState": "Locked",
+        "mustRemainTrueUntil": "beat_8",
+        "beatId": "beat_1"
+      },
+      {
+        "beatId": "beat_3",
+        "previousState": "Static",
+        "newState": "Turning",
+        "continuityId": "cont_002",
+        "category": "door_or_portal",
+        "subjectId": "prop_doorhandle",
+        "mustRemainTrueUntil": "beat_8"
+      }
+    ],
+    "narrativeBeats": [
+      {
+        "exactNarrationText": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+        "audienceMustUnderstand": "The protagonist thinks they are safe.",
+        "requiredVisibleActions": [
+          "Slide the deadbolt."
+        ],
+        "mandatoryVisualRequirements": [
+          "Close up of hand sliding the deadbolt."
+        ],
+        "emotionsBefore": "Relieved",
+        "emotionsAfter": "Alert",
+        "beatId": "beat_1",
+        "whyItMatters": "Establishes a baseline of safety that is immediately violated.",
+        "performances": [
+          {
+            "hesitates": false,
+            "whatCharacterThinks": "Did I lock it? Yes. So why is that noise happening?",
+            "whatCharacterNotices": "The sound of floorboards.",
+            "reactionAfterward": "Freeze, listening intently.",
+            "emotionalShift": "From calm to sudden dread.",
+            "whatCharacterWants": "To confirm safety.",
+            "preparation": "Hand on deadbolt.",
+            "actionExecution": "Slide lock home.",
+            "characterId": "char_protagonist",
+            "hesitationNote": "None."
+          }
+        ],
+        "propIds": [
+          "prop_deadbolt"
+        ],
+        "whatHappens": "The protagonist checks the lock, then freezes hearing floorboards in the hallway.",
+        "characterIntentions": [
+          "Secure home"
+        ],
+        "importantReactions": [
+          "Eyes widening in dark"
+        ],
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "optionalCreativeSuggestions": [
+          "Sound of metal scraping metal."
+        ],
+        "locationId": "loc_bedroom",
+        "worldStateChanges": [
+          "The security of the room is compromised."
+        ],
+        "beatOrder": 1,
+        "suggestedVisualEmphasis": "Focus on the lock being 'secure'."
+      },
+      {
+        "audienceMustUnderstand": "The noise is a person, not the house.",
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "requiredVisibleActions": [
+          "Holding breath, then exhaling."
+        ],
+        "optionalCreativeSuggestions": [
+          "Darkness levels increasing."
+        ],
+        "emotionsBefore": "Anxious",
+        "emotionsAfter": "Terrified",
+        "locationId": "loc_bedroom",
+        "suggestedVisualEmphasis": "Macro shot of eye reflecting the room.",
+        "importantReactions": [
+          "Dilated pupils"
+        ],
+        "characterIntentions": [
+          "Listen closer"
+        ],
+        "whyItMatters": "Eliminates rational fear (house settling) and introduces the supernatural/threat.",
+        "worldStateChanges": [
+          "None."
+        ],
+        "performances": [
+          {
+            "hesitates": true,
+            "characterId": "char_protagonist",
+            "reactionAfterward": "Pulling further into blankets.",
+            "whatCharacterThinks": "That's a footstep. A human footstep.",
+            "actionExecution": "Slow, quiet breath.",
+            "hesitationNote": "Breath is shaky.",
+            "preparation": "Holding breath.",
+            "whatCharacterWants": "To stay unheard.",
+            "emotionalShift": "Dread cementing into fear.",
+            "whatCharacterNotices": "The rhythm of the steps."
+          }
+        ],
+        "beatOrder": 2,
+        "whatHappens": "The protagonist breathes, confirming the auditory threat is organic.",
+        "propIds": [],
+        "exactNarrationText": "<breath> It’s rhythmic, slow, and definitely not the house settling.",
+        "mandatoryVisualRequirements": [
+          "Extreme close up of eye."
+        ],
+        "beatId": "beat_2"
+      },
+      {
+        "characterIds": [
+          "char_protagonist",
+          "char_intruder"
+        ],
+        "mandatoryVisualRequirements": [
+          "Handle rotating slowly."
+        ],
+        "propIds": [
+          "prop_doorhandle",
+          "prop_duvet"
+        ],
+        "beatId": "beat_3",
+        "locationId": "loc_bedroom",
+        "importantReactions": [
+          "Duvet trembling"
+        ],
+        "worldStateChanges": [
+          "Door handle is moving."
+        ],
+        "emotionsBefore": "Terrified",
+        "emotionsAfter": "Paralyzed",
+        "whyItMatters": "The impossibility factor creates high suspense.",
+        "suggestedVisualEmphasis": "Contrast between the brass and the dark shadow.",
+        "characterIntentions": [
+          "Enter room"
+        ],
+        "performances": [
+          {
+            "hesitationNote": "N/A",
+            "whatCharacterWants": "To hold the door shut.",
+            "whatCharacterNotices": "The handle moving.",
+            "whatCharacterThinks": "How? It's locked.",
+            "characterId": "char_protagonist",
+            "emotionalShift": "Fear to disbelief.",
+            "actionExecution": "Eyes fixated on door.",
+            "hesitates": false,
+            "preparation": "Huddling deeper.",
+            "reactionAfterward": "Trembling hard."
+          },
+          {
+            "whatCharacterThinks": "The Intruder evaluates what just changed",
+            "hesitates": false,
+            "emotionalShift": "Matches beat emotional progression",
+            "reactionAfterward": "The Intruder's expression reflects the aftermath",
+            "whatCharacterWants": "Engage with or react to the beat's event",
+            "actionExecution": "The Intruder acts visibly within the frame",
+            "characterId": "char_intruder",
+            "whatCharacterNotices": "Focal event in The Bedroom",
+            "hesitationNote": "Direct beat response",
+            "preparation": "The Intruder orients head and shoulders toward the focal point"
+          }
+        ],
+        "beatOrder": 3,
+        "whatHappens": "The handle turns. The door lock is defied.",
+        "optionalCreativeSuggestions": [
+          "Light leaking from the hallway."
+        ],
+        "exactNarrationText": "I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+        "requiredVisibleActions": [
+          "Handle rotates."
+        ],
+        "audienceMustUnderstand": "The security is failing."
+      },
+      {
+        "characterIntentions": [
+          "Rationalize"
+        ],
+        "optionalCreativeSuggestions": [
+          "Vignette tightening."
+        ],
+        "audienceMustUnderstand": "The logic of the world is broken.",
+        "requiredVisibleActions": [
+          "Eyes darting around."
+        ],
+        "beatOrder": 4,
+        "beatId": "beat_4",
+        "exactNarrationText": "It shouldn't be possible—I have the only key.",
+        "emotionsBefore": "Disbelief",
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "emotionsAfter": "Acceptance of danger",
+        "importantReactions": [
+          "Deep shuddering breath"
+        ],
+        "suggestedVisualEmphasis": "Shadows deepening on the face.",
+        "whyItMatters": "Solidifies the supernatural nature of the intruder.",
+        "mandatoryVisualRequirements": [
+          "Close up of terrified expression."
+        ],
+        "whatHappens": "The protagonist internally reconciles the impossibility.",
+        "performances": [
+          {
+            "hesitationNote": "Confusion regarding reality.",
+            "whatCharacterNotices": "Door still trying to open.",
+            "whatCharacterThinks": "I have the key. It's locked.",
+            "reactionAfterward": "Shrinking away from the door.",
+            "emotionalShift": "Disbelief to horror.",
+            "characterId": "char_protagonist",
+            "hesitates": true,
+            "whatCharacterWants": "Logic/Safety.",
+            "actionExecution": "Pupils dilate further.",
+            "preparation": "Staring at door."
+          }
+        ],
+        "worldStateChanges": [
+          "Reality feels unstable."
+        ],
+        "propIds": [],
+        "locationId": "loc_bedroom"
+      },
+      {
+        "propIds": [],
+        "characterIds": [
+          "char_intruder"
+        ],
+        "beatOrder": 5,
+        "characterIntentions": [
+          "Intimidate"
+        ],
+        "suggestedVisualEmphasis": "Length and distortion of the shadow.",
+        "locationId": "loc_bedroom",
+        "optionalCreativeSuggestions": [
+          "Shadow distortions."
+        ],
+        "importantReactions": [
+          "None"
+        ],
+        "emotionsBefore": "Neutral",
+        "emotionsAfter": "Menacing",
+        "exactNarrationText": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+        "worldStateChanges": [
+          "The entity has entered the room space."
+        ],
+        "whyItMatters": "Demonstrates that the threat is not quite physical in the conventional sense.",
+        "whatHappens": "The shadow enters the room first.",
+        "performances": [
+          {
+            "preparation": "Entering from door.",
+            "whatCharacterNotices": "The protagonist's location.",
+            "whatCharacterWants": "To loom.",
+            "whatCharacterThinks": "They are trapped.",
+            "hesitationNote": "N/A",
+            "actionExecution": "Stretching across the floor.",
+            "characterId": "char_intruder",
+            "hesitates": false,
+            "emotionalShift": "None (remains static).",
+            "reactionAfterward": "Stop at the foot of the bed."
+          }
+        ],
+        "requiredVisibleActions": [
+          "Shadow sliding slowly."
+        ],
+        "mandatoryVisualRequirements": [
+          "Long, stretched shadow falling across the bedroom floor."
+        ],
+        "audienceMustUnderstand": "The threat is physically abnormal.",
+        "beatId": "beat_5"
+      },
+      {
+        "characterIds": [
+          "char_protagonist",
+          "char_intruder"
+        ],
+        "locationId": "loc_bedroom",
+        "characterIntentions": [
+          "Terrorize with memory"
+        ],
+        "exactNarrationText": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+        "beatId": "beat_6",
+        "optionalCreativeSuggestions": [
+          "Subtle humming audio.",
+          "Visual distortion overlay."
+        ],
+        "worldStateChanges": [
+          "The entity is now directly interacting with the bed."
+        ],
+        "audienceMustUnderstand": "The entity is intimate with the protagonist's history.",
+        "requiredVisibleActions": [
+          "Gasping."
+        ],
+        "whatHappens": "The figure stops; the auditory trigger (lullaby) plays.",
+        "performances": [
+          {
+            "preparation": "Listening.",
+            "whatCharacterThinks": "Not her... it can't be.",
+            "emotionalShift": "Fear to grief-stricken horror.",
+            "hesitates": false,
+            "reactionAfterward": "Curling into a ball.",
+            "characterId": "char_protagonist",
+            "whatCharacterWants": "To hide.",
+            "whatCharacterNotices": "The lullaby sound.",
+            "actionExecution": "Gasp and squeeze eyes shut.",
+            "hesitationNote": "Instant reaction."
+          },
+          {
+            "preparation": "The Intruder orients head and shoulders toward the focal point",
+            "whatCharacterWants": "Engage with or react to the beat's event",
+            "whatCharacterNotices": "Focal event in The Bedroom",
+            "characterId": "char_intruder",
+            "reactionAfterward": "The Intruder's expression reflects the aftermath",
+            "emotionalShift": "Matches beat emotional progression",
+            "hesitates": false,
+            "whatCharacterThinks": "The Intruder evaluates what just changed",
+            "actionExecution": "The Intruder acts visibly within the frame",
+            "hesitationNote": "Direct beat response"
+          }
+        ],
+        "mandatoryVisualRequirements": [
+          "Shadow shape at foot of bed."
+        ],
+        "whyItMatters": "Personalizes the terror—it knows the protagonist.",
+        "beatOrder": 6,
+        "propIds": [],
+        "emotionsAfter": "Overwhelmed",
+        "suggestedVisualEmphasis": "Shadow shape against the bed frame.",
+        "emotionsBefore": "Horror",
+        "importantReactions": [
+          "Clutching covers"
+        ]
+      },
+      {
+        "emotionsBefore": "Terrified",
+        "emotionsAfter": "Confused",
+        "suggestedVisualEmphasis": "Empty space where the shadow was.",
+        "mandatoryVisualRequirements": [
+          "POV over the duvet showing empty room."
+        ],
+        "exactNarrationText": "I slowly peek over the covers, but my room is empty.",
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "characterIntentions": [
+          "Check reality"
+        ],
+        "locationId": "loc_bedroom",
+        "requiredVisibleActions": [
+          "Peeking over duvet edge."
+        ],
+        "audienceMustUnderstand": "The room is empty, yet the terror remains.",
+        "performances": [
+          {
+            "whatCharacterThinks": "Was I dreaming?",
+            "actionExecution": "Slow look around room.",
+            "whatCharacterWants": "Confirmation of safety.",
+            "hesitationNote": "Very slow movement.",
+            "preparation": "Lifting duvet.",
+            "reactionAfterward": "Relieved sigh.",
+            "characterId": "char_protagonist",
+            "emotionalShift": "Horror to confused relief.",
+            "whatCharacterNotices": "The emptiness.",
+            "hesitates": true
+          }
+        ],
+        "importantReactions": [
+          "Sigh of relief"
+        ],
+        "whyItMatters": "Creates a false sense of reprieve before the real terror.",
+        "worldStateChanges": [
+          "Room looks unoccupied."
+        ],
+        "propIds": [
+          "prop_duvet"
+        ],
+        "beatId": "beat_7",
+        "optionalCreativeSuggestions": [
+          "Camera wobble."
+        ],
+        "whatHappens": "Protagonist looks; room is vacant.",
+        "beatOrder": 7
+      },
+      {
+        "exactNarrationText": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+        "beatId": "beat_8",
+        "whatHappens": "Mattress sinks behind the protagonist.",
+        "mandatoryVisualRequirements": [
+          "Mattress indentation visible."
+        ],
+        "suggestedVisualEmphasis": "The indentation of the fabric.",
+        "locationId": "loc_bedroom",
+        "characterIntentions": [
+          "Intimidate/Contact"
+        ],
+        "characterIds": [
+          "char_protagonist",
+          "char_intruder"
+        ],
+        "requiredVisibleActions": [
+          "Feeling the weight shift."
+        ],
+        "beatOrder": 8,
+        "worldStateChanges": [
+          "Protagonist is physically threatened."
+        ],
+        "audienceMustUnderstand": "The intruder is behind them.",
+        "emotionsAfter": "Absolute terror",
+        "propIds": [],
+        "importantReactions": [
+          "Breath hitching",
+          "Freezing in place"
+        ],
+        "whyItMatters": "The threat is now physical and immediate.",
+        "optionalCreativeSuggestions": [
+          "Extreme close up of eye widening."
+        ],
+        "emotionsBefore": "Confused",
+        "performances": [
+          {
+            "preparation": "Lying still.",
+            "actionExecution": "Stiffening body.",
+            "characterId": "char_protagonist",
+            "hesitates": false,
+            "hesitationNote": "Instant paralysis.",
+            "whatCharacterThinks": "It's here.",
+            "reactionAfterward": "Wide-eyed stare into the dark.",
+            "whatCharacterNotices": "Weight on the bed.",
+            "whatCharacterWants": "To run/escape.",
+            "emotionalShift": "Relief to paralyzing terror."
+          },
+          {
+            "hesitationNote": "Direct beat response",
+            "hesitates": false,
+            "whatCharacterThinks": "The Intruder evaluates what just changed",
+            "preparation": "The Intruder orients head and shoulders toward the focal point",
+            "reactionAfterward": "The Intruder's expression reflects the aftermath",
+            "emotionalShift": "Matches beat emotional progression",
+            "whatCharacterNotices": "Focal event in The Bedroom",
+            "actionExecution": "The Intruder acts visibly within the frame",
+            "characterId": "char_intruder",
+            "whatCharacterWants": "Engage with or react to the beat's event"
+          }
+        ]
+      }
+    ],
+    "suggestedShots": [
+      {
+        "timingConfidence": "estimated",
+        "associatedNarrationText": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+        "emotionalPurpose": "Tension building.",
+        "shotId": "shot_1",
+        "suggestedFraming": "Close-up",
+        "narrativePurpose": "Establish the setting and the failed security measure.",
+        "propIds": [
+          "prop_deadbolt"
+        ],
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "beatIds": [
+          "beat_1"
+        ],
+        "continuityNotes": "Hand must look steady initially.",
+        "requiredVisibleActions": [
+          "Slide the deadbolt."
+        ],
+        "locationId": "loc_bedroom",
+        "suggestedComposition": "Tight on the hand/bolt.",
+        "suggestedCameraMovement": "Static, slight zoom in.",
+        "lightingDirection": "Cold light from behind.",
+        "suggestedDurationSec": 5.5
+      },
+      {
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "suggestedComposition": "Focus on eyes.",
+        "propIds": [],
+        "associatedNarrationText": "<breath> It’s rhythmic, slow, and definitely not the house settling.",
+        "suggestedDurationSec": 5.5,
+        "requiredVisibleActions": [
+          "Protagonist listening"
+        ],
+        "emotionalPurpose": "Anxiety.",
+        "timingConfidence": "estimated",
+        "continuityNotes": "Sweat sheen present.",
+        "locationId": "loc_bedroom",
+        "lightingDirection": "Darkness, catching the light in the eye.",
+        "shotId": "shot_2",
+        "beatIds": [
+          "beat_2"
+        ],
+        "suggestedCameraMovement": "Slight handheld shake.",
+        "narrativePurpose": "Emphasize protagonist's heightened awareness.",
+        "suggestedFraming": "Close-up"
+      },
+      {
+        "suggestedComposition": "Door in background.",
+        "locationId": "loc_bedroom",
+        "continuityNotes": "None.",
+        "associatedNarrationText": "I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning. It shouldn't be possible—I have the only key.",
+        "propIds": [
+          "prop_doorhandle",
+          "prop_duvet"
+        ],
+        "suggestedDurationSec": 11,
+        "lightingDirection": "Backlit door.",
+        "beatIds": [
+          "beat_3",
+          "beat_4"
+        ],
+        "requiredVisibleActions": [
+          "Handle turning"
+        ],
+        "timingConfidence": "estimated",
+        "emotionalPurpose": "Paranoia.",
+        "narrativePurpose": "Show the impossible entry attempt.",
+        "suggestedFraming": "Medium",
+        "shotId": "shot_3",
+        "characterIds": [
+          "char_protagonist"
+        ],
+        "suggestedCameraMovement": "Rack focus from foreground duvet to background door."
+      },
+      {
+        "timingConfidence": "estimated",
+        "beatIds": [
+          "beat_5",
+          "beat_6"
+        ],
+        "characterIds": [
+          "char_intruder"
+        ],
+        "suggestedCameraMovement": "Slow pan.",
+        "suggestedComposition": "Shadow dominant in frame.",
+        "emotionalPurpose": "Fear.",
+        "suggestedFraming": "Wide",
+        "narrativePurpose": "Introduce the supernatural intruder.",
+        "shotId": "shot_4",
+        "suggestedDurationSec": 11,
+        "locationId": "loc_bedroom",
+        "requiredVisibleActions": [
+          "Shadow moving"
+        ],
+        "associatedNarrationText": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human. <gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+        "continuityNotes": "None.",
+        "lightingDirection": "Strong side light to exaggerate shadow.",
+        "propIds": []
+      },
+      {
+        "suggestedComposition": "Subject centered.",
+        "requiredVisibleActions": [
+          "Peeking",
+          "Reaction to mattress"
+        ],
+        "narrativePurpose": "The final scare.",
+        "suggestedFraming": "Close-up",
+        "locationId": "loc_bedroom",
+        "propIds": [
+          "prop_duvet"
+        ],
+        "shotId": "shot_5",
+        "lightingDirection": "Pitch black on the side where mattress depresses.",
+        "suggestedDurationSec": 12,
+        "emotionalPurpose": "Terrifying climax.",
+        "timingConfidence": "estimated",
+        "suggestedCameraMovement": "Static, then sudden zoom in on eye.",
+        "continuityNotes": "None.",
+        "beatIds": [
+          "beat_7",
+          "beat_8"
+        ],
+        "associatedNarrationText": "I slowly peek over the covers, but my room is empty. Then, I feel the mattress depress behind me, as if someone just sat down.",
+        "characterIds": [
+          "char_protagonist"
+        ]
+      }
+    ],
+    "colorScript": [
+      {
+        "contrast": "High",
+        "accentColors": [
+          "#5a5a5a"
+        ],
+        "beatIds": [
+          "beat_1",
+          "beat_2"
+        ],
+        "saturation": "Low",
+        "lightingTemperature": "Cool/Blue",
+        "sequenceName": "The Setup",
+        "emotionalPurpose": "Establish cold reality.",
+        "dominantColors": [
+          "#2e3a4e",
+          "#1b1b1b"
+        ]
+      },
+      {
+        "sequenceName": "The Intrusion",
+        "emotionalPurpose": "Psychological breakdown.",
+        "dominantColors": [
+          "#000000",
+          "#1a1a1a"
+        ],
+        "saturation": "Very Low",
+        "lightingTemperature": "Desaturated",
+        "beatIds": [
+          "beat_3",
+          "beat_4",
+          "beat_5",
+          "beat_6"
+        ],
+        "accentColors": [
+          "#990000"
+        ],
+        "contrast": "Harsh"
+      },
+      {
+        "sequenceName": "The Climax",
+        "contrast": "Extreme",
+        "saturation": "Zero",
+        "dominantColors": [
+          "#000000",
+          "#222222"
+        ],
+        "beatIds": [
+          "beat_7",
+          "beat_8"
+        ],
+        "accentColors": [
+          "#7a0000"
+        ],
+        "lightingTemperature": "Neutral",
+        "emotionalPurpose": "Total helplessness."
+      }
+    ],
+    "title": "The Uninvited Guest",
+    "storySummary": "A person locked in their room at night experiences the terrifying sensation of an intruder despite having double-checked all security, culminating in an impossible, unseen presence sitting on their bed.",
+    "productionId": "prod_story-1797310053140-652792_350cf0d12f",
+    "locationRegistry": [
+      {
+        "weather": "Quiet, still night.",
+        "timeOfDay": "Midnight",
+        "environmentCategory": "Domestic Interior",
+        "spatialRelationships": "The bed is situated opposite the door, forcing a clear line of sight for the intruder.",
+        "locationName": "The Bedroom",
+        "timePeriod": "Contemporary",
+        "importantFurniture": [
+          "Heavy oak bedroom door",
+          "Wooden-framed bed"
+        ],
+        "requiredPropIds": [
+          "prop_deadbolt",
+          "prop_doorhandle",
+          "prop_duvet"
+        ],
+        "materials": [
+          "Wood",
+          "Fabric",
+          "Cold metal"
+        ],
+        "storySpecificDetails": "Floorboards are loose and clearly marked on the floor plan.",
+        "importantLandmarks": [
+          "The Bedroom Door",
+          "The Bed Frame"
+        ],
+        "architecturalDescription": "Small, claustrophobic room with old wooden floorboards that creak under pressure.",
+        "atmosphere": "Oppressive, heavy, silent.",
+        "environmentalMotion": [
+          "Dust motes dancing in slivers of moonlight"
+        ],
+        "locationId": "loc_bedroom",
+        "lightingSources": [
+          "Moonlight through blinds",
+          "Hallway ambient light"
+        ]
+      }
+    ],
+    "environmentalEffects": [
+      {
+        "effectId": "fx_fog",
+        "visualDescription": "Thin mist to help sell the shadow's shape.",
+        "effectType": "Volumetric Fog",
+        "intensity": "Medium",
+        "beatIds": [
+          "beat_5",
+          "beat_6"
+        ],
+        "locationId": "loc_bedroom"
+      }
+    ],
+    "schemaVersion": "cadence.production.v1",
+    "sourceRevision": "rev_350cf0d12f7b10e45889e93d",
+    "lightingDirection": {
+      "overallApproach": "Low-key noir with heavy shadows, mimicking moonlight through a slat-blind.",
+      "progression": [
+        {
+          "moodEffect": "Sterile safety",
+          "practicalSources": [
+            "None"
+          ],
+          "beatIds": [
+            "beat_1",
+            "beat_2"
+          ],
+          "fillAndShadow": "Heavy dark shadows.",
+          "keyLight": "Moonlight cool blue"
+        },
+        {
+          "practicalSources": [
+            "None"
+          ],
+          "fillAndShadow": "Deep contrast.",
+          "keyLight": "Moonlight streaming from door",
+          "moodEffect": "Intrusion",
+          "beatIds": [
+            "beat_3",
+            "beat_4",
+            "beat_5",
+            "beat_6"
+          ]
+        },
+        {
+          "practicalSources": [
+            "None"
+          ],
+          "fillAndShadow": "Absolute blackness.",
+          "beatIds": [
+            "beat_7",
+            "beat_8"
+          ],
+          "keyLight": "Faint grey gloom",
+          "moodEffect": "Isolation"
+        }
+      ]
+    },
+    "narrationTiming": {
+      "estimatedTotalSec": 44.99,
+      "timingSource": "estimated",
+      "segments": [
+        {
+          "beatId": "beat_1",
+          "endSec": 7.36,
+          "timingConfidence": "estimated",
+          "text": "I checked the deadbolt three times before bed, but the hallway floorboards are creaking under someone else's weight.",
+          "segmentId": "seg_1",
+          "estimatedDurationSec": 7.36,
+          "startSec": 0
+        },
+        {
+          "endSec": 11.04,
+          "beatId": "beat_2",
+          "estimatedDurationSec": 3.68,
+          "timingConfidence": "estimated",
+          "startSec": 7.36,
+          "segmentId": "seg_2",
+          "text": "<breath> It’s rhythmic, slow, and definitely not the house settling."
+        },
+        {
+          "startSec": 11.04,
+          "beatId": "beat_3",
+          "endSec": 17.59,
+          "timingConfidence": "estimated",
+          "text": "I’m huddled under my duvet, listening to the |precise| click of my bedroom door handle turning.",
+          "segmentId": "seg_3",
+          "estimatedDurationSec": 6.55
+        },
+        {
+          "startSec": 17.59,
+          "beatId": "beat_4",
+          "endSec": 20.86,
+          "timingConfidence": "estimated",
+          "text": "It shouldn't be possible—I have the only key.",
+          "estimatedDurationSec": 3.27,
+          "segmentId": "seg_4"
+        },
+        {
+          "text": "A shadow stretches across the carpet, casting a silhouette that looks far too tall to be human.",
+          "estimatedDurationSec": 6.95,
+          "timingConfidence": "estimated",
+          "beatId": "beat_5",
+          "endSec": 27.81,
+          "segmentId": "seg_5",
+          "startSec": 20.86
+        },
+        {
+          "timingConfidence": "estimated",
+          "endSec": 34.76,
+          "beatId": "beat_6",
+          "estimatedDurationSec": 6.95,
+          "startSec": 27.81,
+          "text": "<gasp> The figure stops at the foot of my bed, humming a lullaby my mother used to sing.",
+          "segmentId": "seg_6"
+        },
+        {
+          "timingConfidence": "estimated",
+          "text": "I slowly peek over the covers, but my room is empty.",
+          "estimatedDurationSec": 4.5,
+          "startSec": 34.76,
+          "endSec": 39.26,
+          "beatId": "beat_7",
+          "segmentId": "seg_7"
+        },
+        {
+          "startSec": 39.26,
+          "estimatedDurationSec": 5.73,
+          "text": "Then, I feel the mattress depress behind me, as if someone just sat down.",
+          "beatId": "beat_8",
+          "endSec": 44.99,
+          "timingConfidence": "estimated",
+          "segmentId": "seg_8"
+        }
+      ],
+      "note": "Estimated from word count and target pacing; Story Shorts must perform final audio alignment using the generated WAV duration.",
+      "isVerified": false
+    },
+    "emotionalProgression": [
+      {
+        "intensity": 2,
+        "beatId": "beat_1",
+        "stageLabel": "False Security",
+        "dominantEmotion": "Control",
+        "visualManifestation": "Tight shot of locking mechanism."
+      },
+      {
+        "beatId": "beat_2",
+        "intensity": 4,
+        "stageLabel": "Heightened Awareness",
+        "dominantEmotion": "Alertness",
+        "visualManifestation": "Tense eye movement."
+      },
+      {
+        "visualManifestation": "Door handle turning in the dark.",
+        "intensity": 6,
+        "beatId": "beat_3",
+        "stageLabel": "Disbelief",
+        "dominantEmotion": "Confusion"
+      },
+      {
+        "stageLabel": "Panic",
+        "beatId": "beat_4",
+        "dominantEmotion": "Fear",
+        "visualManifestation": "Rapid eye blinking.",
+        "intensity": 7
+      },
+      {
+        "dominantEmotion": "Dread",
+        "stageLabel": "Supernatural Dread",
+        "beatId": "beat_5",
+        "intensity": 8,
+        "visualManifestation": "Elongated shadow."
+      },
+      {
+        "visualManifestation": "Shadow looming over the bed.",
+        "dominantEmotion": "Grief/Fear",
+        "stageLabel": "Intimate Terror",
+        "beatId": "beat_6",
+        "intensity": 9
+      },
+      {
+        "beatId": "beat_7",
+        "dominantEmotion": "Confused Hope",
+        "intensity": 5,
+        "stageLabel": "False Relief",
+        "visualManifestation": "Empty room."
+      },
+      {
+        "beatId": "beat_8",
+        "stageLabel": "Final Climax",
+        "visualManifestation": "Mattress indentation.",
+        "intensity": 10,
+        "dominantEmotion": "Absolute Terror"
+      }
+    ],
+    "originalIdea": "home robbery",
+    "soundDesignSuggestions": {
+      "intentionalSilence": "Total silence from the moment the figure hums until the mattress depresses.",
+      "environmentalAmbience": [
+        "Low drone, barely audible.",
+        "Wind whistling outside."
+      ],
+      "musicMood": "Minimalist, dissonant strings that rise in tension.",
+      "soundCues": [
+        {
+          "beatId": "beat_1",
+          "emotionalPurpose": "Solidify sense of safety.",
+          "cueName": "BoltClick",
+          "description": "Sharp, metallic click.",
+          "timingHint": "Action"
+        },
+        {
+          "emotionalPurpose": "Personal fear.",
+          "description": "Faint, distorted humming of a lullaby.",
+          "cueName": "Lullaby",
+          "timingHint": "Figure stops",
+          "beatId": "beat_6"
+        }
+      ],
+      "characterFootsteps": "Dry, wooden creaking, perfectly rhythmic.",
+      "musicProgression": "Starts silent, adds deep bass rumbling in beat 3, cuts completely for the final beat.",
+      "emotionalEmphasis": "The sound of the protagonist's breathing is the most important element.",
+      "objectInteractions": [
+        "Metallic scraping of deadbolt.",
+        "Metallic squeak of door handle."
+      ]
+    }
+  }
+}

@@ -1,0 +1,490 @@
+{
+ "made_at": 1797044299.3037488,
+ "story_sha256": "00e746fa38eb8a733c2a3e7d335e526a11cffb8b4ea402d82944af0f59878179",
+ "pass": false,
+ "errors": 22,
+ "warnings": 0,
+ "shots": [
+  {
+   "index": 0,
+   "beat": "b1",
+   "words": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction\u2014and nobody knows why.",
+   "beat_words": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction\u2014and nobody knows why.",
+   "shot": "establishing",
+   "planned": "establishing",
+   "location": "lane-night",
+   "who": [],
+   "coverage": false,
+   "seconds": 2.67,
+   "still": "shot-00.png",
+   "issues": [
+    "dress-crate201x1_lid3.001 and main_tree0-1_t.003 pass into each other (7.71 deep)",
+    "dress-crate201x1_plank02.001 and main_tree0-1_t.003 pass into each other (7.83 deep)",
+    "dress-crate201x1_plank20.001 and main_tree0-1_t.003 pass into each other (7.66 deep)",
+    "ground_main.003 and sunrise-stalls2x0_front have surfaces on top of each other (they will shimmer)",
+    "ground_main.003 and sunrise-stalls2x1_front have surfaces on top of each other (they will shimmer)"
+   ]
+  },
+  {
+   "index": 1,
+   "beat": "b1",
+   "words": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction\u2014and nobody knows why.",
+   "beat_words": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction\u2014and nobody knows why.",
+   "shot": "low-angle",
+   "planned": "low-angle",
+   "location": "plaza-day",
+   "who": [
+    "First Stone Knight holding sword"
+   ],
+   "coverage": false,
+   "seconds": 2.7,
+   "still": "shot-01.png",
+   "issues": []
+  },
+  {
+   "index": 2,
+   "beat": "b1",
+   "words": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction\u2014and nobody knows why.",
+   "beat_words": "Every morning in this foggy village, the stone statues in the square are facing a brand-new direction\u2014and nobody knows why.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "plaza-day",
+   "who": [
+    "Second Stone Knight holding sword"
+   ],
+   "coverage": false,
+   "seconds": 2.67,
+   "still": "shot-02.png",
+   "issues": []
+  },
+  {
+   "index": 3,
+   "beat": "b2",
+   "words": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "beat_words": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "shot": "push-in",
+   "planned": "push-in",
+   "location": "plaza-day",
+   "who": [
+    "Clara look-around"
+   ],
+   "coverage": false,
+   "seconds": 2.4,
+   "still": "shot-03.png",
+   "issues": []
+  },
+  {
+   "index": 4,
+   "beat": "b2",
+   "words": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "beat_words": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "plaza-day",
+   "who": [
+    "Clara"
+   ],
+   "coverage": true,
+   "seconds": 1.77,
+   "still": "shot-04.png",
+   "issues": []
+  },
+  {
+   "index": 5,
+   "beat": "b2",
+   "words": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "beat_words": "In seventeen-sixty, Clara notices the three stone knights in the mountain plaza pointing at the old town hall.",
+   "shot": "over-shoulder",
+   "planned": "over-shoulder",
+   "location": "plaza-day",
+   "who": [
+    "Clara point",
+    "First Stone Knight point holding sword",
+    "Second Stone Knight point holding sword"
+   ],
+   "coverage": false,
+   "seconds": 1.87,
+   "still": "shot-05.png",
+   "issues": [
+    "knight-one and knight-two pass through each other",
+    "knight-one's face is blocked or off screen (2/6 points visible)",
+    "knight-one's face is blocked or off screen (1/6 points visible)"
+   ]
+  },
+  {
+   "index": 6,
+   "beat": "b3",
+   "words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "beat_words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "plaza-night",
+   "who": [
+    "First Stone Knight"
+   ],
+   "coverage": false,
+   "seconds": 1.8,
+   "still": "shot-06.png",
+   "issues": []
+  },
+  {
+   "index": 7,
+   "beat": "b3",
+   "words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "beat_words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "shot": "push-in",
+   "planned": "push-in",
+   "location": "plaza-night",
+   "who": [
+    "Clara hide holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 2.37,
+   "still": "shot-07.png",
+   "issues": [
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 8,
+   "beat": "b3",
+   "words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "beat_words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "plaza-night",
+   "who": [
+    "Second Stone Knight"
+   ],
+   "coverage": false,
+   "seconds": 1.83,
+   "still": "shot-08.png",
+   "issues": []
+  },
+  {
+   "index": 9,
+   "beat": "b3",
+   "words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "beat_words": "Determined to catch the prankster, she pulls her red cloak tight and hides behind a stone wall in swirling midnight fog with her glowing lantern.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "plaza-night",
+   "who": [
+    "Third Stone Knight"
+   ],
+   "coverage": false,
+   "seconds": 1.8,
+   "still": "shot-09.png",
+   "issues": []
+  },
+  {
+   "index": 10,
+   "beat": "b4",
+   "words": "As the clock strikes twelve, the cobblestones rumble.",
+   "beat_words": "As the clock strikes twelve, the cobblestones rumble.",
+   "shot": "wide-player",
+   "planned": "detail",
+   "location": "plaza-night",
+   "who": [],
+   "coverage": false,
+   "seconds": 1.73,
+   "still": "shot-10.png",
+   "issues": []
+  },
+  {
+   "index": 11,
+   "beat": "b4",
+   "words": "As the clock strikes twelve, the cobblestones rumble.",
+   "beat_words": "As the clock strikes twelve, the cobblestones rumble.",
+   "shot": "aerial",
+   "planned": "aerial",
+   "location": "plaza-night",
+   "who": [],
+   "coverage": false,
+   "seconds": 1.73,
+   "still": "shot-11.png",
+   "issues": []
+  },
+  {
+   "index": 12,
+   "beat": "b5",
+   "words": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "beat_words": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "shot": "close-up-reaction",
+   "planned": "close-up-reaction",
+   "location": "plaza-night",
+   "who": [
+    "Clara holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 2.27,
+   "still": "shot-12.png",
+   "issues": [
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 13,
+   "beat": "b5",
+   "words": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "beat_words": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "shot": "low-angle",
+   "planned": "low-angle",
+   "location": "plaza-night",
+   "who": [
+    "First Stone Knight stomp holding sword"
+   ],
+   "coverage": false,
+   "seconds": 2.37,
+   "still": "shot-13.png",
+   "issues": []
+  },
+  {
+   "index": 14,
+   "beat": "b5",
+   "words": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "beat_words": "Clara gasps as the giant statues grind to life, marching off their pedestals with stone swords and torches.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "plaza-night",
+   "who": [
+    "First Stone Knight holding sword",
+    "Second Stone Knight march holding torch",
+    "Clara cower holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 2.37,
+   "still": "shot-14.png",
+   "issues": [
+    "knight-one and knight-two pass through each other",
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 15,
+   "beat": "b6",
+   "words": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "beat_words": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "shot": "high-angle",
+   "planned": "high-angle",
+   "location": "plaza-night",
+   "who": [
+    "First Stone Knight kneel holding sword",
+    "Second Stone Knight point holding torch",
+    "Clara look-around holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 1.97,
+   "still": "shot-15.png",
+   "issues": [
+    "knight-one and knight-two pass through each other"
+   ]
+  },
+  {
+   "index": 16,
+   "beat": "b6",
+   "words": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "beat_words": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "shot": "wide-player",
+   "planned": "detail",
+   "location": "plaza-night",
+   "who": [],
+   "coverage": false,
+   "seconds": 1.97,
+   "still": "shot-16.png",
+   "issues": []
+  },
+  {
+   "index": 17,
+   "beat": "b6",
+   "words": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "beat_words": "Instead of chasing her, they surround the town hall cellar door and point at thick gray smoke curling underneath.",
+   "shot": "over-shoulder",
+   "planned": "over-shoulder",
+   "location": "plaza-night",
+   "who": [
+    "Clara look-around holding lantern",
+    "Second Stone Knight point holding torch"
+   ],
+   "coverage": false,
+   "seconds": 2.0,
+   "still": "shot-17.png",
+   "issues": []
+  },
+  {
+   "index": 18,
+   "beat": "b7",
+   "words": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "beat_words": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "shot": "establishing",
+   "planned": "establishing",
+   "location": "lane-night",
+   "who": [],
+   "coverage": false,
+   "seconds": 2.2,
+   "still": "shot-18.png",
+   "issues": []
+  },
+  {
+   "index": 19,
+   "beat": "b7",
+   "words": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "beat_words": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "shot": "tracking",
+   "planned": "tracking",
+   "location": "lane-night",
+   "who": [
+    "Clara run-in holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 2.2,
+   "still": "shot-19.png",
+   "issues": [
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 20,
+   "beat": "b7",
+   "words": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "beat_words": "Clara sprints down the lantern-lit street to wake Watchman Thomas.",
+   "shot": "low-angle",
+   "planned": "low-angle",
+   "location": "lane-night",
+   "who": [
+    "Clara holding lantern",
+    "Watchman Thomas look-around"
+   ],
+   "coverage": false,
+   "seconds": 2.23,
+   "still": "shot-20.png",
+   "issues": [
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 21,
+   "beat": "b8",
+   "words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "beat_words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "shot": "wide-player",
+   "planned": "wide-player",
+   "location": "plaza-night-fire",
+   "who": [
+    "Watchman Thomas reach holding key",
+    "Clara holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 2.07,
+   "still": "shot-21.png",
+   "issues": [
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 22,
+   "beat": "b8",
+   "words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "beat_words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "shot": "establishing",
+   "planned": "establishing",
+   "location": "town-hall-cellar",
+   "who": [],
+   "coverage": false,
+   "seconds": 2.03,
+   "still": "shot-22.png",
+   "issues": []
+  },
+  {
+   "index": 23,
+   "beat": "b8",
+   "words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "beat_words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "shot": "push-in",
+   "planned": "push-in",
+   "location": "town-hall-cellar",
+   "who": [
+    "Watchman Thomas pour",
+    "Clara holding lantern"
+   ],
+   "coverage": false,
+   "seconds": 2.67,
+   "still": "shot-23.png",
+   "issues": [
+    "clara's right hand can't be found to check the lantern they hold"
+   ]
+  },
+  {
+   "index": 24,
+   "beat": "b8",
+   "words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "beat_words": "In his blue coat, Thomas unlocks the cellar with his iron key and stops a forgotten candle from sparking a fire.",
+   "shot": "over-shoulder",
+   "planned": "over-shoulder",
+   "location": "town-hall-cellar",
+   "who": [
+    "Clara nod holding lantern",
+    "Watchman Thomas nod holding key"
+   ],
+   "coverage": false,
+   "seconds": 2.07,
+   "still": "shot-24.png",
+   "issues": []
+  },
+  {
+   "index": 25,
+   "beat": "b9",
+   "words": "At golden sunrise, the knights stand frozen again\u2014now pointing their stone swords proudly at Clara.",
+   "beat_words": "At golden sunrise, the knights stand frozen again\u2014now pointing their stone swords proudly at Clara.",
+   "shot": "establishing",
+   "planned": "establishing",
+   "location": "plaza-sunrise",
+   "who": [],
+   "coverage": false,
+   "seconds": 2.03,
+   "still": "shot-25.png",
+   "issues": []
+  },
+  {
+   "index": 26,
+   "beat": "b9",
+   "words": "At golden sunrise, the knights stand frozen again\u2014now pointing their stone swords proudly at Clara.",
+   "beat_words": "At golden sunrise, the knights stand frozen again\u2014now pointing their stone swords proudly at Clara.",
+   "shot": "two-shot",
+   "planned": "two-shot",
+   "location": "plaza-sunrise",
+   "who": [
+    "Clara show-off",
+    "Watchman Thomas salute"
+   ],
+   "coverage": false,
+   "seconds": 2.07,
+   "still": "shot-26.png",
+   "issues": []
+  },
+  {
+   "index": 27,
+   "beat": "b9",
+   "words": "At golden sunrise, the knights stand frozen again\u2014now pointing their stone swords proudly at Clara.",
+   "beat_words": "At golden sunrise, the knights stand frozen again\u2014now pointing their stone swords proudly at Clara.",
+   "shot": "low-angle",
+   "planned": "low-angle",
+   "location": "plaza-sunrise",
+   "who": [
+    "First Stone Knight point holding sword",
+    "Second Stone Knight point holding sword",
+    "Clara wave"
+   ],
+   "coverage": false,
+   "seconds": 2.03,
+   "still": "shot-27.png",
+   "issues": [
+    "knight-one and knight-two pass through each other",
+    "knight-one's face is blocked or off screen (3/6 points visible)",
+    "knight-one's face is blocked or off screen (2/6 points visible)",
+    "knight-one's face is blocked or off screen (1/6 points visible)",
+    "knight-one's face is blocked or off screen (0/6 points visible)"
+   ]
+  }
+ ]
+}
