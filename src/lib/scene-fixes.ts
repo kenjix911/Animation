@@ -49,7 +49,7 @@ function moodFaces(s: Story, fixes: string[], comedy: boolean) {
 }
 
 // ------------------------------------------------------------------ 2. people react to a fire
-const CALM_ACTS = [undefined, "", "nod", "lean-in", "cross-arms", "hands-on-hips", "show-off", "cheer", "wave", "shrug", "read",
+const CALM_ACTS = [undefined, "", "nod", "lean-in", "cross-arms", "show-off", "cheer", "wave", "shrug", "read",
   "write", "eat", "bow", "salute", "stand-guard", "slump", "talk", "argue"];
 const CALM_EXTRAS: Record<string, string> = { walk: "flee", talk: "flee", work: "flee", stand: "watch" };
 const burning = (l: Loc | undefined) => !!l && !l.state && (l.effects ?? []).includes("fire");

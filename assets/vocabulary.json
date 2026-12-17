@@ -64,7 +64,6 @@
     "shrug": "Shrugs.",
     "argue": "Both arms going, leaning in: arguing, protesting, shouting.",
     "cross-arms": "Folds the arms: stubborn, unimpressed, waiting.",
-    "hands-on-hips": "Hands on the hips: confident, impatient.",
     "wave": "Waves.",
     "beckon": "Waves someone over: come here.",
     "search": "Bent over, looking around on the ground for something.",
@@ -82,7 +81,8 @@
     "sneeze": "Ah... ah... CHOO: tips back, then snaps forward, eyes squeezed shut. Pair with the effect splat when something bursts.",
     "pour": "Tips what's in the hand out over something in front and shakes it out: spice from a shaker, a potion from a bottle, water from a bucket (\"added a lot of nutmeg\", \"poured water on the flames\").",
     "hold-breath": "Holds their breath, chest up and dead still, lips pressed; then lets it out: shoulders drop, head sinks, mouth opens. Hiding, listening, relief.",
-    "gasp": "A sharp breath in: head snaps back, hands jump, mouth flies open and stays open. A shock seen or felt."
+    "gasp": "A sharp breath in: head snaps back, hands jump, mouth flies open and stays open. A shock seen or felt.",
+    "peek-over-covers": "Lying in bed under the covers (pose sleep, a place with a bed): the head comes up off the pillow in small nervous pushes, the chin tucks and the eyes look over the covers down the bed, darting; then it sinks back a little. Filmed low from the foot of the bed, the covers across the bottom of the picture."
   },
   "props": {
     "phone": "A phone. Insert shots show a photo on its screen.",
@@ -298,6 +298,7 @@
     "handle-turn": "A door's knob turns slowly, as if someone on the other side were trying it. Doors only; a detail shot of the door looks at the knob.",
     "bolt-lock": "A slide bolt slides shut. Only a bolt (a custom object whose bar is marked to slide).",
     "bolt-unlock": "A slide bolt slides open by itself.",
+    "bolt-check": "Someone checks a slide bolt (\"I checked the deadbolt three times\"): as many deliberate tries as the words say (shot.checks, set from the beat's words: \"twice\" 2, no number once), each pulling it back and driving it home, a moment's stillness after each; slid shut first if it was open; ends shut. With shot.hand, their own hand does it. Only a bolt.",
     "sink": "Something nobody can see sits on a bed: the mattress and covers sink at the foot, on the side nearer the door, and stay sunk. Beds only."
   },
   "shadow_moves": {

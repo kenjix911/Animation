@@ -7,6 +7,7 @@
 // - a prop in someone's hands has a reason (the words name it, the action uses it, it lights the dark, it's their job);
 // - a sound effect only with what makes that sound on screen; camera shake only for an impact in the words.
 // fixStory() repairs a directed plan (the director calls it); problems() lists what's still wrong (03-check errors).
+import { checksSaid, MAX_CHECKS, PEEK, timesWord } from "./capabilities.ts";
 import { worthKeeping } from "./library.ts";
 import { fixScenes } from "./scene-fixes.ts";
 import { namedThings, syncShots } from "./sync.ts";
@@ -526,6 +527,17 @@ function showNamed(s: Story, fixes: string[]) {
           fixes.push(`${b.id}: ${who} sneaks: worried`);
         }
       }
+      // peeking over the covers (PR 2, "I slowly peek over the covers"): whoever lies in bed in this beat lifts their head
+      // and looks over the covers, in their close-up if there is one (filmed from the foot of the bed: covers.py). Only
+      // someone already lying in bed: a bed isn't invented for it
+      if (PEEK.test(p) && !b.shots.some((sh) => sh.actions?.[who] === "peek-over-covers")) {
+        const lying = b.shots.filter((sh) => sh.in_frame.includes(who) && (sh as any).poses?.[who] === "sleep");
+        const sh = lying.find((x) => x.shot === "close-up-reaction" && x.focus === who) ?? lying[0];
+        if (sh) {
+          sh.actions = { ...(sh.actions ?? {}), [who]: "peek-over-covers" };
+          fixes.push(`${b.id}: the words say ${who} peeks over the covers: lying in bed, the head comes up over them`);
+        }
+      }
       // searching: looking around (or along the ground)
       if (SEARCH.test(p) && !b.shots.some((sh) => ["search", "look-around"].includes(sh.actions?.[who] ?? ""))) {
         const sh = shotFor(b, who, { free: true, fixes, why: `${who} searches`, cue });
@@ -881,6 +893,28 @@ export function fixStory(s: Story, comedy = false): string[] {
   }
 }
 
+/** A bolt checked as many times as the words say (PR 2, owner 2026-12-15: "make the bolt check count match the words"):
+ *  every bolt-check shot gets `checks` from its beat's narration ("three times" 3, "twice" 2, "double-checked" 2, "again
+ *  and again" 3, no number once), at most MAX_CHECKS; a shot with no bolt-check carries none. */
+function countChecks(s: Story, fixes: string[]) {
+  for (const b of s.beats) {
+    b.shots.forEach((sh, i) => {
+      const x = sh as { object_moves?: Record<string, string>; checks?: number };
+      const oid = Object.entries(x.object_moves ?? {}).find(([, m]) => m === "bolt-check")?.[0];
+      if (!oid) {
+        if (x.checks !== undefined) { delete x.checks; fixes.push(`${b.id} shot ${i + 1}: no bolt is checked here, so no count of checks`); }
+        return;
+      }
+      const said = checksSaid(b.narration ?? "");
+      const n = Math.min(MAX_CHECKS, said?.n ?? 1);
+      if (x.checks === n) return;
+      x.checks = n;
+      fixes.push(`${b.id} shot ${i + 1}: ${said?.said ? `the words say "${said.said}"` : "the words give no number"}: the ${oid} is checked ${timesWord(n)}`
+        + (said && said.n > MAX_CHECKS ? ` (at most ${MAX_CHECKS} in one close look)` : ""));
+    });
+  }
+}
+
 function fixPlan(s: Story, comedy = false): string[] {
   const fixes: string[] = [];
   placeLooks(s, fixes);  // (first: the close-ups below look for the bakery's oven)
@@ -889,6 +923,7 @@ function fixPlan(s: Story, comedy = false): string[] {
   spreadTo(s, fixes);
   builtStreets(s, fixes);
   fireCrews(s, fixes);
+  countChecks(s, fixes);
   const locs = s.locations ?? [];
   const year = storyYear(s);
   const firedAt = new Set<string>();

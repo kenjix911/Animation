@@ -142,7 +142,10 @@ assert.equal(lookAtBed.shot, "high-angle", "seen from above (a close look at a b
 assert.equal(lookAtBed.focus, "occupant");
 const trace = traceProduction(plan, p);
 const t = (beat: string) => trace.filter((x) => x.beat === beat);
-assert.deepEqual(plan.beats[0].shots[0].object_moves, { deadbolt: "bolt-lock" }, `b1: the bolt slides shut in the close look at it (the package: Unlocked → Locked): ${fixes.join(" | ")}`);
+// "I checked the deadbolt three times": checked, not just slid (PR 2), as many times as the words say, ending shut
+assert.deepEqual(plan.beats[0].shots[0].object_moves, { deadbolt: "bolt-check" }, `b1: the bolt is checked in the close look at it: ${fixes.join(" | ")}`);
+assert.equal(plan.beats[0].shots[0].checks, 3, "three times, as the words say");
+assert.ok(fixes.some((f) => /^b1: the bedroom door deadbolt is checked three times, ending shut in the close look at it$/.test(f)), `and it is said: ${fixes.join(" | ")}`);
 assert.deepEqual(t("b1").map((x) => [x.status, x.shots]), [["planned", [0]], ["planned", [0]]], "the bolt sliding and the hand sliding it: planned");
 assert.equal(plan.beats[0].shots[0].hand, "occupant", "the Occupant's own hand slides it (motion.py: their arm reaches in)");
 assert.ok(!(plan.beats[0].shots[0].in_frame ?? []).includes("occupant"), "only the hand is seen, not the whole of them");

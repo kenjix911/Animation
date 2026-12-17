@@ -27,6 +27,7 @@ import { splitBeats } from "../lib/beats.ts";
 import { checkLine } from "../lib/lines.ts";
 import { previewHook } from "../lib/hook.ts";
 import { adoptPackage, applyProduction, beatProp, directorVision, mustShow, propObject, readProduction, traceProduction, type Production } from "../lib/production.ts";
+import { detailShotCue, orderShotsAfterHook } from "../lib/shot-cues.ts";
 
 const ROOT = process.cwd();
 const arg = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -649,15 +650,25 @@ function build(raw: any, source: "site" | "local"): { story: Record<string, any>
         if (inFrame.includes(hand)) inFrame.splice(inFrame.indexOf(hand), 1);
       }
       if (sh.eyes === true && kind === "close-up-reaction" && focus) extra.intent = "eyes";
+      const proposedCue = n > 0 ? cueIn(sh.words, beatTexts[i] ?? "") : undefined;
+      // A detail insert must cut when its subject is named, not at an unrelated later phrase supplied by the model
+      // (the model's own cue stays when it names the subject: a later mention, chosen on purpose).
+      const objectCue = kind === "detail" && subject
+        ? detailShotCue(beatTexts[i] ?? "", subject, loc.objects, proposedCue)
+        : null;
       shots.push({ shot: kind, location: loc.id, in_frame: inFrame, focus, ...(subject ? { subject } : {}), faces, poses, actions, ...extra,
         ...(Object.keys(direction).length ? { direction } : {}), ...(Object.keys(holds).length ? { holds } : {}),
         prop: null, effect: effects.includes(sh.effect) ? sh.effect : null, sfx: sounds.includes(sh.sfx) ? sh.sfx : null, on_screen_text: null,
-        ...(n > 0 && cueIn(sh.words, beatTexts[i] ?? "") ? { cue: cueIn(sh.words, beatTexts[i] ?? "") } : {}) });
+        ...(objectCue ? { cue: objectCue.cue } : proposedCue ? { cue: proposedCue } : {}) });
     }
     if (!shots.length) {
       shots.push({ shot: "wide-player", location: locs[0].id, in_frame: [chars[0].id], focus: chars[0].id, faces: { [chars[0].id]: "neutral" }, poses: {}, actions: {}, prop: null, effect: null, sfx: null, on_screen_text: null });
       wrong.push(`${bid}: no shots: plan at least one shot that shows "${spoken(beatTexts[i] ?? "").slice(0, 40)}"`);
     }
+    // Keep the opening hook shot, then put cued inserts in the order their subjects are spoken.
+    // This prevents a later generic phrase (e.g. "under someone") from pushing an earlier named prop
+    // (e.g. "deadbolt") to the end of the beat.
+    if (shots.length > 2) shots.splice(0, shots.length, ...orderShotsAfterHook(shots, beatTexts[i] ?? ""));
     // never the same shot kind twice in a row inside a beat
     for (let k = 1; k < shots.length; k++) if (shots[k].shot === shots[k - 1].shot && shots[k].shot === "wide-player" && shots[k].in_frame.length >= 2) shots[k].shot = "two-shot";
     // a spoken line: someone on screen in this beat, short, clean (the voice step gives them their own voice)

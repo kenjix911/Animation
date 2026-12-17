@@ -27,7 +27,7 @@ assert.equal(styles.man.worried, "concerned", "a man's worried face is a frown")
 const burning = (sh: any) => (loc(sh.location)?.effects ?? []).includes("fire");
 for (const sh of shots.filter(burning)) for (const id of sh.in_frame) {
   const a = sh.actions?.[id];
-  assert.ok(a && !["nod", "wave", "cheer", "show-off", "hands-on-hips"].includes(a), `${sh.location}: ${id} reacts to the fire (${a})`);
+  assert.ok(a && !["nod", "wave", "cheer", "show-off"].includes(a), `${sh.location}: ${id} reacts to the fire (${a})`);
 }
 for (const l of s.locations.filter((l: any) => (l.effects ?? []).includes("fire")))
   for (const g of l.extras ?? []) assert.ok(!["walk", "talk", "stand", "work"].includes(g.activity), `${l.id}: ${g.who} react to the fire (${g.activity})`);

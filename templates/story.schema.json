@@ -343,12 +343,18 @@
                 "object_moves": {
                   "type": "object",
                   "additionalProperties": { "type": "string" },
-                  "description": "objectId -> what it does by itself in this shot (assets/vocabulary.json object_moves: handle-turn, bolt-lock, bolt-unlock, sink). Built by src/blender/motion.py."
+                  "description": "objectId -> what it does by itself in this shot (assets/vocabulary.json object_moves: handle-turn, bolt-lock, bolt-unlock, bolt-check, sink). Built by src/blender/motion.py."
                 },
                 "shadow": {
                   "type": ["object", "null"],
                   "properties": { "who": { "type": "string" }, "move": { "type": "string" } },
                   "description": "A character seen only as their shadow (vocabulary shadow_moves: approach, still), never in in_frame. Needs a room with a door and a bed."
+                },
+                "checks": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6,
+                  "description": "A shot with a bolt-check: how many times the bolt is checked (pulled back and driven home), as the beat's words say (\"three times\", \"twice\", \"double-checked\"; no number: once). Set by show-the-words."
                 },
                 "hand": {
                   "type": "string",

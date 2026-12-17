@@ -398,14 +398,6 @@ function step(seed: number, soft: boolean) {  // a footstep: the heel, then the 
   }
   return s;
 }
-function rustle() {  // clothes moving with a quick gesture
-  const s = buf(0.5), n = bandNoise(611, 1200, 7000), r = rng(612);
-  for (let i = 0; i < s.length; i++) {
-    const t = i / SR;
-    s[i] = n() * Math.sin((Math.PI * t) / 0.5) ** 1.5 * (0.7 + 0.3 * Math.sin(TAU * 13 * t + r()));
-  }
-  return s;
-}
 function thud() {  // a knee or a body meeting the floor
   const s = buf(0.45), r = rng(621), n = bandNoise(622, 80, 900);
   for (let i = 0; i < s.length; i++) {
@@ -472,7 +464,8 @@ for (let k = 1; k <= 4; k++) {
   save(sfx, `step-hard-${k}`, step(700 + k * 11, false), { action: true });
   save(sfx, `step-soft-${k}`, step(760 + k * 13, true), { action: true });
 }
-for (const [name, fn] of [["rustle", rustle], ["thud", thud], ["creak", creak], ["paper", paper], ["thunder", thunder]] as const) save(sfx, name, fn(), { action: true });
+// no rustle: a gesture makes no sound (owner, 2026-12-17)
+for (const [name, fn] of [["thud", thud], ["creak", creak], ["paper", paper], ["thunder", thunder]] as const) save(sfx, name, fn(), { action: true });
 
 const amb = join(root, "assets", "audio", "ambience");
 for (const [name, fn] of [["fire", fireAmb], ["wind", windAmb], ["rain", rainAmb], ["crowd", () => crowdAmb(351, false)],

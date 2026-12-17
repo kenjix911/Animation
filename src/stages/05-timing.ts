@@ -10,6 +10,8 @@ import { angleForWord, cuePhrase, lexicon, markWords, pickCut, WORD_MAX } from "
 import { isEvent, shotIntent } from "../lib/intent.ts";
 import { loopEnding, turnBeat } from "../lib/story-rules.ts";
 import { plantPayoff } from "../lib/payoff.ts";
+import { offCue } from "../lib/shot-cues.ts";
+import { timesWord } from "../lib/capabilities.ts";
 import { buildPlan4, TURN_PAUSE } from "../lib/plan4.ts";
 
 type Shot = { shot: string; cue?: string; effect?: string | null; sfx?: string | null; in_frame?: string[]; focus?: string | null; actions?: Record<string, string>; coverage?: boolean; [k: string]: unknown };
@@ -35,9 +37,9 @@ const CARRY_ON = ["pour"];  // actions that carry on across a cut (src/blender/a
 // - a quick reaction leads into what follows it (a flinch into cowering, an order into pointing);
 // - someone who did nothing but looks scared, angry or sad shows it (looking around, arms crossed, slumped).
 // A walk or a run belongs to the first cut (it would start over), and nobody gets a leg action while sitting.
-const KEEPS_GOING = ["carry", "search", "pray", "argue", "stand-guard", "read", "write", "eat", "raise", "cower", "look-around", "point", "cross-arms", "hands-on-hips", "slump"];
+const KEEPS_GOING = ["carry", "search", "pray", "argue", "stand-guard", "read", "write", "eat", "raise", "cower", "look-around", "point", "cross-arms", "slump"];
 const FOLLOW_UP: Record<string, string> = { flinch: "cower", "look-back": "look-around", "run-in": "look-around", "walk-in": "look-around",
-  "sneak-in": "look-around", order: "point", throw: "look-around", stomp: "argue", cheer: "nod", "show-off": "hands-on-hips", hide: "look-around", reach: "lean-in" };
+  "sneak-in": "look-around", order: "point", throw: "look-around", stomp: "argue", cheer: "nod", hide: "look-around", reach: "lean-in" };
 const BY_FACE: Record<string, string> = { scared: "look-around", worried: "look-around", shocked: "look-around", angry: "cross-arms", sad: "slump" };
 const LEGS = ["stomp", "cheer", "fall-shrink", "kneel", "cower", "bow", "turn-around"];  // (story.ts LEG_ACTIONS that don't move along a path)
 function actingAfter(sh: Shot, speaker: string | undefined): Record<string, string> {
@@ -165,11 +167,22 @@ export function cueTimes(beat: Beat & { narration?: string | null }, spoken: { w
     for (let k = from; k < said.length && at < 0; k++) if (cue.every((c, j) => said[k + j] === c)) at = k;
     if (at < 0) return;
     // the same word in the voice: by its place when the voice has every word, else the first one that matches after the last cut
-    const sw = spoken.length === said.length ? spoken[at] : spoken.find((x, k) => k >= from && norm(x.w) === cue[0]);
+    const aligned = spoken.length === said.length;
+    const sw = aligned ? spoken[at] : spoken.find((x, k) => k >= from && norm(x.w) === cue[0]);
     if (!sw) return;
-    const t = Math.max(beatStart, sw.start - 0.12);
+    let t = Math.max(beatStart, sw.start - 0.12);
     const last = out[out.length - 1]!;
-    if (t - last[1] < 0.8 * (si - last[0]) || beatEnd - t < 0.8 * (beat.shots.length - si)) return;
+    // too soon after the last cut (a thing named in the first words, the hook still on): the cut waits for the shot
+    // before to have its 0.8 s, if its own words are still being said then (2026-12-15: "I checked the deadbolt" put
+    // "deadbolt" 0.62 s in, and the bolt's close-up lost its cue and came 0.4 s late, on "three")
+    const need = last[1] + 0.8 * (si - last[0]);
+    if (t < need) {
+      const after = aligned ? spoken[at + cue.length] : spoken.find((x) => x.start > sw.start + 0.05 * cue.length);
+      const wordsEnd = after ? after.start : sw.start + 0.35 * cue.length;
+      if (need > wordsEnd - 0.1) return;
+      t = need;
+    }
+    if (beatEnd - t < 0.8 * (beat.shots.length - si)) return;
     out.push([si, t]);
     from = at + cue.length;
     tokens?.push(from);
@@ -231,6 +244,35 @@ export function snapCut(t: number, words: { w: string; start: number; end: numbe
 
 /** The sound effects the app has files for (assets/audio/sfx): the round-4 sounds use what is there. */
 const sfxFiles = (root: string) => { const d = join(root, "assets", "audio", "sfx"); return existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".wav")).map((f) => f.slice(0, -4)) : []; };
+
+/** How many checks of a bolt fit in a shot this many frames long (src/blender/motion.py, the same sums): the hand takes
+ *  a quarter second or a fifth of the shot to come in, the last frames hold at the cut, a check takes MIN_CHECK frames,
+ *  and a bolt that was open is slid shut first. */
+export const MIN_CHECK = 6;
+export function checksFit(frames: number, openBefore: boolean): number {
+  const span = frames - Math.max(2, Math.floor(frames * 0.06)) - Math.max(6, Math.floor(frames * 0.2));
+  return Math.max(1, Math.floor(span / MIN_CHECK) - (openBefore ? 1 : 0));
+}
+/** A bolt checked more times than its shot fits: one warning each (the render shows as many as fit). Shots in film order
+ *  with their frames; a bolt starts open only if its first move locks it, as in motion.py. */
+export function checkMisses(shots: { location?: string | null; object_moves?: Record<string, string>; checks?: number }[], frames: number[],
+  beats: string[], fps: number): string[] {
+  const out: string[] = [];
+  const state = new Map<string, "open" | "shut">();
+  shots.forEach((sh, i) => {
+    for (const [oid, move] of Object.entries(sh.object_moves ?? {})) {
+      if (!move.startsWith("bolt-")) continue;
+      const key = `${sh.location ?? ""}/${oid}`;
+      const before = state.get(key) ?? (move === "bolt-lock" ? "open" : "shut");
+      if (move === "bolt-check") {
+        const want = sh.checks ?? 1, fit = checksFit(frames[i]!, before === "open");
+        if (want > fit) out.push(`${beats[i]} shot ${i + 1}: the words say the ${oid} is checked ${timesWord(want)}, but ${fit} fit in its ${(frames[i]! / fps).toFixed(1)} s shot: ${fit} shown`);
+      }
+      state.set(key, move === "bolt-unlock" ? "open" : "shut");
+    }
+  });
+  return out;
+}
 
 export function run(jobDir: string) {
   const root = process.cwd();
@@ -533,8 +575,17 @@ export function run(jobDir: string) {
 
   // the words heard during each shot, and anyone named while a shot without them is on screen (a warning: the plan's
   // rules already try to put them there; this says where it still didn't land)
-  const words = shotWords(captions.filter((c) => !c.character || c.character === "narrator" || !(story as any).characters?.some((x: any) => x.id === c.character)), shotStarts, shotFrames.map((f) => f / FPS));
+  const voiced = captions.filter((c) => !c.character || c.character === "narrator" || !(story as any).characters?.some((x: any) => x.id === c.character));
+  const words = shotWords(voiced, shotStarts, shotFrames.map((f) => f / FPS));
   for (const m of nameMisses(flat as never, words, ((story as any).characters ?? []) as never)) warnings.push(m);
+  // a close look at what the words name, and a peek over the covers, come on their words (PR 2): never gone before they
+  // are said, at most a second after (from the voice's own word times; a cue that isn't said at all only warns)
+  const beatOf = story.beats.flatMap((b) => b.shots.map(() => b.id));
+  for (const m of offCue(flat.map((sh, i) => ({ ...(sh as any), beat: beatOf[i]! })), shotStarts, shotFrames.map((f) => f / FPS), voiced))
+    (/aren't said/.test(m) ? warnings : errors).push(m);
+  // a bolt checked as many times as the words say (PR 2): more than its shot fits is said, not hidden (motion.py shows
+  // as many as fit)
+  warnings.push(...checkMisses(flat as never, shotFrames, beatOf, FPS));
   const cameras = planCameras(story as never, words);
   const timeline = {
     fps: FPS,

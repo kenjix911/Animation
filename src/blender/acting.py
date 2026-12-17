@@ -22,8 +22,11 @@ POSES = {
             "Lowerarm.L": (102, 0, 0), "Lowerarm.R": (102, 0, 0), "Uppertorso": (-4, 0, 0)},  # hands on top of the blanket
     "chair": {"Upperleg.L": (90, 0, 0), "Upperleg.R": (90, 0, 0), "Lowerleg.L": (-90, 0, 0), "Lowerleg.R": (-90, 0, 0),
               "Upperarm.L": (24, 0, 8), "Upperarm.R": (24, 0, -8), "Lowerarm.L": (58, 0, 0), "Lowerarm.R": (58, 0, 0)},  # on a chair, hands in the lap
-    "sleep": {"Upperarm.L": (8, 0, -8), "Upperarm.R": (8, 0, 8), "Lowerarm.L": (125, 0, 0), "Lowerarm.R": (125, 0, 0),
-              "Head": (0, 10, 0)},  # arms folded on the chest, above the blanket
+    # lying under the covers (PR 2, 2026-12-15): the arms along the body, hands by the hips, all under the covers (the
+    # arms folded on the chest stood up out of the bed like hands holding something invisible); the chin a little down,
+    # the head resting a little to one side on the pillow
+    "sleep": {"Upperarm.L": (4, 0, 3), "Upperarm.R": (4, 0, -3), "Lowerarm.L": (12, 0, 0), "Lowerarm.R": (12, 0, 0),
+              "Uppertorso": (12, 0, 0), "Head": (-6, 8, 0)},  # (the shoulders up on the pillow's end, the head on it)
     "point": {"Upperarm.L": (0, 0, 6), "Upperarm.R": (55, 0, -25), "Lowerarm.R": (5, 0, 0), "Head": (-14, -10, 0)},
     "stomp": {"Upperarm.L": (0, 0, 55), "Upperarm.R": (0, 0, -55), "Lowerarm.L": (20, 0, 0), "Lowerarm.R": (20, 0, 0)},
     "fall": {"Uppertorso": (-20, 0, 0), "Upperarm.L": (20, 0, 140), "Upperarm.R": (20, 0, -140), "Head": (-10, 0, 0)},
@@ -81,7 +84,7 @@ def temperament(char, kind, preset=None):
 
 ARMS_FREE = ("", "talk", "nod", "shake-head", "look-around")  # actions that leave the arms to the character's own way
 LEGS_FREE = ("", "talk", "nod", "shake-head", "look-around", "point", "order", "wave", "beckon", "shrug", "argue", "cross-arms",
-             "hands-on-hips", "read", "write", "carry", "salute", "pray", "hide", "slump", "flinch", "reach", "show-off", "raise",
+             "read", "write", "carry", "salute", "pray", "hide", "slump", "flinch", "reach", "show-off", "raise",
              "look-back", "pour")
 
 
@@ -321,16 +324,39 @@ def act(pose, action, t, sec, seed, ctx):
         _add(pose, "Head", dx=8 * hop)
     else:
         root_dz, root_dy = _story_action(pose, action, t, sec, seed, ctx, root_dz, root_dy)
+    if not awake:  # under the covers: whatever the action, the arms and legs stay down along the body (a gasp's hands
+        # jumping up would lift them through the covers); the head, the face and the chest still act
+        for b in ARMS_LEGS:
+            pose[b] = POSES["sleep"].get(b, (0.0, 0.0, 0.0))
     return root_dz, root_dy, scale
+
+
+ARMS_LEGS = ("Upperarm.L", "Upperarm.R", "Lowerarm.L", "Lowerarm.R", "Hand.R",
+             "Upperleg.L", "Upperleg.R", "Lowerleg.L", "Lowerleg.R")
+
+# Peeking over the covers (PR 2, 2026-12-15: "I slowly peek over the covers"): lying under them, the head comes up off
+# the pillow, slowly and in small nervous steps, the chin tucked so the eyes clear the covers' edge and look down the
+# bed to the room; it holds there, trembling, the eyes darting (render.py), then sinks a little back.
+PEEK_UP = (0.1, 0.62)  # the rise, as shares of the shot: it starts after a beat and takes half the shot
+
+
+def peek(t, sec, seed):
+    """How far up the head is (0 resting, 1 peeking) at this point of a peek, in nervous steps, with a tremble."""
+    a, b = PEEK_UP
+    u = max(0.0, min(1.0, (t - a) / (b - a)))
+    steps = u + 0.07 * math.sin(u * math.pi * 3.0)  # three hesitant pushes, not one smooth lift
+    rise = ease(max(0.0, min(1.0, steps)))
+    back = 0.15 * ease(max(0.0, (t - 0.9) / 0.1))  # at the very end, sinking back a little
+    return max(0.0, rise - back) + 0.012 * math.sin(sec * 21.0 + seed) * rise
 
 
 # ----------------------------------------------------------------------------- actions that tell a story (owner, 2026-11-30)
 # "The models don't look like they're doing anything... I need connection." Each one eases in, then keeps living.
 
 STORY_ACTIONS = ("order", "point", "salute", "kneel", "bow", "pray", "read", "write", "hide", "look-around", "cower",
-                 "nod", "shake-head", "shrug", "argue", "cross-arms", "hands-on-hips", "wave", "beckon", "search",
+                 "nod", "shake-head", "shrug", "argue", "cross-arms", "wave", "beckon", "search",
                  "stand-guard", "carry", "throw", "slump", "raise", "look-back", "eat", "sneeze", "pour",
-                 "hold-breath", "gasp")
+                 "hold-breath", "gasp", "peek-over-covers")
 
 # Breathing you can see with the sound off (2026-12-15, the first Cadence package: "holding breath, then exhaling",
 # "gasping"): the body and the mouth. When in the shot (shares of it) the breath is held, let out, or caught.
@@ -415,6 +441,10 @@ def _story_action(pose, action, t, sec, seed, ctx, root_dz, root_dy):
         _add(pose, "Head", dx=-12 * k)
         _add(pose, "Upperarm.L", dx=12 * k)
         _add(pose, "Upperarm.R", dx=12 * k)
+    elif action == "peek-over-covers":  # lying: chest curls up off the pillow, chin tucked, eyes over the covers' edge
+        k = peek(t, sec, seed)
+        _add(pose, "Uppertorso", dx=16 * k)  # (forward lean is up, lying on the back)
+        _add(pose, "Head", dx=-26 * k, dy=5 * math.sin(sec * 1.6 + seed) * k)  # chin down: looking down the bed
     elif action == "pray":  # hands together at the chest, head down
         _add(pose, "Upperarm.L", dx=18 * e, dy=60 * e, dz=-8 * e)
         _add(pose, "Upperarm.R", dx=18 * e, dy=-60 * e, dz=8 * e)
@@ -479,12 +509,6 @@ def _story_action(pose, action, t, sec, seed, ctx, root_dz, root_dy):
         _add(pose, "Lowerarm.L", dx=100 * e)
         _add(pose, "Lowerarm.R", dx=100 * e)
         _add(pose, "Head", dx=4 * e, dy=6 * wob)
-    elif action == "hands-on-hips":
-        _add(pose, "Upperarm.L", dx=-14 * e, dz=34 * e)
-        _add(pose, "Upperarm.R", dx=-14 * e, dz=-34 * e)
-        _add(pose, "Lowerarm.L", dx=95 * e)
-        _add(pose, "Lowerarm.R", dx=95 * e)
-        _add(pose, "Head", dx=5 * e)
     elif action == "wave":
         _add(pose, "Upperarm.R", dx=20 * e, dz=-130 * e)
         _add(pose, "Lowerarm.R", dx=(20 + 25 * math.sin(sec * 9)) * e)

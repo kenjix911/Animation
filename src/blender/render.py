@@ -29,6 +29,7 @@ import crowd  # noqa: E402
 import places  # noqa: E402
 import props  # noqa: E402
 import motion  # noqa: E402  (things that move by themselves, a character seen only as a shadow: 2026-12-15)
+import covers  # noqa: E402  (covers laid over someone lying in bed: PR 2, 2026-12-15)
 from common import ROOT, box, ease, load_json, material, noise, rgb  # noqa: E402
 
 PLACE = bedroom  # the place the current shot is filmed in (places.py or a built location); set per shot in main()
@@ -503,7 +504,10 @@ def stage(story, shot, avatars, kinds):
         to_foot = Vector((-math.sin(brz), math.cos(brz), 0.0))
         if pose == "sleep":
             at = Vector((bed["x"], bed["head_y"], 0.0)) + to_foot * (0.35 + rig_height(av) * s)
-            out[cid] = (Vector((at.x, at.y, bed["top"] + 0.5 * s)), brz, True)
+            # lying on the mattress, under the covers (covers.py lays them over the body): the back on the mattress's
+            # top, not on the bed's top surface (that was its covers: the body lay 0.16 studs over them, PR 2)
+            out[cid] = (Vector((at.x, at.y, covers.mattress_top(PLACE, bed) + covers.back_depth(av) * s + 0.02)), brz, True)
+            shot.setdefault("_beds", {})[cid] = bed
         elif pose == "sit":
             z = bed["top"] + 0.4 * s - hip_height(av) * s
             at = Vector((bed["x"], bed["head_y"], 0.0)) + to_foot * 1.85
@@ -1513,6 +1517,9 @@ def cine(shot, in_avs, focus, f0, n):
         side = 1 if shot["camera"]["az"] >= 0 else -1
     O, w, back, front, h, indoor = _place_box()
     owners = {o.name for av in in_avs for o in av.arm.users_collection[0].all_objects}
+    # someone lying in bed under covers laid over them (covers.py): the covers are part of what's filmed, never
+    # something in the way (the camera of a high angle on a sleeper slid in front of them, into the body: PR 2)
+    owners |= {o.name for o in bpy.data.objects if "_tucked" in o.name}
     out = []
     if kind in ("establishing", "aerial"):
         # whoever is in the shot stays in it, small (docs/03): outdoors the facts video's added views of the street
@@ -1942,13 +1949,12 @@ def lightning(sc, shots, where, locs):
 
 # ----------------------------------------------------------------------------- main
 
-ACTION_SOUNDS = {  # action: (sound, when (s from the shot's start; under 1 for a stomp, a throw or a fall: a share of it), volume)
-    "stomp": ("stomp", 0.46, 0.7), "throw": ("rustle", 0.4, 0.6), "fall-shrink": ("thud", 0.12, 0.6), "kneel": ("thud", 0.4, 0.45),
-    "cower": ("rustle", 0.15, 0.5), "flinch": ("rustle", 0.04, 0.55), "bow": ("rustle", 0.12, 0.35), "salute": ("rustle", 0.12, 0.35),
-    "point": ("rustle", 0.1, 0.3), "order": ("rustle", 0.1, 0.35), "wave": ("rustle", 0.1, 0.3), "beckon": ("rustle", 0.1, 0.3),
-    "shrug": ("rustle", 0.1, 0.3), "cross-arms": ("rustle", 0.12, 0.3), "hands-on-hips": ("rustle", 0.12, 0.3), "pray": ("rustle", 0.12, 0.3),
-    "hide": ("rustle", 0.2, 0.4), "argue": ("rustle", 0.1, 0.3), "search": ("rustle", 0.15, 0.3), "read": ("paper", 0.25, 0.45),
-    "write": ("paper", 0.3, 0.35), "carry": ("rustle", 0.1, 0.3),
+# action: (sound, when (s from the shot's start; under 1 for a stomp or a fall: a share of it), volume). Only what touches
+# something: a foot stamped, a knee or a body meeting the floor, paper. No rustle for a gesture (owner, 2026-12-17: the
+# whoosh on "hands to her chest"; "remove the rustle from the other gestures too")
+ACTION_SOUNDS = {
+    "stomp": ("stomp", 0.46, 0.7), "fall-shrink": ("thud", 0.12, 0.6), "kneel": ("thud", 0.4, 0.45),
+    "read": ("paper", 0.25, 0.45), "write": ("paper", 0.3, 0.35),
 }
 
 
@@ -2216,9 +2222,10 @@ def main():
                     f += 6 if r < 0.12 else int(FPS * (2.0 + r * 3.0))  # 12%: a quick double blink
                     k += 1
             # the eyes dart about while they look around, and a held or caught breath shows on the mouth (acting.py)
-            if actions.get(cid) == "look-around" and face not in ("sleeping", "blink"):
-                for i_, v_ in acting.eye_darts(n, FPS, (stable(cid, shot["index"]) % 100) / 10):
-                    av.key_look(v_, f0 + i_)
+            if actions.get(cid) in ("look-around", "peek-over-covers") and face not in ("sleeping", "blink"):
+                up_ = int(n * acting.PEEK_UP[1]) if actions.get(cid) == "peek-over-covers" else 0  # (once over the covers)
+                for i_, v_ in acting.eye_darts(n - up_, FPS, (stable(cid, shot["index"]) % 100) / 10):
+                    av.key_look(v_, f0 + up_ + i_)
                 av.key_look(0.0, f0 + n)
             breath = acting.mouth_keys(actions.get(cid, ""), n)
             if breath and av.mouth:
@@ -2250,12 +2257,12 @@ def main():
             act_name = actions.get(cid, "")
             ctx["continued"] = act_name in acting.CARRY_ON and last_act.get(cid) == (shot["index"] - 1, act_name)
             last_act[cid] = (shot["index"], act_name)
-            # the sound of it (the acting engine): when a body meets the floor, an arm sweeps, a chair takes the weight
+            # the sound of it (the acting engine): when a body meets the floor, a page turns, a chair takes the weight
             t0s = (f0 - 1) / FPS
             hit = ACTION_SOUNDS.get(act_name)
             if hit:
                 name, when, vol = hit
-                action_sfx.append((name, t0s + (when * (n - 1) / FPS if when < 1.0 and act_name in ("stomp", "throw", "fall-shrink") else when), vol))
+                action_sfx.append((name, t0s + (when * (n - 1) / FPS if when < 1.0 and act_name in ("stomp", "fall-shrink") else when), vol))
             if pose_name in ("chair", "sit") and last_pose.get(cid) not in (None, "chair", "sit", "sleep"):
                 action_sfx.append(("creak", t0s + 0.05, 0.45))
             last_pose[cid] = pose_name
@@ -2346,6 +2353,10 @@ def main():
 
     # nobody passes through anybody (round 5): before thrown things and cameras, which work from where people stand
     separate_characters(sc, shots, avatars, where)
+    # covers over whoever lies in a bed, from their pose in each shot (covers.py); before motion, so a sinking mattress
+    # takes them down with it
+    for line in covers.tuck_all(shots, where, avatars, {s_["index"]: list((s_.get("_beds") or {}).items()) for s_ in shots}):
+        print(f"COVERS {line}", flush=True)
     # a knob turning, a bolt sliding, a figure seen only as its shadow (motion.py): from the places as built and posed
     for line in motion.key_all(shots, where, avatars, FPS, lambda av: rig_height(av) * av.spec["scale"]):
         print(f"MOTION {line}", flush=True)
@@ -2480,7 +2491,8 @@ def main():
         kinds_moving = set((shot.get("_moves") or {}).values())
         sc.frame_set(f0 + int(n * 0.94) if kinds_moving & {"in", "forward"} else f0 + 1 if "out" in kinds_moving else f0 + n // 2)
         samples = sorted({f0, f0 + n // 4, f0 + n // 2, f0 + 3 * n // 4, f0 + n - 1})
-        film = motion.film(shot, PLACE, n, fit, clamp_room) or (cine(shot, in_avs, focus, f0, n) if shot["shot"] in CINE else None)
+        film = covers.film(shot, avatars, n, head_anchor) or motion.film(shot, PLACE, n, fit, clamp_room) \
+            or (cine(shot, in_avs, focus, f0, n) if shot["shot"] in CINE else None)
         if film is None and shot["shot"] in CINE:  # nothing to film that way (nobody moves, no such object): a wide shot
             shot["_as"] = "wide-player"
         if shot["shot"] == "close-up-reaction" and (focus or in_avs):  # (nobody in it: a view of the place, below)

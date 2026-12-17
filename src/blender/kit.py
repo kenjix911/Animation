@@ -1614,7 +1614,7 @@ def custom(p, s, c, m, rnd, parts=()):
             ob = p.cone(f"p{i}", sz[0] / 2, 0.0, sz[2], at, mm)
         else:
             ob = p.wedge(f"p{i}", sz, at, mm)
-        if q.get("slides"):  # a bolt's bar and grip: motion.py slides them (shot.object_moves "bolt-lock" / "bolt-unlock")
+        if q.get("slides"):  # a bolt's bar and grip: motion.py slides them (shot.object_moves "bolt-lock" / "bolt-unlock" / "bolt-check")
             ob["slides"] = True
         w, d = max(w, abs(at[0]) * 2 + sz[0]), max(d, abs(at[1]) * 2 + sz[1])
     if not p.parts:

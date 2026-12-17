@@ -92,6 +92,14 @@ The tag after each rule says where it's enforced:
       their weight shifting from one leg to the other, in their head going to whoever the shot is about (and a
       listener's small nods), in their gestures on the stressed words, and in how every move lands: a small wind-up,
       then a spring with the temperament's own overshoot (none for the old, the robot or a knee meeting the floor).
+- [x] **No fists pulled up to the chest** (owner, 2026-12-17: "she puts her hands to her chest and it has that
+      whooshing sound effect... a recurring issue"). `hands-on-hips` drew both forearms up in front of the chest on
+      these avatars (it never reached the hips), with a rustle 0.12 s into every shot that had it, and the local
+      director kept giving it to anyone just standing. It is gone: from the vocabulary (so the director can't pick it),
+      the acting engine, the gesture sounds and every rule that named it. A plan made before that names it is refused
+      with the reason (`REMOVED`, `src/lib/story.ts`) and planned again; `tests/removed-moves.test.ts` keeps it out.
+      Someone standing with nothing to do keeps their own stance (a nervous child: hands together at the waist,
+      wringing), held from the shot's first frame, with no sound.
 
 ## Captions and text
 - [ ] Narrated: synced to the voice word by word, bold sans-serif with outline or shadow. `[timeline]`
@@ -113,8 +121,10 @@ The tag after each rule says where it's enforced:
 - [ ] Voice clear above music; music ducked under speech. `[timeline]`
 - [ ] Every music and SFX file has a license entry. `[timeline]`
 - [x] **What's seen is heard** (owner 2026-12-04): footsteps as each foot lands (soft on grass and earth, hard on
-      stone, wood and roads; louder running, barely there sneaking), a thud when a knee or a body meets the floor, the
-      rustle of a quick gesture, paper when someone reads or writes, a chair creaking as someone sits. The render writes
+      stone, wood and roads; louder running, barely there sneaking), a thud when a knee or a body meets the floor,
+      paper when someone reads or writes, a chair creaking as someone sits. No rustle for a gesture (owner,
+      2026-12-17: it was the whoosh on every wave, point, shrug and crossed arms; "remove the rustle from the other
+      gestures too"): only what touches something is heard. The render writes
       when (`action-sfx.json`), the encoder mixes them quietly under the narration. Original sounds made by
       `src/audio/generate.ts`, each with its license file.
 - [x] **A thumbnail with every video** (`thumbnail.png` beside `video.mp4`): a strong moment (the first close-up
@@ -625,6 +635,11 @@ angles inherit it; each fix is logged as `CONTINUITY ...`).
   hide lets go of it, the plan hands them something else, they sleep, or their hands are busy (carry, pray, write).
 - Seated stays seated: someone sitting keeps sitting while they only talk, nod, point, read and the like (the
   renderer's legs-free actions); asleep stays asleep while they do nothing and wake to no other face.
+- In bed stays in bed (PR 2, 2026-12-15: a scared close-up between two shots of her under the duvet stood her up for a
+  moment): someone lying in bed who is lying again in their next shot in that place stays lying in the shots between,
+  while they only look around, hold their breath, gasp, flinch, cower or peek. Validation refuses a plan that has them
+  up (any other pose) or their hand working a bolt at the door between two shots of them lying in bed in one beat and
+  place (`src/lib/story.ts`).
 - Gone is gone: someone who walked out or ran away walks back in when they next appear in that scene (not in a
   close-up, where nobody can be seen walking in), instead of popping up where they left from.
 - The same move keeps its way across a cut: a run to the left is still to the left in the next shot.
@@ -799,8 +814,17 @@ below the hip joint. These legs are half a real person's, so furniture is sized 
   room (five shots at most, four words a shot). Not: a simile ("like a statue"), a body part ("his chest"), a name
   ("Captain Anchor"), an indoor thing outdoors or the other way round, a modern thing before 1910.
 - 05-timing writes the words heard during each shot (`shot_words` in timeline.json) and warns when someone is named
-  over a shot that doesn't show them. The storyboard and the picture check judge a still by those words, not the
+  over a shot that doesn't show them.
+- A close look at what the words name, and a peek over the covers, come on their words (PR 2, 2026-12-15: "I checked
+  the deadbolt" showed the bolt 4.6 s later, on "under someone"): from the voice's own word times, the shot may not
+  be gone before its cue is said, nor start more than 1 s after it. Either is a timing error; a cue never said in its
+  beat is a warning (`offCue`, `src/lib/shot-cues.ts`). The fix is in the plan's cue and the cut, never in the audio
+  (no delay on the voice). The storyboard and the picture check judge a still by those words, not the
   whole beat's.
+- A bolt is checked as many times as the words say (PR 2, 2026-12-15: "I checked the deadbolt three times" was three
+  whatever the words said): "three times" 3, "twice" 2, "double-checked" 2, "again and again" 3, no number once, at most
+  6 (`shot.checks`, set by show-the-words; a planner's other count is put right). Each check is pulled back and
+  driven home with a moment's stillness after; a shot too short for them shows as many as fit and 05-timing warns.
 - The visual check (check.py): whoever the narrator names during a shot, and who is in it, can be seen (an error,
   "cast"); a fire the words name has its flames in the frame in at least one shot of the beat in the burning place
   (an error, "event"; behind something in every shot is a warning). Smart repair tries a closer or wider shot on the

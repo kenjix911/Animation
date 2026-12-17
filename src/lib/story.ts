@@ -66,6 +66,11 @@ export const loadKit = () => readJson("assets/kit.json");
 export const COMEDY_SFX = ["boing", "bonk", "record-scratch", "slide-whistle", "rimshot", "crickets", "ding", "cartoon-zip", "splat"];
 export const COMEDY_FX = ["zoom-punch", "impact-burst", "freeze-frame", "speed-lines", "splat"];
 /** Actions that move the legs or the whole body: only for a character who is standing. */
+// Moves taken out (owner 2026-12-17: "she puts her hands to her chest and it has that whooshing sound... a recurring
+// issue"). A plan made before names one; it is refused with the reason, so the video is planned again, never patched
+export const REMOVED: Record<string, string> = {
+  "hands-on-hips": "it showed as fists pulled up to the chest, with a whoosh",
+};
 export const LEG_ACTIONS = ["stomp", "cheer", "fall-shrink", "walk-in", "walk-out", "walk-across", "walk-forward", "run-in", "run-away", "pace", "turn-around",
   "kneel", "cower", "sneak", "march", "bow", "sneak-in", "glide"];
 /** Actions that move the whole character along a path (render.py plan_move). */
@@ -100,6 +105,8 @@ export const ShotSchema = z.object({
   shadow: z.object({ who: z.string(), move: z.string() }).nullable().optional(),
   // ...and whose hand works the moving bolt of a detail shot, seen close: their own arm reaches in (never in in_frame)
   hand: z.string().optional(),
+  // ...and how many times a bolt-check works it: as the words say (show-words countChecks; PR 2)
+  checks: z.number().int().min(1).max(6).optional(),
   intent: z.enum(["establish", "show_thing", "show_number", "speaker", "reaction", "power", "weak_or_fall", "journey",
     "conversation", "feeling", "eyes", "reveal", "payoff"]).optional(),
 });
@@ -237,7 +244,8 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
       }
       for (const [id, act] of Object.entries(sh.actions ?? {})) {
         if (!ids.has(id)) errors.push(`${at}: action for unknown character "${id}"`);
-        if (!vocab.actions.includes(act)) errors.push(`${at}: unknown action "${act}" (have: ${vocab.actions.join(", ")})`);
+        if (REMOVED[act]) errors.push(`${at}: "${act}" is no longer made (${REMOVED[act]}): plan this video again`);
+        else if (!vocab.actions.includes(act)) errors.push(`${at}: unknown action "${act}" (have: ${vocab.actions.join(", ")})`);
         else if (preset.actions_allowed && !preset.actions_allowed.includes(act)) errors.push(`${at}: action "${act}" is not allowed in the ${s.preset} preset`);
         // leg actions need room: in bed they push feet and hands through the blanket (found by the visual check, 2026-11-29)
         const pose = sh.poses?.[id] ?? "idle";
@@ -249,6 +257,12 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
         const from = loc?.same_as ? ((s.locations ?? []) as any[]).find((l) => l.id === loc.same_as) ?? loc : loc;
         return (from?.objects ?? []) as any[];
       })();
+      // peeking over the covers is done lying under them (acting.py peek, covers.py lays the covers over the body)
+      for (const [id, act] of Object.entries(sh.actions ?? {})) {
+        if (act !== "peek-over-covers") continue;
+        if ((sh.poses?.[id] ?? "idle") !== "sleep") errors.push(`${at}: ${id} peeks over the covers lying in bed: give them pose sleep`);
+        else if (sh.location && !here.some((x) => x.kind === "bed")) errors.push(`${at}: ${id} peeks over the covers, but ${sh.location} has no bed`);
+      }
       for (const [oid, move] of Object.entries(sh.object_moves ?? {})) {
         const o = here.find((x) => (x.id ?? x.kind) === oid);
         if (!vocab.objectMoves.includes(move)) errors.push(`${at}: unknown object move "${move}" (have: ${vocab.objectMoves.join(", ")})`);
@@ -257,6 +271,8 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
         else if (move.startsWith("bolt-") && !(o.kind === "custom" && (o.parts ?? []).some((q: any) => q?.slides))) errors.push(`${at}: "${oid}" has no sliding bar to ${move}`);
         else if (move === "sink" && o.kind !== "bed" && o.kind !== "hospital-bed") errors.push(`${at}: only a bed sinks ("${oid}" is a ${o.kind})`);
       }
+      if (sh.checks !== undefined && !Object.values(sh.object_moves ?? {}).includes("bolt-check"))
+        errors.push(`${at}: ${sh.checks} checks, but no bolt is checked in this shot (object move bolt-check)`);
       if (sh.hand !== undefined) {
         const bolt = Object.values(sh.object_moves ?? {}).some((m) => String(m).startsWith("bolt-"));
         if (!ids.has(sh.hand)) errors.push(`${at}: the hand of unknown character "${sh.hand}"`);
@@ -274,6 +290,23 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
     });
   });
   const kids = s.characters.filter((c) => vocab.characters[c.asset ?? ""]?.kind === "kid");
+  // continuity in bed (PR 2): lying in bed in the shots either side of a shot in the same beat and place, a character
+  // isn't up in it (a pose the plan gives that isn't sleep), nor working a bolt with their hand at the door
+  for (const b of (s.beats ?? []) as any[]) {
+    const shots = (b.shots ?? []) as any[];
+    for (const id of ids) {
+      const seen = shots.map((sh, k) => ({ sh, k, state: (sh.in_frame ?? []).includes(id) ? (sh.poses?.[id] === "sleep" ? "lying" : sh.poses?.[id] ? "up" : "")
+        : sh.hand === id ? "hand" : "" })).filter((x) => x.state);
+      seen.forEach((x, j) => {
+        const before = seen[j - 1], after = seen[j + 1];
+        if (x.state === "lying" || before?.state !== "lying" || after?.state !== "lying") return;
+        if (before.sh.location !== x.sh.location || after.sh.location !== x.sh.location) return;
+        errors.push(x.state === "hand"
+          ? `${b.id} shot ${x.k + 1}: ${id}'s hand works the bolt, but ${id} lies in bed in the shots either side of it`
+          : `${b.id} shot ${x.k + 1}: ${id} is ${x.sh.poses[id]} here but lies in bed in the shots either side of it (same place): keep them in bed (pose sleep) or show them getting up`);
+      });
+    }
+  }
   if (kids.length > 2 && !locIds.size) errors.push("the bedroom has two beds: use at most two kids");
   return { story: errors.length ? null : s, errors };
 }

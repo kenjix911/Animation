@@ -75,7 +75,7 @@ extra angles follow the new kinds: after everyone has left, the next angle is th
 ### Actions that tell the story (acting.py)
 
 order, point, salute, kneel, bow, pray, read, write, hide, look-around, cower, nod, shake-head, shrug, argue,
-cross-arms, hands-on-hips, wave, beckon, search, stand-guard, carry, throw, slump, plus the moves sneak and march and
+cross-arms, wave, beckon, search, stand-guard, carry, throw, slump, plus the moves sneak and march and
 `direction` (left, right, away, toward) for every walk and run. Each preset lists the actions it allows
 (`actions_allowed`; history: no comedy).
 

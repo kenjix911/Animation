@@ -139,6 +139,7 @@ plus the gaps no block covers yet, each with the faithful stand-in the plan uses
 |---|---|
 | a door handle turning | **supported** (2026-12-15): the knob turns slowly in the close look at the door, which looks at the knob; a grip bar across its face makes the turn show, and the door gives a little at the end, held by its lock (no door sounds: the kit has none) |
 | a bolt sliding | **supported**: its bar and grip slide shut (or open) in the close look at it, on the door's wall at lock height |
+| a bolt checked ("I checked the deadbolt three times") | **supported** (PR 2, 2026-12-15): object move `bolt-check` when the beat's words say it was checked or tried, as many times as they say (`shot.checks`: "three times" 3, "twice" 2, "double-checked" 2, "again and again" 3, no number once, at most 6), each a deliberate try held a moment: pulled most of the way back and driven home; slid shut first if an earlier shot left it open; it ends shut. A small warm light on the bolt in the shots that work it (black iron on a dark wall hardly showed). A shot too short for the count shows as many as fit (6 frames each), and 05-timing warns; no click (the kit has no lock sound) |
 | a hand sliding the bolt | **supported** (2026-12-15): the character's own right arm (their sleeve, skin and hand, copied straight from their rig) comes up into the close look from the lower corner, takes the grip, slides it with the bar and lets go (`shot.hand`) |
 | a hand turning a knob, trembling hands | approximated: the knob turns by itself; a face close-up with the emotion |
 | a long shadow, a silhouette, a figure never shown | **supported** in a room with a door and a bed: the figure is never in the picture, only its shadow. A light at the door throws its long shadow across the floor; it comes from the door toward the foot of the bed (`approach`, walking, arms held out) or stands there (`still`). Elsewhere: a tall figure all in black, wide only (approximated) |
@@ -146,6 +147,8 @@ plus the gaps no block covers yet, each with the faithful stand-in the plan uses
 | the eyes in extreme close-up, eyes darting | **supported** (2026-12-15): an extreme close-up (`intent: "eyes"`): the face fills the picture edge to edge, its eyes large at the top, the mouth at the foot for the breath, the camera aimed at the face itself and moving with it; with `look-around` the eyes glance from side to side (the face picture above the line between mouth and eyes slides sideways; the mouth stays) |
 | one eye in extreme close-up | approximated: that close-up of the face (one eye alone would hide the held breath; in a tall picture both eyes can't fill it without the face round them) |
 | holding a breath, exhaling, a gasp | **supported** (2026-12-15): actions `hold-breath` (chest up, chin up, dead still, lips pressed; then the shoulders drop, the head sinks and the mouth opens) and `gasp` (the head snaps back, the hands jump, the mouth flies open and stays open) |
+| lying under the covers, huddled under a duvet | **supported** (PR 2, 2026-12-15): the sleeper lies on the mattress, arms down along the body, head on the pillow; for each shot `src/blender/covers.py` lays covers over the body as posed in it (they rise and settle with it, frame by frame), the sheet turned down under the chin, the face always out. The bed's own flat duvet is hidden for those frames (before: lying on top of it, hands up by the face). On a bed narrower than the body (bedroom.py's, 3.2 studs) the covers reach past the arms; the classic quilt keeps its colour. Kept by `tests/covers_test.py` (Blender) and the render check |
+| peeking over the covers | **supported** (PR 2, 2026-12-15): action `peek-over-covers`, lying in bed (pose `sleep`, a place with a bed): the head comes up off the pillow in small nervous pushes, chin tucked, eyes over the covers and darting, then sinks back a little; filmed low from beyond the feet, the covers across the bottom of the picture (`covers.film`). With the big avatar head the face is never wholly behind the covers: the shot is the head rising over them |
 | slow breathing, a blink | approximated: always there but small (the idle breathing, the automatic blink) |
 | indoor fog, lens tricks (rack focus, vignette) | approximated: light, mood and the camera moves the vocabulary has |
 
@@ -156,10 +159,12 @@ eyes of someone in bed, over the covers' edge), a hand on a knob, one eye alone 
 
 The plan names them as data; the validator (`src/lib/story.ts`) refuses anything the renderer can't build:
 
-- `shot.object_moves: { "<object id>": "handle-turn" | "bolt-lock" | "bolt-unlock" | "sink" }`: a door's knob, a
+- `shot.object_moves: { "<object id>": "handle-turn" | "bolt-lock" | "bolt-unlock" | "bolt-check" | "sink" }`: a door's knob, a
   custom object with parts marked `"slides": true` (the package's bolt: its bar and grip), or a bed. The move happens
   in that shot only (the extra camera angles of stage 05 don't repeat it); a bolt keeps each move's end, and starts open
-  when the first move locks it; a bed stays sunk. A sinking bed's soft parts (mattress, duvet, sheet...) are cut finer
+  when the first move locks it (shut when it's checked or unlocked); a bed stays sunk. `shot.checks` (1-6): how many
+  times a `bolt-check` works it, from the beat's words (show-words `countChecks`, `checksSaid` in capabilities.ts);
+  only on a shot with a bolt-check. A sinking bed's soft parts (mattress, duvet, sheet...) are cut finer
   first and get a shape key: a hollow 0.7 studs deep where something sits at the foot, on the door's side (at half a stud it showed only next to the frame before). Its shot is filmed high from beyond the foot of the bed, looking up it (the hollow near, the sleeper's face beyond), with the light from the door across the bed and the room dim: lit flat by the room and framed on the sleeper from the side, nothing was seen to sink.
 - `shot.hand: "<character id>"`: a detail shot with a bolt move; their own arm slides it (never in `in_frame`).
 - `shot.shadow: { "who": "<character id>", "move": "approach" | "still" }`: the character is posed and lit but
@@ -181,8 +186,9 @@ The plan names them as data; the validator (`src/lib/story.ts`) refuses anything
 - A turning knob gets a grip bar (a knob is round: its turn didn't show) and a small warm light for its shot (dark
   brass in a dark room was black).
 
-The names are in `assets/vocabulary.json` (`object_moves`, `shadow_moves`, actions `hold-breath` and `gasp`). The
-package's rules put them on the shots (`stageMoves` with the hand, `stageBody` for the eyes, the breath and the bed,
+The names are in `assets/vocabulary.json` (`object_moves`, `shadow_moves`, actions `hold-breath`, `gasp` and
+`peek-over-covers`). The package's rules put them on the shots (`stageMoves` with the hand, `stageBody` for the eyes,
+the breath, a peek over the covers (on a close-up of someone in bed; one the world state leaves up is taken off) and the bed,
 and the silhouette pass for shadows). The director (`01-direct.ts`, scripts and packages) may use them too: each shot
 of its plan may carry `move` (with `subject`), `hand`, `shadow_of` / `shadow_move` and `eyes`; anything the place or
 the shot can't stage is dropped and said. The preset writer (`01-write.ts`) can't: its ready-made places (the

@@ -41,7 +41,7 @@ type Story = { beats: { id: string; dialogue?: { character: string }[]; shots: S
 
 const MOVING = new Set(["walk-in", "walk-out", "walk-across", "walk-forward", "run-in", "run-away", "pace", "sneak", "march", "sneak-in", "glide"]);
 const FALLING = new Set(["fall-shrink", "slump", "cower", "kneel", "bow"]);
-const POWER = new Set(["order", "stomp", "hands-on-hips", "cross-arms", "show-off", "raise", "stand-guard"]);
+const POWER = new Set(["order", "stomp", "cross-arms", "show-off", "raise", "stand-guard"]);
 const STRONG = new Set(["shocked", "scared", "worried", "angry", "happy", "grin", "smug"]);
 const NUMBER = /\b(\d[\d,.]*|hundreds?|thousands?|millions?|dozens?|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/i;
 

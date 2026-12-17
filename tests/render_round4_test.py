@@ -60,4 +60,8 @@ _p, te = render.camera_move(pos, tgt, up, "tilt-down", 1.0, "establishing")
 assert t0.v[2] > te.v[2] and abs(te.v[2] - 2) < 1e-9, "starts looking higher, ends on the place"
 ph, th = render.camera_move(pos, tgt, up, "hold", 0.5, "wide-player")
 assert ph.v == pos.v and th.v == tgt.v
+# no rustle for a gesture (owner, 2026-12-17: "remove the rustle from the other gestures too"): only what touches
+# something is heard, a foot stamped, a knee or a body meeting the floor, paper
+assert {snd for snd, _w, _v in render.ACTION_SOUNDS.values()} == {"stomp", "thud", "paper"}, render.ACTION_SOUNDS
+assert sorted(render.ACTION_SOUNDS) == ["fall-shrink", "kneel", "read", "stomp", "write"], sorted(render.ACTION_SOUNDS)
 print("render round 4: ok")
