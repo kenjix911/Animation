@@ -1,7 +1,7 @@
 // Moves taken out stay out (owner, 2026-12-17: "she puts her hands to her chest and it has that whooshing sound effect.
 // That needs to be removed as that's a recurring issue"). hands-on-hips drew both fists up in front of the chest on these
 // avatars, with a rustle at the start of every shot that had it; the local director kept picking it for anyone standing.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 import { loadVocabulary, REMOVED, validateStory } from "../src/lib/story.ts";
@@ -30,4 +30,9 @@ const old = story();
 old.beats[0].shots[0].actions = { occupant: "hands-on-hips" };
 assert.deepEqual(validateStory(old).errors.filter((e) => /hands-on-hips/.test(e)),
   ['b1 shot 1: "hands-on-hips" is no longer made (it showed as fists pulled up to the chest, with a whoosh): plan this video again']);
-console.log(`removed moves: ${names.join(", ")} gone from the vocabulary and ${files("src").length + files("config").length} pipeline files; an old plan is refused with the reason`);
+// ---- and no gesture rustles (owner, 2026-12-17: "remove the rustle from the other gestures too"). The sound itself is
+// gone, so not even an older job's list of sounds can bring it back (the encoder mixes only licensed files that exist)
+assert.ok(!existsSync(join(root, "assets/audio/sfx/rustle.wav")), "the rustle sound is gone");
+const rustles = files("src").filter((f) => readFileSync(f, "utf8").includes(`"rustle"`));
+assert.deepEqual(rustles, [], `still makes a rustle: ${rustles.join(", ")}`);
+console.log(`removed moves: ${names.join(", ")} gone from the vocabulary and ${files("src").length + files("config").length} pipeline files; an old plan is refused with the reason; no rustle`);

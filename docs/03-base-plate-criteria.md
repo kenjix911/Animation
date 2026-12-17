@@ -121,8 +121,10 @@ The tag after each rule says where it's enforced:
 - [ ] Voice clear above music; music ducked under speech. `[timeline]`
 - [ ] Every music and SFX file has a license entry. `[timeline]`
 - [x] **What's seen is heard** (owner 2026-12-04): footsteps as each foot lands (soft on grass and earth, hard on
-      stone, wood and roads; louder running, barely there sneaking), a thud when a knee or a body meets the floor, the
-      rustle of a quick gesture, paper when someone reads or writes, a chair creaking as someone sits. The render writes
+      stone, wood and roads; louder running, barely there sneaking), a thud when a knee or a body meets the floor,
+      paper when someone reads or writes, a chair creaking as someone sits. No rustle for a gesture (owner,
+      2026-12-17: it was the whoosh on every wave, point, shrug and crossed arms; "remove the rustle from the other
+      gestures too"): only what touches something is heard. The render writes
       when (`action-sfx.json`), the encoder mixes them quietly under the narration. Original sounds made by
       `src/audio/generate.ts`, each with its license file.
 - [x] **A thumbnail with every video** (`thumbnail.png` beside `video.mp4`): a strong moment (the first close-up

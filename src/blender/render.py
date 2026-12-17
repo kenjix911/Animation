@@ -1949,13 +1949,12 @@ def lightning(sc, shots, where, locs):
 
 # ----------------------------------------------------------------------------- main
 
-ACTION_SOUNDS = {  # action: (sound, when (s from the shot's start; under 1 for a stomp, a throw or a fall: a share of it), volume)
-    "stomp": ("stomp", 0.46, 0.7), "throw": ("rustle", 0.4, 0.6), "fall-shrink": ("thud", 0.12, 0.6), "kneel": ("thud", 0.4, 0.45),
-    "cower": ("rustle", 0.15, 0.5), "flinch": ("rustle", 0.04, 0.55), "bow": ("rustle", 0.12, 0.35), "salute": ("rustle", 0.12, 0.35),
-    "point": ("rustle", 0.1, 0.3), "order": ("rustle", 0.1, 0.35), "wave": ("rustle", 0.1, 0.3), "beckon": ("rustle", 0.1, 0.3),
-    "shrug": ("rustle", 0.1, 0.3), "cross-arms": ("rustle", 0.12, 0.3), "pray": ("rustle", 0.12, 0.3),
-    "hide": ("rustle", 0.2, 0.4), "argue": ("rustle", 0.1, 0.3), "search": ("rustle", 0.15, 0.3), "read": ("paper", 0.25, 0.45),
-    "write": ("paper", 0.3, 0.35), "carry": ("rustle", 0.1, 0.3),
+# action: (sound, when (s from the shot's start; under 1 for a stomp or a fall: a share of it), volume). Only what touches
+# something: a foot stamped, a knee or a body meeting the floor, paper. No rustle for a gesture (owner, 2026-12-17: the
+# whoosh on "hands to her chest"; "remove the rustle from the other gestures too")
+ACTION_SOUNDS = {
+    "stomp": ("stomp", 0.46, 0.7), "fall-shrink": ("thud", 0.12, 0.6), "kneel": ("thud", 0.4, 0.45),
+    "read": ("paper", 0.25, 0.45), "write": ("paper", 0.3, 0.35),
 }
 
 
@@ -2258,12 +2257,12 @@ def main():
             act_name = actions.get(cid, "")
             ctx["continued"] = act_name in acting.CARRY_ON and last_act.get(cid) == (shot["index"] - 1, act_name)
             last_act[cid] = (shot["index"], act_name)
-            # the sound of it (the acting engine): when a body meets the floor, an arm sweeps, a chair takes the weight
+            # the sound of it (the acting engine): when a body meets the floor, a page turns, a chair takes the weight
             t0s = (f0 - 1) / FPS
             hit = ACTION_SOUNDS.get(act_name)
             if hit:
                 name, when, vol = hit
-                action_sfx.append((name, t0s + (when * (n - 1) / FPS if when < 1.0 and act_name in ("stomp", "throw", "fall-shrink") else when), vol))
+                action_sfx.append((name, t0s + (when * (n - 1) / FPS if when < 1.0 and act_name in ("stomp", "fall-shrink") else when), vol))
             if pose_name in ("chair", "sit") and last_pose.get(cid) not in (None, "chair", "sit", "sleep"):
                 action_sfx.append(("creak", t0s + 0.05, 0.45))
             last_pose[cid] = pose_name

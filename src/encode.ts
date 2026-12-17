@@ -96,7 +96,7 @@ const sfx = (timeline.sfx ?? []).flatMap((s) => {
   }
   return [{ path, start: s.start }];
 });
-// what the characters do, as it happens (the render writes it: footsteps, a thud, a rustle, a chair): licensed files only
+// what the characters do, as it happens (the render writes it: footsteps, a thud, paper, a chair): licensed files only
 const actionPath = join(jobDir, "action-sfx.json");
 const actionSfx = existsSync(actionPath) ? (JSON.parse(readFileSync(actionPath, "utf8")) as { name: string; start: number; volume: number }[]).flatMap((s) => {
   const path = abs(`assets/audio/sfx/${s.name}.wav`);
