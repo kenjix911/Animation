@@ -1953,7 +1953,7 @@ ACTION_SOUNDS = {  # action: (sound, when (s from the shot's start; under 1 for 
     "stomp": ("stomp", 0.46, 0.7), "throw": ("rustle", 0.4, 0.6), "fall-shrink": ("thud", 0.12, 0.6), "kneel": ("thud", 0.4, 0.45),
     "cower": ("rustle", 0.15, 0.5), "flinch": ("rustle", 0.04, 0.55), "bow": ("rustle", 0.12, 0.35), "salute": ("rustle", 0.12, 0.35),
     "point": ("rustle", 0.1, 0.3), "order": ("rustle", 0.1, 0.35), "wave": ("rustle", 0.1, 0.3), "beckon": ("rustle", 0.1, 0.3),
-    "shrug": ("rustle", 0.1, 0.3), "cross-arms": ("rustle", 0.12, 0.3), "hands-on-hips": ("rustle", 0.12, 0.3), "pray": ("rustle", 0.12, 0.3),
+    "shrug": ("rustle", 0.1, 0.3), "cross-arms": ("rustle", 0.12, 0.3), "pray": ("rustle", 0.12, 0.3),
     "hide": ("rustle", 0.2, 0.4), "argue": ("rustle", 0.1, 0.3), "search": ("rustle", 0.15, 0.3), "read": ("paper", 0.25, 0.45),
     "write": ("paper", 0.3, 0.35), "carry": ("rustle", 0.1, 0.3),
 }

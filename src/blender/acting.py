@@ -84,7 +84,7 @@ def temperament(char, kind, preset=None):
 
 ARMS_FREE = ("", "talk", "nod", "shake-head", "look-around")  # actions that leave the arms to the character's own way
 LEGS_FREE = ("", "talk", "nod", "shake-head", "look-around", "point", "order", "wave", "beckon", "shrug", "argue", "cross-arms",
-             "hands-on-hips", "read", "write", "carry", "salute", "pray", "hide", "slump", "flinch", "reach", "show-off", "raise",
+             "read", "write", "carry", "salute", "pray", "hide", "slump", "flinch", "reach", "show-off", "raise",
              "look-back", "pour")
 
 
@@ -354,7 +354,7 @@ def peek(t, sec, seed):
 # "The models don't look like they're doing anything... I need connection." Each one eases in, then keeps living.
 
 STORY_ACTIONS = ("order", "point", "salute", "kneel", "bow", "pray", "read", "write", "hide", "look-around", "cower",
-                 "nod", "shake-head", "shrug", "argue", "cross-arms", "hands-on-hips", "wave", "beckon", "search",
+                 "nod", "shake-head", "shrug", "argue", "cross-arms", "wave", "beckon", "search",
                  "stand-guard", "carry", "throw", "slump", "raise", "look-back", "eat", "sneeze", "pour",
                  "hold-breath", "gasp", "peek-over-covers")
 
@@ -509,12 +509,6 @@ def _story_action(pose, action, t, sec, seed, ctx, root_dz, root_dy):
         _add(pose, "Lowerarm.L", dx=100 * e)
         _add(pose, "Lowerarm.R", dx=100 * e)
         _add(pose, "Head", dx=4 * e, dy=6 * wob)
-    elif action == "hands-on-hips":
-        _add(pose, "Upperarm.L", dx=-14 * e, dz=34 * e)
-        _add(pose, "Upperarm.R", dx=-14 * e, dz=-34 * e)
-        _add(pose, "Lowerarm.L", dx=95 * e)
-        _add(pose, "Lowerarm.R", dx=95 * e)
-        _add(pose, "Head", dx=5 * e)
     elif action == "wave":
         _add(pose, "Upperarm.R", dx=20 * e, dz=-130 * e)
         _add(pose, "Lowerarm.R", dx=(20 + 25 * math.sin(sec * 9)) * e)

@@ -66,6 +66,11 @@ export const loadKit = () => readJson("assets/kit.json");
 export const COMEDY_SFX = ["boing", "bonk", "record-scratch", "slide-whistle", "rimshot", "crickets", "ding", "cartoon-zip", "splat"];
 export const COMEDY_FX = ["zoom-punch", "impact-burst", "freeze-frame", "speed-lines", "splat"];
 /** Actions that move the legs or the whole body: only for a character who is standing. */
+// Moves taken out (owner 2026-12-17: "she puts her hands to her chest and it has that whooshing sound... a recurring
+// issue"). A plan made before names one; it is refused with the reason, so the video is planned again, never patched
+export const REMOVED: Record<string, string> = {
+  "hands-on-hips": "it showed as fists pulled up to the chest, with a whoosh",
+};
 export const LEG_ACTIONS = ["stomp", "cheer", "fall-shrink", "walk-in", "walk-out", "walk-across", "walk-forward", "run-in", "run-away", "pace", "turn-around",
   "kneel", "cower", "sneak", "march", "bow", "sneak-in", "glide"];
 /** Actions that move the whole character along a path (render.py plan_move). */
@@ -239,7 +244,8 @@ export function validateStory(raw: unknown, vocab = loadVocabulary()): { story: 
       }
       for (const [id, act] of Object.entries(sh.actions ?? {})) {
         if (!ids.has(id)) errors.push(`${at}: action for unknown character "${id}"`);
-        if (!vocab.actions.includes(act)) errors.push(`${at}: unknown action "${act}" (have: ${vocab.actions.join(", ")})`);
+        if (REMOVED[act]) errors.push(`${at}: "${act}" is no longer made (${REMOVED[act]}): plan this video again`);
+        else if (!vocab.actions.includes(act)) errors.push(`${at}: unknown action "${act}" (have: ${vocab.actions.join(", ")})`);
         else if (preset.actions_allowed && !preset.actions_allowed.includes(act)) errors.push(`${at}: action "${act}" is not allowed in the ${s.preset} preset`);
         // leg actions need room: in bed they push feet and hands through the blanket (found by the visual check, 2026-11-29)
         const pose = sh.poses?.[id] ?? "idle";

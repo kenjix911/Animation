@@ -13,7 +13,7 @@ type Story = { beats: { id: string; narration?: string | null; shots: Shot[] }[]
 
 // actions a seated character can do without getting up (src/blender/acting.py LEGS_FREE)
 const SEATED_OK = new Set(["", "talk", "nod", "shake-head", "look-around", "point", "order", "wave", "beckon", "shrug", "argue",
-  "cross-arms", "hands-on-hips", "read", "write", "salute", "pray", "hide", "slump", "flinch", "reach", "show-off"]);
+  "cross-arms", "read", "write", "salute", "pray", "hide", "slump", "flinch", "reach", "show-off"]);
 // actions that need the hands for something else, so nothing stays in them (carry has its own load)
 const HANDS_BUSY = new Set(["carry", "pray", "write"]);
 const LETS_GO = new Set(["throw", "hide"]);  // the thing leaves the hand (flies off / into the coat)

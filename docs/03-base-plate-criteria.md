@@ -92,6 +92,14 @@ The tag after each rule says where it's enforced:
       their weight shifting from one leg to the other, in their head going to whoever the shot is about (and a
       listener's small nods), in their gestures on the stressed words, and in how every move lands: a small wind-up,
       then a spring with the temperament's own overshoot (none for the old, the robot or a knee meeting the floor).
+- [x] **No fists pulled up to the chest** (owner, 2026-12-17: "she puts her hands to her chest and it has that
+      whooshing sound effect... a recurring issue"). `hands-on-hips` drew both forearms up in front of the chest on
+      these avatars (it never reached the hips), with a rustle 0.12 s into every shot that had it, and the local
+      director kept giving it to anyone just standing. It is gone: from the vocabulary (so the director can't pick it),
+      the acting engine, the gesture sounds and every rule that named it. A plan made before that names it is refused
+      with the reason (`REMOVED`, `src/lib/story.ts`) and planned again; `tests/removed-moves.test.ts` keeps it out.
+      Someone standing with nothing to do keeps their own stance (a nervous child: hands together at the waist,
+      wringing), held from the shot's first frame, with no sound.
 
 ## Captions and text
 - [ ] Narrated: synced to the voice word by word, bold sans-serif with outline or shadow. `[timeline]`

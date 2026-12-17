@@ -37,9 +37,9 @@ const CARRY_ON = ["pour"];  // actions that carry on across a cut (src/blender/a
 // - a quick reaction leads into what follows it (a flinch into cowering, an order into pointing);
 // - someone who did nothing but looks scared, angry or sad shows it (looking around, arms crossed, slumped).
 // A walk or a run belongs to the first cut (it would start over), and nobody gets a leg action while sitting.
-const KEEPS_GOING = ["carry", "search", "pray", "argue", "stand-guard", "read", "write", "eat", "raise", "cower", "look-around", "point", "cross-arms", "hands-on-hips", "slump"];
+const KEEPS_GOING = ["carry", "search", "pray", "argue", "stand-guard", "read", "write", "eat", "raise", "cower", "look-around", "point", "cross-arms", "slump"];
 const FOLLOW_UP: Record<string, string> = { flinch: "cower", "look-back": "look-around", "run-in": "look-around", "walk-in": "look-around",
-  "sneak-in": "look-around", order: "point", throw: "look-around", stomp: "argue", cheer: "nod", "show-off": "hands-on-hips", hide: "look-around", reach: "lean-in" };
+  "sneak-in": "look-around", order: "point", throw: "look-around", stomp: "argue", cheer: "nod", hide: "look-around", reach: "lean-in" };
 const BY_FACE: Record<string, string> = { scared: "look-around", worried: "look-around", shocked: "look-around", angry: "cross-arms", sad: "slump" };
 const LEGS = ["stomp", "cheer", "fall-shrink", "kneel", "cower", "bow", "turn-around"];  // (story.ts LEG_ACTIONS that don't move along a path)
 function actingAfter(sh: Shot, speaker: string | undefined): Record<string, string> {
